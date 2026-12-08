@@ -1,0 +1,119 @@
+{
+  "experiment": "E24_official_validation",
+  "split": "partial",
+  "status": "complete",
+  "smoke_only": true,
+  "device": "cuda",
+  "scope": "exploratory reused official validation",
+  "runner_sha256": "8ebc53ea9002258fc7020fad71dcf3460652bf2faee2572bc33d54a0ee165d18",
+  "protocol_sha256": "cee56450810958ac5816c2c1ae1859cc53bd868e4f2bd62edb21d71ed2b5bcca",
+  "helpers": {
+    "run_recall.py": "38029ccec8c5468502c3de528988e7e8c723ffa58b49ad64e1d96f9ea57cb7e4",
+    "run_e22.py": "49c8de9a48bb3a874fe5acd0397588c39c71b1aa876de8eb734bd6ef1c921d50",
+    "adapter.py": "6df4f103c774cb112a8a271226f61711c9f2bb16d06d52b555706b99a8b74152",
+    "e19_geometry.py": "9ed5267e6e4424dd7436f08beb3f79538658792f55a5637f8d401390a89e1a92",
+    "metrics.py": "c4d0a8a14ce3b90f41b59c944154748d3b2613d500d90704ce2bdca3ce123195",
+    "audit_labels.py": "6c93bf194919a69b0dc027269b2694bc4ca54e8c17280b84189646f87479f9d5"
+  },
+  "lock": {
+    "epoch": 10,
+    "offset": 0.5,
+    "weight_hashes": {
+      "e22_style_20261115_10": "29bb6ab5446c00eb39b479d33746d8f2ceac36addd78f8cc1e87fa24ae08233c",
+      "e22_style_20261116_10": "5cbad85fd67eabfdb8c7f794fe8605a3b991668daed688510d8a083011e252ec",
+      "e22_style_20261117_10": "af28cedc37392727d12c8909e660a8bb1ccec3f62856b92ba3bb5bf755a1b5bf"
+    },
+    "e24_development_record_sha256": "16c0208b972f520955a0d0d5057c6aad843a1f1613ca41a078e2212c81ef11c9",
+    "e24_confirmation_record_sha256": "503b6248ed7c7ed5e8ec3d6450132fa5b3ec4304d1658c74cb876244ddff69a8",
+    "exact_e24_pip_inventory_match": true,
+    "actual_pip_freeze_sha256": "a04ff59f62876ba76c6cf75c494391af506b50ccf79e817978c55c28b24bc830",
+    "model_python_files": {
+      "config/openad_dgcnn/full_shape_cfg.py": "3d77e568739a7c842a1736e0dbb554eb08143f544f11253a79bc2ae216010a7d",
+      "config/openad_dgcnn/full_shape_open_vocab_cfg.py": "1b68ec9148e982daf676f681c5c931ec3b2ff999d568971913d2d4664c5c0810",
+      "config/openad_dgcnn/partial_view_cfg.py": "c939a1914e6e22f0c28893763819051292fb79b121f6d160bacb52698161bac0",
+      "config/openad_dgcnn/partial_view_open_vocab_cfg.py": "0e59bd50fce8f9f43ff2059f167c58cf0ba19d13ae5d7ab269a43865bd707e79",
+      "config/openad_pn2/full_shape_cfg.py": "45a2d1f98462602aa73dc1098603f5f70b6ded762edc7af0d55c357bd26dfc0f",
+      "config/openad_pn2/full_shape_open_vocab_cfg.py": "bf9195b41424601f6552ac13f6f90fa00aa374285fcb975ee5b03bff664e02fb",
+      "config/openad_pn2/partial_view_cfg.py": "7a2f6fc6d12cb8957a89240018cf1ec805e240d88fef2c01e2b187d73ea7f30a",
+      "config/openad_pn2/partial_view_open_vocab_cfg.py": "e0544f6921e1a15337c42f90a2fdb10043f8d63e8e78d6fcacf6fbaaa0a036e1",
+      "dataset/AffordanceNet.py": "4fd1584bf82725fd9fa382668d34fc4f394539899c6b40271a128473a97e0e56",
+      "dataset/__init__.py": "8df8d0fe3934b4e056bcc9c80a0ce482a7572d9e8a2a42675f0c17eb6223ade8",
+      "models/__init__.py": "ac1752ebfe36c8491c6ea65f12fd4a2da3d2664301bf415caf948ad6c4381199",
+      "models/openad_dgcnn.py": "29d96a1b4a9ab9d2a998b865abc05a47ce5a8bacc284c0fb39d88ef8af769118",
+      "models/openad_pn2.py": "adc9a0273784b0aee836148d589a82d0c7e661022db2cd4b11cf3f573a7f3a09",
+      "models/pointnet_util.py": "6b2ff37d5b1a1c56cb82273e6ac3f4bdd0ca67d423f45c5e9504905de377ad41",
+      "models/weights_init.py": "5eb43d6feacdf6b3cd0183842f511b6a23f7ca20cb910a2826aa7bae096c8be5",
+      "utils/__init__.py": "39364a05c8d355beb269fb51db79791dd006b6e68363e781358044413164ddd9",
+      "utils/builder.py": "9749efc42bcf70902c173ef4259e99d8f37d77168e77939b70bc3918ee06a81c",
+      "utils/eval.py": "2d081a7fa736f2847627c22ce96fc3454ce5245d9adb596b6068b69e911ba4a8",
+      "utils/provider.py": "ebbb79d4bd8ee654b1b508fb8d995bb74e7f6679da0f0ceaa951e60d7322c448",
+      "utils/trainer.py": "83c04ad375792e0ea467fb887d7b7c848880355acf15e66bb594f2e51cdc6ccf",
+      "utils/utils.py": "e25b3b018d2bab183a70f2b30665082ed10c74eec6e71e94038d9fad7c7a7ab0"
+    },
+    "assets": {
+      "checkpoints/best_model_openad_pn2_partial.t7": {
+        "bytes": 7230839,
+        "sha256": "cbcfe9ff70448d97a7047f1ade817645a9be29dd2782fba57776792a8210f2ae"
+      },
+      "data/full_shape_val_data.pkl": {
+        "bytes": 93970279,
+        "sha256": "9f91a003ca95a24f5112f74d25be484e4271a9fd08befdcf755c0e8f6161b1aa"
+      },
+      "data/partial_view_val_data.pkl": {
+        "bytes": 375312048,
+        "sha256": "7b6fa650f15df28f56eee8ff5f3c8bf177f4a0448a372eb102b512af2c313bba"
+      },
+      "e24_lock/confirmation/run.json": {
+        "bytes": 7428,
+        "sha256": "503b6248ed7c7ed5e8ec3d6450132fa5b3ec4304d1658c74cb876244ddff69a8"
+      },
+      "e24_lock/development/run.json": {
+        "bytes": 21226,
+        "sha256": "16c0208b972f520955a0d0d5057c6aad843a1f1613ca41a078e2212c81ef11c9"
+      },
+      "e24_lock/lock/confirmation/run.json": {
+        "bytes": 8861,
+        "sha256": "64b6eb1bd20082cbbe3f0e388fac69f43e7f6905fdff7e47144052e5b38c6f3b"
+      },
+      "e24_lock/lock/development/run.json": {
+        "bytes": 16996,
+        "sha256": "b66754247e15a52fe52bf7c8012cf697241ca7de9db7f00abd8c141554931ee3"
+      },
+      "e24_lock/lock/pip-freeze.txt": {
+        "bytes": 840,
+        "sha256": "a04ff59f62876ba76c6cf75c494391af506b50ccf79e817978c55c28b24bc830"
+      },
+      "e24_lock/lock/train/e22_style_20261115_10.pt": {
+        "bytes": 266688,
+        "sha256": "29bb6ab5446c00eb39b479d33746d8f2ceac36addd78f8cc1e87fa24ae08233c"
+      },
+      "e24_lock/lock/train/e22_style_20261116_10.pt": {
+        "bytes": 266688,
+        "sha256": "5cbad85fd67eabfdb8c7f794fe8605a3b991668daed688510d8a083011e252ec"
+      },
+      "e24_lock/lock/train/e22_style_20261117_10.pt": {
+        "bytes": 266688,
+        "sha256": "af28cedc37392727d12c8909e660a8bb1ccec3f62856b92ba3bb5bf755a1b5bf"
+      },
+      "e24_lock/lock/train/run.json": {
+        "bytes": 24597,
+        "sha256": "7d48904ef8669ef673ad8c20f3e3ed540bfc7eb76c28616b8f025fb1fa93b66a"
+      },
+      "e24_lock/pip-freeze.txt": {
+        "bytes": 840,
+        "sha256": "a04ff59f62876ba76c6cf75c494391af506b50ccf79e817978c55c28b24bc830"
+      },
+      "e24_lock/smoke/run.json": {
+        "bytes": 4871,
+        "sha256": "9940e2548dea7fa59c913ed06c6d90a2179e554d56bf5f8aeab5e8bf28503966"
+      }
+    }
+  },
+  "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+  "torch": "2.5.1+cu121",
+  "numpy": "1.26.4",
+  "gpu": "Tesla T4",
+  "objects": 2,
+  "views": 8,
+  "evaluation_seconds": 1.2520057449999058
+}

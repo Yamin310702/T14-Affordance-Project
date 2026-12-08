@@ -1,0 +1,93 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e22-validation-tools/run_locked_validation.py', '--split', 'full', '--assets', '/content/T14-E22-validation-assets', '--repo', '/content/T14-E22-validation-20261115-190346/OpenAD', '--output', '/content/T14-E22-validation-20261115-190346/full']
+DGCNN CLIP device: cuda
+full: 1/2285 objects; 0.5s
+full: 50/2285 objects; 10.7s
+full: 100/2285 objects; 21.0s
+full: 150/2285 objects; 31.2s
+full: 200/2285 objects; 40.7s
+full: 250/2285 objects; 51.0s
+full: 300/2285 objects; 61.1s
+full: 350/2285 objects; 71.3s
+full: 400/2285 objects; 80.8s
+full: 450/2285 objects; 91.0s
+full: 500/2285 objects; 101.3s
+full: 550/2285 objects; 111.5s
+full: 600/2285 objects; 121.1s
+full: 650/2285 objects; 130.9s
+full: 700/2285 objects; 141.2s
+full: 750/2285 objects; 151.4s
+full: 800/2285 objects; 161.0s
+full: 850/2285 objects; 170.8s
+full: 900/2285 objects; 181.0s
+full: 950/2285 objects; 191.2s
+full: 1000/2285 objects; 200.8s
+full: 1050/2285 objects; 210.7s
+full: 1100/2285 objects; 220.9s
+full: 1150/2285 objects; 231.3s
+full: 1200/2285 objects; 241.0s
+full: 1250/2285 objects; 250.8s
+full: 1300/2285 objects; 261.1s
+full: 1350/2285 objects; 271.5s
+full: 1400/2285 objects; 281.4s
+full: 1450/2285 objects; 291.1s
+full: 1500/2285 objects; 301.3s
+full: 1550/2285 objects; 311.4s
+full: 1600/2285 objects; 321.2s
+full: 1650/2285 objects; 330.8s
+full: 1700/2285 objects; 340.9s
+full: 1750/2285 objects; 351.2s
+full: 1800/2285 objects; 361.1s
+full: 1850/2285 objects; 370.7s
+full: 1900/2285 objects; 380.8s
+full: 1950/2285 objects; 391.0s
+full: 2000/2285 objects; 401.1s
+full: 2050/2285 objects; 410.6s
+full: 2100/2285 objects; 420.9s
+full: 2150/2285 objects; 431.2s
+full: 2200/2285 objects; 441.5s
+full: 2250/2285 objects; 450.8s
+full: 2285/2285 objects; 458.2s
+{
+  "results": {
+    "baseline": {
+      "miou_18": 0.35046854433533414,
+      "miou_19": 0.3605627130683109,
+      "background_point_fpr": 0.2808815877277999,
+      "any_foreground_recall": 0.7535691348243119,
+      "defined_actions": 18,
+      "macro_negative_any_alarm": 0.019980584194906153,
+      "macro_negative_fp_point_fraction": 0.0022574506781974863
+    },
+    "epoch_5": {
+      "miou_18": 0.345333338001626,
+      "miou_19": 0.35591504057457873,
+      "background_point_fpr": 0.2558146578433086,
+      "any_foreground_recall": 0.726475747590065,
+      "defined_actions": 18,
+      "macro_negative_any_alarm": 0.01878630890569078,
+      "macro_negative_fp_point_fraction": 0.0022908985290032084,
+      "point_transitions": {
+        "baseline_wrong_action_points": 460593,
+        "wrong_action_corrected": 24632,
+        "new_wrong_action": 50875,
+        "correct_action_lost": 112399,
+        "new_background_false_alarms": 18218,
+        "background_false_alarms_removed": 68704
+      }
+    }
+  },
+  "paired_95_intervals": {
+    "miou_18_difference": [
+      -0.010926695292667984,
+      0.0012920669512946708
+    ],
+    "background_point_fpr_difference": [
+      -0.027283444936144378,
+      -0.02270415886001422
+    ]
+  },
+  "joint_interval_criterion_met": false,
+  "baseline_matches_E19_reference": true
+}
+full: evaluation complete.

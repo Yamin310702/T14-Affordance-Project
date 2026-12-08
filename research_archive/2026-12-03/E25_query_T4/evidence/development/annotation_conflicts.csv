@@ -1,0 +1,2 @@
+shape_id,category,class_id,action,full_positive_points,partial_positive_points,handling
+d761518bcbcefa4080067e3fdc6db24c,Chair,6,support,0,1,unknown; exclude only from negative-object alarm evaluation

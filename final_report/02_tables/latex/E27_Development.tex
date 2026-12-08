@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Condition / method & mIoU18 (\%) & BG FPR (\%) & FG recall (\%) \\
+\midrule
+clean / baseline & 46.26 & 25.66 & 88.74 \\
+clean / e24\_fixed & 47.42 & 24.64 & 88.20 \\
+clean / noise\_aug\_e10\_b0.5 & 46.25 & 30.01 & 91.45 \\
+clean / clean\_continue\_e10\_b0.5 & 47.19 & 26.67 & 89.51 \\
+noise\_001 / baseline & 42.92 & 20.99 & 80.25 \\
+noise\_001 / e24\_fixed & 43.38 & 19.97 & 79.51 \\
+noise\_001 / noise\_aug\_e10\_b0.5 & 43.41 & 26.87 & 86.64 \\
+noise\_001 / clean\_continue\_e10\_b0.5 & 43.46 & 21.90 & 81.50 \\
+noise\_002 / baseline & 30.43 & 13.89 & 53.60 \\
+noise\_002 / e24\_fixed & 30.51 & 13.16 & 54.09 \\
+noise\_002 / noise\_aug\_e10\_b0.5 & 33.26 & 20.39 & 71.99 \\
+noise\_002 / clean\_continue\_e10\_b0.5 & 31.27 & 14.75 & 57.28 \\
+\bottomrule
+\end{tabular}
+\caption{E27 diagnostic matched additional epoch 10 / offset 0.5. Development only, 400 objects; no qualifying protected candidate and no confirmation. E28 reuses E27 development adaptively. These are diagnostic settings, not accepted winners.}
+\label{tab:e27_development}
+\end{table*}

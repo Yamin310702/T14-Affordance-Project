@@ -1,0 +1,68 @@
+METHOD AND DATA DICTIONARY
+
+Input: normalized object point coordinates, 2,048 per view, paired with fixed
+canonical action names. Main partial evaluation has four views/object;
+full control has one full 2,048-point cloud/object. Modern predictions are
+argmax over 19 scores (18 actions + none); any-foreground recall counts a
+wrong foreground ACTION as detected foreground, so it is not action accuracy.
+
+Let TP_c, FP_c, FN_c be aggregated point counts for class c.
+IoU_c = TP_c / (TP_c+FP_c+FN_c). Modern fixed-18 mIoU is the mean over the
+18 action labels, excluding none, with empty unions scored zero. Exact old
+pilots may instead use heatmap/aIoU metrics or nan-mean; keep them separate.
+Background-point FPR = foreground predictions on GT-none / all GT-none.
+Any-foreground recall = any foreground prediction on GT-foreground / all
+GT-foreground. Negative-object any-alarm is the proportion of eligible
+object/action pairs with at least one point predicted as that action; it
+has a DIFFERENT denominator. Negative-pair annotation contradictions are
+excluded from secondary alarm denominators, not from localization scoring.
+
+Modern canonical labels (exact strings): grasp, contain, lift, openable,
+layable, sittable, support, wrap_grasp, pourable, move, displaY, pushable,
+pull, listen, wear, press, cut, stab; none=class 18. Preserve label indices.
+Training-name/label-aligned queries are the baseline. Historical replacement
+vocabulary yields much lower values. That change is not a trained model gain.
+
+E24: f' = f + W_down GELU(W_up f + b_up) + b_down, 512->64->512.
+66,112 trainable parameters/head. Frozen OpenAD point extractor and CLIP.
+Cosine text-point logits multiplied by released logit scale. Three heads
+seeded 20261115/16/17, original E23 E22-style additional epoch 10; average
+LOGITS, then subtract .5 from none logit before argmax. Backbone/features
+shared. No geometric smoothing or full-backbone fine-tuning.
+AdamW original head training lr .001, wd .0001; 1,200 training objects,
+four-view batches, 10 epochs. CE class weights sqrt(median(count)/count),
+clipped .5-3, computed using training labels only. E24 itself reuses weights.
+
+E27/E28 use the SAME original E24 initialization for each matched arm, NOT
+E27-trained heads. AdamW lr .0003, wd .0001, 10 ADDITIONAL epochs. Original
+ten E24 head epochs remain part of cumulative cost. Training noise std .01
+on views 0/1, views 2/3 clean, point labels unchanged; no post-noise
+renormalization. Features cached once and shared. E28 background term:
+mean(1-p_none) over training GT-none, coefficient .25. Teacher KL uses T=2,
+coefficient .5, correct-clean-top1 training points only; clean frozen original
+E24 teacher -> mixed clean/noisy student; teacher targets detached. It is a
+local adaptation inspired by consistency/distillation, not a paper reproduction.
+Full exact protocols and source are included. Teacher computation is extra
+cost, not equal FLOPs to the reference arm.
+
+Data: OpenAD official train 16,082 objects; official validation 2,285 objects.
+E24 primary: all official validation 9,140 partial views. E27/E28 training:
+1,200 shared earlier-training objects; reused E27/E28 development 400, unused
+confirmation 800. Exact IDs and prior exclusions in each split_manifest.json.
+400 development objects were already seen in E27 before E28 design. A separate
+future full-shape reservation is not a completed experiment. No official test
+set or unseen-data study is provided.
+
+Statistical intervals: paired whole-object bootstrap, 2,000 draws, preserving
+all four views within each object, with per-study seeds fixed in source.
+Do not bootstrap points as independent samples. Intervals generally condition
+on trained heads and fixed perturbation draws; they do not estimate all
+training-seed or corruption-sampling uncertainty. Report exploratory reused
+validation and unadjusted multiple exploratory comparisons honestly.
+
+Files: .csv tables have units in column names; .json retains original
+fractions unless documented otherwise; .npz count arrays convention is
+object x class x [TP,FP,FN], sometimes with an additional condition axis
+(E19: object x condition x class x 3). Use the matching source, not a guessed
+array layout. Derived point-prediction arrays may contain GT labels but no
+original training point-cloud PKLs are shipped in this report bundle.

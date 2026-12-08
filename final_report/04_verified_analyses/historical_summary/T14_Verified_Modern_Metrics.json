@@ -1,0 +1,353 @@
+{
+  "official_validation": [
+    {
+      "experiment": "E20",
+      "scope": "partial",
+      "baseline_percent": {
+        "miou_18": 40.28932686652633,
+        "background_point_fpr": 28.606930341707976,
+        "any_foreground_recall": 86.71997593969915
+      },
+      "method_percent": {
+        "miou_18": 40.42208711530048,
+        "background_point_fpr": 16.149645556000102,
+        "any_foreground_recall": 76.20406749392308
+      },
+      "changes_pp": {
+        "miou_18": 0.13276024877414727,
+        "background_point_fpr": -12.457284785707873,
+        "any_foreground_recall": -10.515908445776077
+      },
+      "intervals_pp": {
+        "miou_18_difference": [
+          -0.2130849895099507,
+          0.5175889952351087
+        ],
+        "background_point_fpr_difference": [
+          -12.951489609612961,
+          -11.957800174336407
+        ]
+      },
+      "joint_interval_criterion_met": false
+    },
+    {
+      "experiment": "E22",
+      "scope": "partial",
+      "baseline_percent": {
+        "miou_18": 40.28932686652633,
+        "background_point_fpr": 28.606930341707976,
+        "any_foreground_recall": 86.71997593969915
+      },
+      "method_percent": {
+        "miou_18": 40.517554015790715,
+        "background_point_fpr": 25.937698649089384,
+        "any_foreground_recall": 84.97516541223474
+      },
+      "changes_pp": {
+        "miou_18": 0.22822714926438437,
+        "background_point_fpr": -2.6692316926185917,
+        "any_foreground_recall": -1.7448105274644092
+      },
+      "intervals_pp": {
+        "miou_18_difference": [
+          -0.15918460577835358,
+          0.7405706889401732
+        ],
+        "background_point_fpr_difference": [
+          -2.8727789656635814,
+          -2.473650923805164
+        ]
+      },
+      "joint_interval_criterion_met": false
+    },
+    {
+      "experiment": "E24",
+      "scope": "partial",
+      "baseline_percent": {
+        "miou_18": 40.28932686652633,
+        "background_point_fpr": 28.606930341707976,
+        "any_foreground_recall": 86.71997593969915
+      },
+      "method_percent": {
+        "miou_18": 40.75279836731917,
+        "background_point_fpr": 27.437991505235626,
+        "any_foreground_recall": 85.99473186196728
+      },
+      "changes_pp": {
+        "miou_18": 0.46347150079284205,
+        "background_point_fpr": -1.1689388364723499,
+        "any_foreground_recall": -0.7252440777318725
+      },
+      "intervals_pp": {
+        "miou_18_difference": [
+          0.12883944987402113,
+          0.9787186170250666
+        ],
+        "background_point_fpr_difference": [
+          -1.3712949116953461,
+          -0.9696102407953106
+        ],
+        "foreground_recall_difference": [
+          -0.864044209243343,
+          -0.5979617403354373
+        ]
+      },
+      "joint_interval_criterion_met": true,
+      "recall_interval_above_minus_2pp": true
+    },
+    {
+      "experiment": "E20",
+      "scope": "full",
+      "baseline_percent": {
+        "miou_18": 35.04685443353341,
+        "background_point_fpr": 28.08815877277999,
+        "any_foreground_recall": 75.35691348243118
+      },
+      "method_percent": {
+        "miou_18": 33.45240394675367,
+        "background_point_fpr": 15.147454281129347,
+        "any_foreground_recall": 60.07333345337991
+      },
+      "changes_pp": {
+        "miou_18": -1.594450486779742,
+        "background_point_fpr": -12.940704491650644,
+        "any_foreground_recall": -15.283580029051272
+      },
+      "intervals_pp": {
+        "miou_18_difference": [
+          -1.9923478240868715,
+          -1.1252478791076905
+        ],
+        "background_point_fpr_difference": [
+          -13.467697152284005,
+          -12.42589304514549
+        ]
+      },
+      "joint_interval_criterion_met": false
+    },
+    {
+      "experiment": "E22",
+      "scope": "full",
+      "baseline_percent": {
+        "miou_18": 35.04685443353341,
+        "background_point_fpr": 28.08815877277999,
+        "any_foreground_recall": 75.35691348243118
+      },
+      "method_percent": {
+        "miou_18": 34.5333338001626,
+        "background_point_fpr": 25.58146578433086,
+        "any_foreground_recall": 72.64757475900649
+      },
+      "changes_pp": {
+        "miou_18": -0.5135206333708098,
+        "background_point_fpr": -2.5066929884491316,
+        "any_foreground_recall": -2.7093387234246933
+      },
+      "intervals_pp": {
+        "miou_18_difference": [
+          -1.0926695292667983,
+          0.1292066951294671
+        ],
+        "background_point_fpr_difference": [
+          -2.7283444936144376,
+          -2.2704158860014223
+        ]
+      },
+      "joint_interval_criterion_met": false
+    },
+    {
+      "experiment": "E24",
+      "scope": "full",
+      "baseline_percent": {
+        "miou_18": 35.04685443353341,
+        "background_point_fpr": 28.08815877277999,
+        "any_foreground_recall": 75.35691348243118
+      },
+      "method_percent": {
+        "miou_18": 35.12395683217278,
+        "background_point_fpr": 27.26295500405154,
+        "any_foreground_recall": 74.66522010540089
+      },
+      "changes_pp": {
+        "miou_18": 0.07710239863936863,
+        "background_point_fpr": -0.8252037687284499,
+        "any_foreground_recall": -0.6916933770302904
+      },
+      "intervals_pp": {
+        "miou_18_difference": [
+          -0.4465024989346447,
+          0.8043446868137873
+        ],
+        "background_point_fpr_difference": [
+          -1.0827757538181302,
+          -0.545821411113409
+        ],
+        "foreground_recall_difference": [
+          -0.8913356654615974,
+          -0.4943533616183721
+        ]
+      },
+      "joint_interval_criterion_met": false,
+      "recall_interval_above_minus_2pp": true
+    }
+  ],
+  "adapter_confirmation": [
+    {
+      "experiment": "E20",
+      "scope": "200 training confirmation objects",
+      "baseline_percent": {
+        "miou_18": 48.19251255195749,
+        "background_point_fpr": 32.115658488181104,
+        "any_foreground_recall": 92.13701504344985
+      },
+      "method_percent": {
+        "miou_18": 49.31877865357749,
+        "background_point_fpr": 20.10607042086084,
+        "any_foreground_recall": 84.89549679254878
+      },
+      "changes_pp": {
+        "miou_18": 1.126266101619997,
+        "background_point_fpr": -12.009588067320266,
+        "any_foreground_recall": -7.241518250901066
+      },
+      "intervals_pp": {
+        "miou_18_difference": [
+          0.309775555196396,
+          2.008458632838494
+        ],
+        "background_point_fpr_difference": [
+          -13.645515714473413,
+          -10.589992145699595
+        ]
+      },
+      "joint_interval_criterion_met": true
+    },
+    {
+      "experiment": "E21",
+      "scope": "300 training confirmation objects",
+      "baseline_percent": {
+        "miou_18": 49.51814713700748,
+        "background_point_fpr": 26.80505775918351,
+        "any_foreground_recall": 90.4203551460062
+      },
+      "method_percent": {
+        "miou_18": 49.55286576066801,
+        "background_point_fpr": 18.266710572148064,
+        "any_foreground_recall": 84.82554742553975
+      },
+      "changes_pp": {
+        "miou_18": 0.03471862366053102,
+        "background_point_fpr": -8.538347187035445,
+        "any_foreground_recall": -5.594807720466449
+      },
+      "intervals_pp": {
+        "miou_18_difference": [
+          -0.74981264897243,
+          0.6070541075846332
+        ],
+        "background_point_fpr_difference": [
+          -9.54144384427706,
+          -7.534487252719958
+        ]
+      },
+      "joint_interval_criterion_met": false
+    },
+    {
+      "experiment": "E22",
+      "scope": "350 training confirmation objects",
+      "baseline_percent": {
+        "miou_18": 49.32602510620876,
+        "background_point_fpr": 30.431449234617048,
+        "any_foreground_recall": 88.41757270969045
+      },
+      "method_percent": {
+        "miou_18": 50.439389828305124,
+        "background_point_fpr": 27.63779520990155,
+        "any_foreground_recall": 86.59907378939047
+      },
+      "changes_pp": {
+        "miou_18": 1.1133647220963638,
+        "background_point_fpr": -2.7936540247154973,
+        "any_foreground_recall": -1.818498920299973
+      },
+      "intervals_pp": {
+        "miou_18_difference": [
+          0.037300253762918435,
+          1.9661023553494255
+        ],
+        "background_point_fpr_difference": [
+          -3.3256658096784033,
+          -2.274046192585149
+        ]
+      },
+      "joint_interval_criterion_met": true
+    },
+    {
+      "experiment": "E23",
+      "scope": "800 E23 confirmation objects",
+      "baseline_percent": {
+        "miou_18": 50.021623421557905,
+        "background_point_fpr": 28.34925286327845,
+        "any_foreground_recall": 88.93215820796826
+      },
+      "method_percent": {
+        "miou_18": 51.30118552269602,
+        "background_point_fpr": 16.947625864948698,
+        "any_foreground_recall": 81.00367829393288
+      },
+      "changes_pp": {
+        "miou_18": 1.2795621011381115,
+        "background_point_fpr": -11.401626998329753,
+        "any_foreground_recall": -7.928479914035378
+      },
+      "intervals_pp": {
+        "miou_18_difference": [
+          0.14695003520580813,
+          2.190563871820056
+        ],
+        "background_point_fpr_difference": [
+          -12.2240163924501,
+          -10.638463794743904
+        ]
+      },
+      "joint_interval_criterion_met": true,
+      "practical_stability_rule_met": false
+    },
+    {
+      "experiment": "E24",
+      "scope": "800 different E24 confirmation objects",
+      "baseline_percent": {
+        "miou_18": 48.26342905921346,
+        "background_point_fpr": 26.92976416368153,
+        "any_foreground_recall": 87.91243824519898
+      },
+      "method_percent": {
+        "miou_18": 51.44511891447616,
+        "background_point_fpr": 25.81802313832023,
+        "any_foreground_recall": 87.41350336166991
+      },
+      "changes_pp": {
+        "miou_18": 3.1816898552627038,
+        "background_point_fpr": -1.111741025361301,
+        "any_foreground_recall": -0.4989348835290741
+      },
+      "intervals_pp": {
+        "miou_18_difference": [
+          1.0155778632078234,
+          4.540342437726859
+        ],
+        "background_point_fpr_difference": [
+          -1.4588014710693367,
+          -0.7398286153260406
+        ],
+        "foreground_recall_difference": [
+          -0.721437020516445,
+          -0.27827743246939607
+        ]
+      },
+      "joint_interval_criterion_met": true,
+      "recall_interval_above_minus_2pp": true
+    }
+  ],
+  "note": "All changes are paired within an experiment. Do not add gains across experiments. Confirmation groups differ and may have been seen by the pretrained backbone."
+}

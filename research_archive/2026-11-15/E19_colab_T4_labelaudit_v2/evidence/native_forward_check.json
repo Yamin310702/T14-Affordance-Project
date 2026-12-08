@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "device": "cuda",
+  "shape_id": "0dacd08b-26eb-4cbb-9bb7-0efec828d1ed",
+  "views": 4,
+  "max_absolute_probability_difference": 3.5762786865234375e-07,
+  "argmax_identical": true,
+  "scope": "single-object implementation check, not a dataset accuracy result"
+}

@@ -1,0 +1,14 @@
+{
+  "notebook_schema": "passed",
+  "code_syntax": "passed",
+  "embedded_current_source": "exact",
+  "unchanged_E27_asset_manifest_and_noise": "passed",
+  "local_CPU_engineering_smoke_paths": 9,
+  "frozen_encoders": "verified",
+  "automated_tests_passed": 15,
+  "research_T4_training": "not run",
+  "research_improvement": "not established",
+  "development": "adaptive reuse of E27 development, explicitly disclosed",
+  "confirmation": "unused E27 group, blocked unless a protected arm qualifies",
+  "notebook_sha256": "3fe3dc647b07172d1e6251de9fa2cebb12b39188f2ed99b5f414dfc80c78d1b3"
+}

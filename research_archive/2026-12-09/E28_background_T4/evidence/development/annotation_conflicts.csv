@@ -1,0 +1,2 @@
+shape_id,category,class_id,action,full_positive_points,partial_positive_points,handling
+602a5c8374c43b5b15aeed7f5b31dcf5,Door,3,openable,0,3,unknown; exclude only from negative-object alarm evaluation

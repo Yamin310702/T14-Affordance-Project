@@ -1,0 +1,4 @@
+shape_id,category,class_id,action,full_positive_points,partial_positive_points,handling
+1dcd4c56e6f5f9ad91d8472e7a2bf52a,Door,3,openable,0,1,unknown; exclude only from negative-object alarm evaluation
+45ba72a5187c5fd7b9c6deef486a7d8,Vase,8,pourable,0,2,unknown; exclude only from negative-object alarm evaluation
+c721d74df984ce23ac3de8d2d6e98e61,Door,3,openable,0,2,unknown; exclude only from negative-object alarm evaluation

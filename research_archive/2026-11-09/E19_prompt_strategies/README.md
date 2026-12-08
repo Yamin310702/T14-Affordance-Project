@@ -1,6 +1,6 @@
 # E19: current main-project experiment
 
-Updated 2026-11-09. **Implementation and smoke verification complete. Full validation experiment not yet run.** No E19 improvement claim is supported yet.
+Status updated 2026-11-15. **Full partial-view and full-shape-control T4 runs completed under label-audit v2; evidence verified.** Canonical names outperform the tested paraphrases on 18-action mIoU. Read the [verified results](../../2026-11-15/E19_colab_T4_labelaudit_v2/README.md) and [label-audit amendment](../../../colab/e19/PROTOCOL_LABEL_AUDIT_V2.md). The initial CPU/MPS implementation and its original protocol below remain historical records; the completed CUDA v2 run uses the separately archived runner and eligibility rule.
 
 This implements the current Team 07 proposal: frozen OpenAD, identical geometry, and three query strategies. The user selected the label-aligned canonical baseline, not the older replacement vocabulary. This replaces the older K=1/3/5 plan in the historical handoff.
 
@@ -53,7 +53,7 @@ Both commands use all eligible validation shapes and 2,000 paired object bootstr
 - `negative_object_action.csv`: annotation-negative false-positive point fractions and any-point alarms.
 - `per_action_summary.csv`: per-action global IoU and false-alarm summaries.
 
-AUC and per-point qualitative exports are not implemented in this initial runner. No AUC or visualization result is claimed. Full-run result interpretation and figures remain subsequent work.
+AUC and per-point qualitative exports are not implemented in this initial runner. No AUC or visualization result is claimed. The verified full-run interpretation and overview figure are now available in the linked 2026-11-15 result record. Raw pointwise qualitative exports remain unimplemented.
 
 ## Claim limits
 

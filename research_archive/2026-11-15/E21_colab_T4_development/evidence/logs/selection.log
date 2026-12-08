@@ -1,0 +1,45 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e21-tools/run_e21.py', '--phase', 'selection', '--assets', '/content/T14-E21-assets', '--repo', '/content/T14-E21-20261114-211300/OpenAD', '--results', '/content/T14-E21-20261114-211300/results']
+DGCNN CLIP device: cuda
+selection: 1/200 objects; 0.4s
+selection: 25/200 objects; 6.2s
+selection: 50/200 objects; 11.4s
+selection: 75/200 objects; 17.2s
+selection: 100/200 objects; 22.5s
+selection: 125/200 objects; 27.9s
+selection: 150/200 objects; 33.8s
+selection: 175/200 objects; 39.1s
+selection: 200/200 objects; 45.1s
+baseline: mIoU18=52.467% background FPR=25.643%
+fit_global: mIoU18=53.342% background FPR=15.730%
+action_lambda_0: mIoU18=52.323% background FPR=22.966%
+action_lambda_0.002: mIoU18=52.323% background FPR=22.966%
+action_lambda_0.01: mIoU18=52.323% background FPR=22.966%
+action_lambda_0.05: mIoU18=52.399% background FPR=23.397%
+{
+  "phase": "selection",
+  "status": "complete",
+  "winner": {
+    "name": "fit_global",
+    "thresholds": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ]
+  }
+}

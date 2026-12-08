@@ -1,0 +1,13 @@
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Method & ms/object & Allocated MiB & Views/s \\
+\midrule
+canonical & 221.53 & 1570.70 & 18.06 \\
+e24 & 225.91 & 1571.46 & 17.71 \\
+\bottomrule
+\end{tabular}
+\caption{Tesla T4, 100 objects, four views/object, three timing repetitions per method. GPU inference segment only; excludes loading, preprocessing, text encoding and host transfers. Allocated memory is not reserved memory or total device memory.}
+\label{tab:e24_cost}
+\end{table*}

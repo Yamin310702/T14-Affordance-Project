@@ -1,0 +1,26 @@
+{
+  "subset_manifest.json": {
+    "bytes": 20398,
+    "sha256": "6ff1723d527d602f273c992a6c8a64baa9da4162e4d97ef8b76def795273d7c2"
+  },
+  "confirmation/data/partial_view_train_data.pkl": {
+    "bytes": 32863266,
+    "sha256": "c3f87315d2f996154861cb9e365efb880c57569f83a086f210b772d5fee212e2"
+  },
+  "confirmation/data/full_shape_train_data.pkl": {
+    "bytes": 8228569,
+    "sha256": "c8f8a14b0ff8954081c7fe19adf3e78b9cb62a40396e427cf33f4f3af7ddb6ac"
+  },
+  "calibration/data/partial_view_train_data.pkl": {
+    "bytes": 32863249,
+    "sha256": "16f6c8030f5bb64a35261be517d84fe43b23e3fec4d62a0a9f6c66e61a3225e5"
+  },
+  "calibration/data/full_shape_train_data.pkl": {
+    "bytes": 8228552,
+    "sha256": "b5c8a0090d9ffce7fe45e50a2c5f9535f22f7cc9437967dacf68e3549b60c667"
+  },
+  "checkpoints/best_model_openad_pn2_partial.t7": {
+    "bytes": 7230839,
+    "sha256": "cbcfe9ff70448d97a7047f1ade817645a9be29dd2782fba57776792a8210f2ae"
+  }
+}

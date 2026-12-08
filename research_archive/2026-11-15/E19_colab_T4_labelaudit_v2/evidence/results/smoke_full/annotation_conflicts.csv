@@ -1,0 +1,15 @@
+shape_id,category,class_id,action,full_positive_points,partial_positive_points,handling
+1eb5613aa22df87b8ef9327f5d5c024d,Chair,6,support,0,2,unknown; exclude only from negative-object alarm evaluation
+23d8f4bc9f6ef1e79ba80f08c401fbed,Door,3,openable,0,2,unknown; exclude only from negative-object alarm evaluation
+35e8b034d84f60cb4d226702c1bfe9e2,Chair,6,support,0,3,unknown; exclude only from negative-object alarm evaluation
+38436cce91dfe9a340b2974a4bd47901,Chair,6,support,0,3,unknown; exclude only from negative-object alarm evaluation
+3ab8bb866d7a6c6ed493bfe20f94b6ab,Refrigerator,3,openable,0,9,unknown; exclude only from negative-object alarm evaluation
+3d029e681e0b4a0c12bdfd84d1dcaa33,Chair,6,support,0,4,unknown; exclude only from negative-object alarm evaluation
+55941165e4a7ffce368b7a773edbca80,Door,3,openable,0,1,unknown; exclude only from negative-object alarm evaluation
+a12d6ad9561fd39bca2bec46a3b47519,Chair,6,support,0,2,unknown; exclude only from negative-object alarm evaluation
+c6c7820d5e2f0011c2bf2dcc31ba1713,Chair,6,support,0,7,unknown; exclude only from negative-object alarm evaluation
+cc198051642f31029a88326b888756d7,StorageFurniture,3,openable,0,13,unknown; exclude only from negative-object alarm evaluation
+f215c608fe63e97d4aada2bcdc05aa43,Chair,6,support,0,8,unknown; exclude only from negative-object alarm evaluation
+f6a61fe956c94edeb5e4c1add293da95,Bowl,7,wrap_grasp,0,4,unknown; exclude only from negative-object alarm evaluation
+f8bc242792ecc571de34f904d1d73236,Door,12,pull,0,3,unknown; exclude only from negative-object alarm evaluation
+fa27c1b8dac76b6d1f285be552b78f9a,Chair,6,support,0,5,unknown; exclude only from negative-object alarm evaluation

@@ -1,0 +1,25 @@
+{
+  "status": "prepared_no_official_T4_scores",
+  "local_cpu_smokes": {
+    "partial": {
+      "record_sha256": "f97263456cf7c59885cc0e44bc1c9df04dea6a2dccbdbe989f28bdc630460706",
+      "objects": 2,
+      "views": 8
+    },
+    "full": {
+      "record_sha256": "8faded37d13167de621e9d77f440b49eb39e68d9aa6ed51d08f1592daa6529d5",
+      "objects": 2,
+      "views": 2
+    }
+  },
+  "synthetic_engineering_tests_passed": 2,
+  "notebook_sha256": "6eb3021406fba2e65f4775b788b37ce89e0612927125209fe9223448159721d8",
+  "notebook_cells": 37,
+  "embedded_helpers_exact": true,
+  "all_archive_members_and_hashes_verified": true,
+  "archive": {
+    "filename": "T14-E24-official-validation-assets.zip",
+    "bytes": 253775804,
+    "sha256": "8e354eccb902b6cb0088b89fd647ce534730ac96d1137a3079a7a13ae48b9111"
+  }
+}

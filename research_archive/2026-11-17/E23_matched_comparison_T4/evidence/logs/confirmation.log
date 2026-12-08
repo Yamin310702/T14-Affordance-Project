@@ -1,0 +1,13 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e23-tools/run_comparison.py', '--stage', 'confirmation', '--assets', '/content/T14-E23-comparison-assets', '--repo', '/content/T14-E23-comparison-20261117-014947/OpenAD', '--run', '/content/T14-E23-comparison-20261117-014947']
+DGCNN CLIP device: cuda
+Scored objects: 100 / 800
+Scored objects: 200 / 800
+Scored objects: 300 / 800
+Scored objects: 400 / 800
+Scored objects: 500 / 800
+Scored objects: 600 / 800
+Scored objects: 700 / 800
+Scored objects: 800 / 800
+Locked result: e22_style_e10 {'miou_18': 0.5130118552269601, 'miou_19': 0.5203170460378312, 'background_point_fpr': 0.16947625864948698, 'any_foreground_recall': 0.8100367829393288, 'defined_actions': 18, 'macro_negative_any_alarm': 0.009521650725425457, 'macro_negative_fp_point_fraction': 0.0007905762700181886, 'point_transitions': {'baseline_wrong_action_points': 641870, 'wrong_action_corrected': 40321, 'new_wrong_action': 41297, 'correct_action_lost': 289769, 'new_background_false_alarms': 5, 'background_false_alarms_removed': 305824}} vs canonical {'miou_18': 0.500216234215579, 'miou_19': 0.5064056090084572, 'background_point_fpr': 0.2834925286327845, 'any_foreground_recall': 0.8893215820796826, 'defined_actions': 18, 'macro_negative_any_alarm': 0.013446605608268221, 'macro_negative_fp_point_fraction': 0.0010450756824374183} {'miou_18_difference': [0.0014695003520580814, 0.02190563871820056], 'background_point_fpr_difference': [-0.12224016392450099, -0.10638463794743905]} stability: False
+confirmation complete

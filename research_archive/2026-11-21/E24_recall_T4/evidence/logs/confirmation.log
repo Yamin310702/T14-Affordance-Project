@@ -1,0 +1,13 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e24-recall-tools/run_recall.py', '--stage', 'confirmation', '--assets', '/content/T14-E24-recall-assets', '--repo', '/content/T14-E24-recall-20261120-200759/OpenAD', '--run', '/content/T14-E24-recall-20261120-200759']
+DGCNN CLIP device: cuda
+Objects: 1/800
+Objects: 100/800
+Objects: 200/800
+Objects: 300/800
+Objects: 400/800
+Objects: 500/800
+Objects: 600/800
+Objects: 700/800
+Objects: 800/800
+Paired intervals: {'miou_18_difference': [0.010155778632078234, 0.04540342437726859], 'background_point_fpr_difference': [-0.014588014710693367, -0.007398286153260406], 'foreground_recall_difference': [-0.00721437020516445, -0.0027827743246939605]} All three targets: True

@@ -1,0 +1,286 @@
+{
+  "experiment": "E20_background_margin",
+  "status": "complete",
+  "phase": "confirmation",
+  "device": "cuda",
+  "grid": [
+    0,
+    0.025,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1,
+    1.5,
+    2
+  ],
+  "protocol_sha256": "7a5dd4a547414314f30f3c1d33df12884a00717e088aec3745ebeed8fb735636",
+  "runner_sha256": "bf969f848b72f10de0ff4f980fac45058ce102f04fec474571d795254b362112",
+  "geometry_sha256": "9ed5267e6e4424dd7436f08beb3f79538658792f55a5637f8d401390a89e1a92",
+  "audit_sha256": "6c93bf194919a69b0dc027269b2694bc4ca54e8c17280b84189646f87479f9d5",
+  "checkpoint_sha256": "cbcfe9ff70448d97a7047f1ade817645a9be29dd2782fba57776792a8210f2ae",
+  "subset_manifest_sha256": "6ff1723d527d602f273c992a6c8a64baa9da4162e4d97ef8b76def795273d7c2",
+  "scope": "training-only calibration/confirmation; selected objects can belong to checkpoint training, not unseen-object validation",
+  "torch_version": "2.5.1+cu121",
+  "gpu_name": "Tesla T4",
+  "locked_setting_sha256": "5384bd3e8edce6d2963ccca8f76b05a872b37650efd80f6c1d0b209825251a02",
+  "objects": 200,
+  "views": 800,
+  "selected_b": 0.75,
+  "baseline": {
+    "miou_18": 0.4819251255195749,
+    "miou_19": 0.48971495088094963,
+    "background_point_fpr": 0.32115658488181104,
+    "any_foreground_recall": 0.9213701504344984,
+    "defined_actions": 18,
+    "b": 0.0,
+    "macro_negative_object_any_alarm": 0.028153537646321336,
+    "macro_negative_object_fp_fraction": 0.0017554188024538492,
+    "per_action_negative": [
+      {
+        "action": "grasp",
+        "negative_objects": 137,
+        "any_alarm_rate": 0.06569343065693431,
+        "mean_false_positive_point_fraction": 0.005879868556113139
+      },
+      {
+        "action": "contain",
+        "negative_objects": 121,
+        "any_alarm_rate": 0.06611570247933884,
+        "mean_false_positive_point_fraction": 0.007504802104855372
+      },
+      {
+        "action": "lift",
+        "negative_objects": 191,
+        "any_alarm_rate": 0.010471204188481676,
+        "mean_false_positive_point_fraction": 1.4699566426701571e-05
+      },
+      {
+        "action": "openable",
+        "negative_objects": 137,
+        "any_alarm_rate": 0.13138686131386862,
+        "mean_false_positive_point_fraction": 0.004375819742244526
+      },
+      {
+        "action": "layable",
+        "negative_objects": 191,
+        "any_alarm_rate": 0.0,
+        "mean_false_positive_point_fraction": 0.0
+      },
+      {
+        "action": "sittable",
+        "negative_objects": 183,
+        "any_alarm_rate": 0.00546448087431694,
+        "mean_false_positive_point_fraction": 2.0011526639344263e-06
+      },
+      {
+        "action": "support",
+        "negative_objects": 175,
+        "any_alarm_rate": 0.017142857142857144,
+        "mean_false_positive_point_fraction": 0.0011934988839285715
+      },
+      {
+        "action": "wrap_grasp",
+        "negative_objects": 167,
+        "any_alarm_rate": 0.059880239520958084,
+        "mean_false_positive_point_fraction": 0.007517192178143712
+      },
+      {
+        "action": "pourable",
+        "negative_objects": 160,
+        "any_alarm_rate": 0.0375,
+        "mean_false_positive_point_fraction": 0.00210723876953125
+      },
+      {
+        "action": "move",
+        "negative_objects": 183,
+        "any_alarm_rate": 0.04918032786885246,
+        "mean_false_positive_point_fraction": 0.0014915257855191257
+      },
+      {
+        "action": "displaY",
+        "negative_objects": 173,
+        "any_alarm_rate": 0.011560693641618497,
+        "mean_false_positive_point_fraction": 0.0011614319906069364
+      },
+      {
+        "action": "pushable",
+        "negative_objects": 191,
+        "any_alarm_rate": 0.010471204188481676,
+        "mean_false_positive_point_fraction": 1.0225785340314137e-05
+      },
+      {
+        "action": "pull",
+        "negative_objects": 193,
+        "any_alarm_rate": 0.02072538860103627,
+        "mean_false_positive_point_fraction": 0.00032067175356217617
+      },
+      {
+        "action": "listen",
+        "negative_objects": 191,
+        "any_alarm_rate": 0.005235602094240838,
+        "mean_false_positive_point_fraction": 1.5338678010471203e-05
+      },
+      {
+        "action": "wear",
+        "negative_objects": 191,
+        "any_alarm_rate": 0.010471204188481676,
+        "mean_false_positive_point_fraction": 2.556446335078534e-06
+      },
+      {
+        "action": "press",
+        "negative_objects": 182,
+        "any_alarm_rate": 0.0,
+        "mean_false_positive_point_fraction": 0.0
+      },
+      {
+        "action": "cut",
+        "negative_objects": 183,
+        "any_alarm_rate": 0.0,
+        "mean_false_positive_point_fraction": 0.0
+      },
+      {
+        "action": "stab",
+        "negative_objects": 183,
+        "any_alarm_rate": 0.00546448087431694,
+        "mean_false_positive_point_fraction": 6.670508879781421e-07
+      }
+    ]
+  },
+  "adjusted": {
+    "miou_18": 0.4931877865357749,
+    "miou_19": 0.5038221535291282,
+    "background_point_fpr": 0.2010607042086084,
+    "any_foreground_recall": 0.8489549679254879,
+    "defined_actions": 18,
+    "b": 0.75,
+    "macro_negative_object_any_alarm": 0.021949309729450014,
+    "macro_negative_object_fp_fraction": 0.0011762412824271784,
+    "per_action_negative": [
+      {
+        "action": "grasp",
+        "negative_objects": 137,
+        "any_alarm_rate": 0.058394160583941604,
+        "mean_false_positive_point_fraction": 0.004299191662864963
+      },
+      {
+        "action": "contain",
+        "negative_objects": 121,
+        "any_alarm_rate": 0.05785123966942149,
+        "mean_false_positive_point_fraction": 0.00476881295196281
+      },
+      {
+        "action": "lift",
+        "negative_objects": 191,
+        "any_alarm_rate": 0.010471204188481676,
+        "mean_false_positive_point_fraction": 1.4699566426701571e-05
+      },
+      {
+        "action": "openable",
+        "negative_objects": 137,
+        "any_alarm_rate": 0.10218978102189781,
+        "mean_false_positive_point_fraction": 0.0023237910583941606
+      },
+      {
+        "action": "layable",
+        "negative_objects": 191,
+        "any_alarm_rate": 0.0,
+        "mean_false_positive_point_fraction": 0.0
+      },
+      {
+        "action": "sittable",
+        "negative_objects": 183,
+        "any_alarm_rate": 0.0,
+        "mean_false_positive_point_fraction": 0.0
+      },
+      {
+        "action": "support",
+        "negative_objects": 175,
+        "any_alarm_rate": 0.011428571428571429,
+        "mean_false_positive_point_fraction": 0.0004366629464285714
+      },
+      {
+        "action": "wrap_grasp",
+        "negative_objects": 167,
+        "any_alarm_rate": 0.04790419161676647,
+        "mean_false_positive_point_fraction": 0.0062877175336826345
+      },
+      {
+        "action": "pourable",
+        "negative_objects": 160,
+        "any_alarm_rate": 0.03125,
+        "mean_false_positive_point_fraction": 0.00172271728515625
+      },
+      {
+        "action": "move",
+        "negative_objects": 183,
+        "any_alarm_rate": 0.03278688524590164,
+        "mean_false_positive_point_fraction": 0.0006683849897540984
+      },
+      {
+        "action": "displaY",
+        "negative_objects": 173,
+        "any_alarm_rate": 0.011560693641618497,
+        "mean_false_positive_point_fraction": 0.00048263638005780347
+      },
+      {
+        "action": "pushable",
+        "negative_objects": 191,
+        "any_alarm_rate": 0.005235602094240838,
+        "mean_false_positive_point_fraction": 6.391115837696335e-07
+      },
+      {
+        "action": "pull",
+        "negative_objects": 193,
+        "any_alarm_rate": 0.015544041450777202,
+        "mean_false_positive_point_fraction": 0.0001562247004533679
+      },
+      {
+        "action": "listen",
+        "negative_objects": 191,
+        "any_alarm_rate": 0.005235602094240838,
+        "mean_false_positive_point_fraction": 8.947562172774868e-06
+      },
+      {
+        "action": "wear",
+        "negative_objects": 191,
+        "any_alarm_rate": 0.005235602094240838,
+        "mean_false_positive_point_fraction": 1.9173347513089004e-06
+      },
+      {
+        "action": "press",
+        "negative_objects": 182,
+        "any_alarm_rate": 0.0,
+        "mean_false_positive_point_fraction": 0.0
+      },
+      {
+        "action": "cut",
+        "negative_objects": 183,
+        "any_alarm_rate": 0.0,
+        "mean_false_positive_point_fraction": 0.0
+      },
+      {
+        "action": "stab",
+        "negative_objects": 183,
+        "any_alarm_rate": 0.0,
+        "mean_false_positive_point_fraction": 0.0
+      }
+    ]
+  },
+  "evaluation_seconds": 46.35351437899999,
+  "joint_point_estimate_gain": true,
+  "alarm_monotonicity_verified": true,
+  "paired_95_intervals": {
+    "miou_18_difference": [
+      0.00309775555196396,
+      0.020084586328384942
+    ],
+    "background_point_fpr_difference": [
+      -0.13645515714473413,
+      -0.10589992145699595
+    ]
+  },
+  "joint_interval_criterion_met": true
+}

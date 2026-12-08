@@ -1,0 +1,48 @@
+T14 E24 — matched T4 time and memory benchmark
+
+1. Open T14_E24_T4_Cost_Benchmark.ipynb in Google Colab.
+   Either teammate can run it from Mac or Windows; no local Conda install needed.
+2. Select Runtime > Change runtime type > T4 GPU.
+3. Run notebook sections 1–3 in order (setup, visible helpers, archived source).
+4. Upload T14-E24-official-validation-assets.zip to /content using Files.
+   Use the existing 253,775,804-byte official E24 package, not the 1.64 GB backup.
+   If its extracted input folder already exists in the runtime, reuse it.
+5. Run section 4 to verify the upload and section 5 to align the CUDA pins.
+6. Run every section 6 writefile/configuration cell.
+7. Run section 7: two-object real-T4 smoke for both methods. Stop on failure.
+8. Run section 8: six fresh processes, 100 objects per block, three timing
+   repetitions for canonical and E24. This does not train anything.
+9. Run section 9 to view the table and download the evidence ZIP. Share that ZIP
+   for verification before adding the numbers to the final report.
+
+After a failure, run the final export_evidence() cell to download the logs.
+Do not change model settings or disable the prediction-parity checks.
+Existing output folders are protected. To start a fresh attempt, rerun the
+initialization cell and continue in order, keeping the existing assets/runtime.
+Do not leave the runtime running after downloading the evidence.
+
+What is measured
+- GPU point-feature extraction plus canonical or E24 prediction computation.
+- Each object is four partial views of 2048 points each.
+- Inputs, model precision, source and released checkpoint are matched.
+- E24 computes features once, applies the three frozen epoch-10 adapters,
+  averages their logit maps, and applies the fixed background offset 0.5.
+- Disk I/O, CPU preparation, transfers, loading, text encoding and metrics
+  are excluded from latency. Report these exclusions alongside the table.
+- Peak allocated/reserved memory includes resident model/text modules,
+  E24 adapters when applicable, active input and forward temporaries.
+- Means/ranges describe repeated timings, not accuracy uncertainty.
+
+Outputs
+matched/benchmark_table.csv — paired cost table
+matched/benchmark_summary.json — verified summary and latency ratio
+matched/<method>_repeat<0,1,2>/latencies.csv — per-object wall/CUDA-event times
+matched/<method>_repeat<0,1,2>/run.json — identities, parity and peak GPU memory
+logs/ — complete setup, smoke and benchmark logs
+code/ — readable helpers, protocol and reference prediction fingerprints
+
+Local validation only
+Both two-object CPU engineering model paths matched the saved official
+predictions. CPU runs contain no benchmark timings and cannot enter the final
+summary. Four synthetic tests cover units and rejection of invalid evidence.
+No new T4 timing/memory result has been produced locally.

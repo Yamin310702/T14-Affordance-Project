@@ -1,0 +1,143 @@
+--- original_E19_CPU_MPS.py
++++ E19_CUDA_label_audit_v2.py
+@@ -10,6 +10,7 @@
+ import json
+ import os
+ from pathlib import Path
++from audit_labels import audit_annotations, is_negative
+ import sys
+ import time
+ import traceback
+@@ -17,7 +18,7 @@
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ DEFAULT_REPO = Path('/Users/yaminmyataung/Open-Vocabulary-Affordance-Detection-in-3D-Point-Clouds')
+-STUDY = ROOT / 'research_archive/2026-11-09/E19_prompt_strategies'
++STUDY = Path(__file__).resolve().parent
+ CONDITIONS = ('A_canonical', 'B_single_paraphrase', 'C_three_map_average')
+ LABELS = ['grasp','contain','lift','openable','layable','sittable','support','wrap_grasp',
+           'pourable','move','displaY','pushable','pull','listen','wear','press','cut','stab']
+@@ -95,7 +96,7 @@
+     ap.add_argument('--repo',type=Path,default=DEFAULT_REPO)
+     ap.add_argument('--checkpoint',type=Path)
+     ap.add_argument('--split',choices=['partial','full'],required=True)
+-    ap.add_argument('--device',choices=['cpu','mps'],default='cpu')
++    ap.add_argument('--device',choices=['cpu','mps','cuda'],default='cpu')
+     ap.add_argument('--max-shapes',type=int,default=0,help='0: all validation shapes; positive values are smoke checks')
+     ap.add_argument('--prompts',type=Path,default=STUDY/'prompts.json')
+     ap.add_argument('--output-dir',type=Path,required=True)
+@@ -117,7 +118,11 @@
+             'checkpoint':str(checkpoint),'checkpoint_sha256':digest(checkpoint),
+             'max_shapes':args.max_shapes,'bootstrap_resamples':args.bootstrap,
+             'claim_scope':'smoke check only' if args.max_shapes else 'exploratory reused validation; not held-out confirmation',
+-            'negative_definition':'action absent from all stored full-shape validation labels; no negative inference from partial-view absence',
++            'protocol_version':'E19_label_audit_v2',
++            'label_audit_sha256':digest(Path(__file__).with_name('audit_labels.py')),
++            'negative_definition':'absent in full-shape labels and not contradicted by any stored partial label; conflicting pairs are unknown and excluded only from negative-object alarm denominators',
++            'precision_policy':'float32; TF32 and autocast disabled; not bitwise-equivalent to Mac',
++            'adaptation':'separate Colab CUDA runner derived from the frozen E19 CPU/MPS protocol',
+             'ensemble_rule':'mean of three complete 19-class softmax probability maps, then 19-way argmax; fixed none text',
+             'primary_metric':'global 18-action macro IoU; absent-union slots undefined, explicitly excluded',
+             'primary_contrast':'C minus A; object-paired bootstrap recomputes global macro IoU',
+@@ -128,28 +133,41 @@
+     try:
+         os.environ['OMP_NUM_THREADS']=str(args.threads)
+         os.environ['MKL_NUM_THREADS']=str(args.threads)
+-        sys.path.insert(0,str(repo));sys.path.insert(0,str(ROOT/'pilot'))
++        sys.path.insert(0,str(repo));sys.path.insert(0,str(Path(__file__).resolve().parent))
+         import torch
+         if args.device == 'mps' and not torch.backends.mps.is_available():
+             raise RuntimeError('Requested MPS is unavailable; no fallback performed.')
++        if args.device == 'cuda':
++            if not torch.cuda.is_available():
++                raise RuntimeError('CUDA is unavailable; no CPU fallback performed.')
++            if 'T4' not in torch.cuda.get_device_name(0):
++                raise RuntimeError('This protocol requires a T4; choose the T4 runtime.')
++        # Explicit float32 policy for this CUDA adaptation; no autocast or TF32.
++        torch.backends.cuda.matmul.allow_tf32 = False
++        torch.backends.cudnn.allow_tf32 = False
++        torch.backends.cudnn.benchmark = False
+         from dataset import AffordNetDataset
+         from models.openad_pn2 import OpenAD_PN2, cls_encoder
+-        from run_seen_query_comparison import point_features
++        from e19_geometry import point_features
+         device=torch.device(args.device)
+         torch.set_num_threads(args.threads);torch.manual_seed(args.seed);np.random.seed(args.seed)
+         # Explicitly move the shared encoder as well as the point model.
+-        cls_encoder.clip_model.to(device);cls_encoder.device=device;cls_encoder.eval()
++        cls_encoder.clip_model.to(device).float();cls_encoder.device=device;cls_encoder.eval()
+         model=OpenAD_PN2({},19).to(device).eval()
+-        model.load_state_dict(torch.load(checkpoint,map_location=device),strict=True)
++        model.load_state_dict(torch.load(checkpoint,map_location=device,weights_only=True),strict=True)
+         for param in model.parameters():param.requires_grad_(False)
++        meta.update(cuda_available=torch.cuda.is_available(),
++                    gpu_name=torch.cuda.get_device_name(0) if args.device == 'cuda' else None,
++                    clip_dtype=str(next(cls_encoder.clip_model.parameters()).dtype),
++                    geometry_helper_sha256=digest(Path(__file__).with_name('e19_geometry.py')))
+         full=AffordNetDataset(str(repo/'data'),'val',partial=False)
+-        presence={}
+-        for row in full.all_data:
+-            label=np.asarray(row['data_info']['label']).astype(np.int64)
+-            if np.any((label < 0) | (label > 18)):
+-                raise ValueError('Unexpected full-shape label encoding.')
+-            presence[str(row['shape_id'])]=np.bincount(label.reshape(-1),minlength=19)[:18]>0
+-        dataset=AffordNetDataset(str(repo/'data'),'val',partial=True) if args.split=='partial' else full
++        partial=AffordNetDataset(str(repo/'data'),'val',partial=True)
++        presence, conflicts, conflict_rows, label_audit = audit_annotations(full.all_data, partial.all_data, LABELS)
++        (out/'label_audit.json').write_text(json.dumps(label_audit,indent=2)+'\n')
++        if conflict_rows:write_csv(out/'annotation_conflicts.csv',conflict_rows)
++        meta['label_audit']=label_audit
++        print(f"Label audit: {label_audit['object_count']} objects; {label_audit['conflicting_object_action_pairs']} conflicting pairs excluded only from negative-object alarms.",flush=True)
++        dataset=partial if args.split=='partial' else full
+         groups={}
+         for idx,row in enumerate(dataset.all_data):groups.setdefault(str(row['shape_id']),[]).append(idx)
+         shape_ids=sorted(groups)
+@@ -161,7 +179,7 @@
+         meta.update(status='running',shape_count=len(shape_ids),view_count=sum(len(groups[sid]) for sid in shape_ids),
+                     torch_version=torch.__version__,mps_available=torch.backends.mps.is_available(),
+                     dataset_label_names=list(map(str,dataset.affordances)),
+-                    dataset_files={name:digest(repo/'data'/name) for name in dict.fromkeys(['full_shape_val_data.pkl',f'{"partial_view" if args.split=="partial" else "full_shape"}_val_data.pkl'])})
++                    dataset_files={name:digest(repo/'data'/name) for name in ['full_shape_val_data.pkl','partial_view_val_data.pkl']})
+         save();started=time.monotonic();all_counts=[];object_rows=[];negative_rows=[]
+         for n,sid in enumerate(shape_ids,1):
+             samples=[dataset[i] for i in groups[sid]]
+@@ -170,6 +188,7 @@
+             # Shape-specific seeds make smoke/full runs share identical geometry sampling.
+             shape_seed=(args.seed+int(hashlib.sha256(sid.encode()).hexdigest()[:8],16))%(2**31)
+             torch.manual_seed(shape_seed)
++            if args.device == 'cuda': torch.cuda.manual_seed_all(shape_seed)
+             with torch.inference_mode():
+                 feat=point_features(model,torch.from_numpy(xyz_np).permute(0,2,1).to(device))
+                 maps=[]
+@@ -182,17 +201,18 @@
+             for condition,prob in zip(CONDITIONS,condition_maps(maps)):
+                 pred=prob.argmax(axis=-1);ct=counts(confusion(gt,pred));shape_counts.append(ct)
+                 for ci,label in enumerate(LABELS):
+-                    tp,fp,fn=map(int,ct[ci]);is_negative=not bool(presence[sid][ci])
++                    tp,fp,fn=map(int,ct[ci]);negative=is_negative(presence,conflicts,sid,ci)
+                     row={'shape_id':sid,'category':str(samples[0][4]),'condition':condition,'action':label,
+                          'view_count':len(samples),'tp':tp,'fp':fp,'fn':fn,'iou':tp/(tp+fp+fn) if tp+fp+fn else '',
+-                         'verified_label_negative':is_negative,'predicted_points':int((pred==ci).sum()),
++                         'verified_label_negative':negative,
++                         'label_reference_status':'annotation_conflict' if conflicts[sid][ci] else 'label_negative' if negative else 'label_positive','predicted_points':int((pred==ci).sum()),
+                          'evaluated_points':int(gt.size)}
+                     object_rows.append(row)
+-                    if is_negative:
++                    if negative:
+                         if np.any(gt==ci):raise ValueError('Partial/full label conflict for a claimed negative pair.')
+                         negative_rows.append(dict(row,false_positive_point_fraction=float(np.mean(pred==ci)),any_alarm=int(np.any(pred==ci))))
+             all_counts.append(np.stack(shape_counts))
+-            if n%25==0 or n==len(shape_ids):print(f'{args.split} {n}/{len(shape_ids)} shapes; {time.monotonic()-started:.1f}s',flush=True)
++            if n==1 or n%25==0 or n==len(shape_ids):print(f'{args.split} {n}/{len(shape_ids)} shapes; {time.monotonic()-started:.1f}s',flush=True)
+         all_counts=np.stack(all_counts);np.savez_compressed(out/'object_counts.npz',counts=all_counts,shape_ids=shape_ids)
+         write_csv(out/'per_object_action.csv',object_rows)
+         if negative_rows:write_csv(out/'negative_object_action.csv',negative_rows)
+@@ -213,7 +233,7 @@
+         # False-alarm uncertainty uses the same object-resampling unit, per action.
+         rng=np.random.default_rng(20261109);alarm_ci={}
+         for label in LABELS:
+-            neg_ids=[sid for sid in shape_ids if not presence[sid][LABELS.index(label)]]
++            neg_ids=[sid for sid in shape_ids if is_negative(presence,conflicts,sid,LABELS.index(label))]
+             lookup={(r['shape_id'],r['condition']):r for r in negative_rows if r['action']==label}
+             alarm_ci[label]={}
+             for condition in CONDITIONS[1:]:

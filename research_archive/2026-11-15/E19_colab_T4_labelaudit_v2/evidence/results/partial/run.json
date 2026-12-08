@@ -1,0 +1,810 @@
+{
+  "experiment": "E19_prompt_strategies",
+  "status": "complete",
+  "split": "partial",
+  "device": "cuda",
+  "seed": 1,
+  "conditions": [
+    "A_canonical",
+    "B_single_paraphrase",
+    "C_three_map_average"
+  ],
+  "prompts": {
+    "experiment": "E19_prompt_strategies",
+    "canonical_baseline": "label-aligned training-name queries, selected by user on 2026-11-09",
+    "none_query": "none",
+    "actions": [
+      {
+        "canonical": "grasp",
+        "paraphrases": [
+          "the part to grasp",
+          "the region used for grasping",
+          "the part that can be grasped"
+        ]
+      },
+      {
+        "canonical": "contain",
+        "paraphrases": [
+          "the part that contains something",
+          "the region used to contain something",
+          "the part where something can be contained"
+        ]
+      },
+      {
+        "canonical": "lift",
+        "paraphrases": [
+          "the part to use when lifting the object",
+          "the region used to lift the object",
+          "the part by which the object can be lifted"
+        ]
+      },
+      {
+        "canonical": "openable",
+        "paraphrases": [
+          "the part that can be opened",
+          "the region used to open the object",
+          "the part involved in opening the object"
+        ]
+      },
+      {
+        "canonical": "layable",
+        "paraphrases": [
+          "the surface to lie on",
+          "the region used for lying down",
+          "the part on which a person can lie"
+        ]
+      },
+      {
+        "canonical": "sittable",
+        "paraphrases": [
+          "the surface to sit on",
+          "the region used for sitting",
+          "the part on which a person can sit"
+        ]
+      },
+      {
+        "canonical": "support",
+        "paraphrases": [
+          "the part that supports something",
+          "the region used to support something",
+          "the part on which something can be supported"
+        ]
+      },
+      {
+        "canonical": "wrap_grasp",
+        "paraphrases": [
+          "the part to grasp by wrapping a hand around it",
+          "the region used for a wrap grasp",
+          "the part held with a hand wrapped around it"
+        ]
+      },
+      {
+        "canonical": "pourable",
+        "paraphrases": [
+          "the part used for pouring",
+          "the region from which something is poured",
+          "the part through which contents can be poured out"
+        ]
+      },
+      {
+        "canonical": "move",
+        "paraphrases": [
+          "the part used to move the object",
+          "the region used when moving the object",
+          "the part by which the object can be moved"
+        ]
+      },
+      {
+        "canonical": "displaY",
+        "paraphrases": [
+          "the part that displays information",
+          "the region used to display information",
+          "the part where information is displayed"
+        ]
+      },
+      {
+        "canonical": "pushable",
+        "paraphrases": [
+          "the part to push",
+          "the region used for pushing",
+          "the part that can be pushed"
+        ]
+      },
+      {
+        "canonical": "pull",
+        "paraphrases": [
+          "the part to pull",
+          "the region used for pulling",
+          "the part that can be pulled"
+        ]
+      },
+      {
+        "canonical": "listen",
+        "paraphrases": [
+          "the part used for listening",
+          "the region from which a person listens to sound",
+          "the part that provides sound to listen to"
+        ]
+      },
+      {
+        "canonical": "wear",
+        "paraphrases": [
+          "the part that can be worn",
+          "the region used when wearing the object",
+          "the part worn on the body"
+        ]
+      },
+      {
+        "canonical": "press",
+        "paraphrases": [
+          "the part to press",
+          "the region used for pressing",
+          "the part that can be pressed"
+        ]
+      },
+      {
+        "canonical": "cut",
+        "paraphrases": [
+          "the part used for cutting",
+          "the region that cuts something",
+          "the part with which something can be cut"
+        ]
+      },
+      {
+        "canonical": "stab",
+        "paraphrases": [
+          "the part used for stabbing",
+          "the region that stabs something",
+          "the part with which something can be stabbed"
+        ]
+      }
+    ]
+  },
+  "prompts_sha256": "630f862487dd23bf3577357668ce0ae6e8c8504bde9eb5bcd6a7fffcca2b3340",
+  "runner_sha256": "8d03833502363d1d37f93cadd5c84dd0fbf5d3c2b40c2196c85a5070bff5e05d",
+  "checkpoint": "/content/T14-work-backup/checkpoints/best_model_openad_pn2_partial.t7",
+  "checkpoint_sha256": "cbcfe9ff70448d97a7047f1ade817645a9be29dd2782fba57776792a8210f2ae",
+  "max_shapes": 0,
+  "bootstrap_resamples": 2000,
+  "claim_scope": "exploratory reused validation; not held-out confirmation",
+  "protocol_version": "E19_label_audit_v2",
+  "label_audit_sha256": "6c93bf194919a69b0dc027269b2694bc4ca54e8c17280b84189646f87479f9d5",
+  "negative_definition": "absent in full-shape labels and not contradicted by any stored partial label; conflicting pairs are unknown and excluded only from negative-object alarm denominators",
+  "precision_policy": "float32; TF32 and autocast disabled; not bitwise-equivalent to Mac",
+  "adaptation": "separate Colab CUDA runner derived from the frozen E19 CPU/MPS protocol",
+  "ensemble_rule": "mean of three complete 19-class softmax probability maps, then 19-way argmax; fixed none text",
+  "primary_metric": "global 18-action macro IoU; absent-union slots undefined, explicitly excluded",
+  "primary_contrast": "C minus A; object-paired bootstrap recomputes global macro IoU",
+  "interpretation": "all 18 query slots change together in B/C; this is a whole-vocabulary strategy study, unlike E18 one-slot changes",
+  "cuda_available": true,
+  "gpu_name": "Tesla T4",
+  "clip_dtype": "torch.float32",
+  "geometry_helper_sha256": "9ed5267e6e4424dd7436f08beb3f79538658792f55a5637f8d401390a89e1a92",
+  "label_audit": {
+    "protocol_version": "E19_label_audit_v2",
+    "object_count": 2285,
+    "conflicting_object_count": 14,
+    "conflicting_object_action_pairs": 14,
+    "conflicts_by_action": {
+      "support": 8,
+      "openable": 4,
+      "wrap_grasp": 1,
+      "pull": 1
+    },
+    "negative_objects_by_action": {
+      "grasp": 2084,
+      "contain": 1810,
+      "lift": 2276,
+      "openable": 1915,
+      "layable": 2267,
+      "sittable": 1667,
+      "support": 872,
+      "wrap_grasp": 2106,
+      "pourable": 2089,
+      "move": 903,
+      "displaY": 2103,
+      "pushable": 2264,
+      "pull": 2269,
+      "listen": 2263,
+      "wear": 2264,
+      "press": 2229,
+      "cut": 2251,
+      "stab": 2248
+    },
+    "rule": "full-reference absence is eligible only if no partial view contradicts it; contradictions are unknown",
+    "localization_handling": "retain all objects, points, labels, prompts and predictions unchanged",
+    "scope": "same label-only audit and exclusions for A/B/C and partial/full inputs"
+  },
+  "shape_count": 2285,
+  "view_count": 9140,
+  "torch_version": "2.5.1+cu121",
+  "mps_available": false,
+  "dataset_label_names": [
+    "grasp",
+    "contain",
+    "lift",
+    "openable",
+    "layable",
+    "sittable",
+    "support",
+    "wrap_grasp",
+    "pourable",
+    "move",
+    "displaY",
+    "pushable",
+    "pull",
+    "listen",
+    "wear",
+    "press",
+    "cut",
+    "stab"
+  ],
+  "dataset_files": {
+    "full_shape_val_data.pkl": "9f91a003ca95a24f5112f74d25be484e4271a9fd08befdcf755c0e8f6161b1aa",
+    "partial_view_val_data.pkl": "7b6fa650f15df28f56eee8ff5f3c8bf177f4a0448a372eb102b512af2c313bba"
+  },
+  "inference_seconds": 524.6504151999998,
+  "macro_iou_18": {
+    "A_canonical": 0.4028932686652633,
+    "B_single_paraphrase": 0.16091637070569714,
+    "C_three_map_average": 0.1651836798146708
+  },
+  "defined_action_count": {
+    "A_canonical": 18,
+    "B_single_paraphrase": 18,
+    "C_three_map_average": 18
+  },
+  "paired_95_intervals": {
+    "B_single_paraphrase_minus_A": [
+      -0.2565572525588747,
+      -0.22294125111970683
+    ],
+    "C_three_map_average_minus_A": [
+      -0.2517259770525769,
+      -0.21677905363247085
+    ]
+  },
+  "auc_status": "not computed in this initial runner; no AUC result claimed",
+  "negative_paired_differences": {
+    "grasp": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.020633397312859885,
+        "ci95": [
+          -0.026883397312859884,
+          -0.014395393474088292
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.001833339112733925,
+        "ci95": [
+          -0.0029422093719072397,
+          -0.0009373567841103371
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.02543186180422265,
+        "ci95": [
+          -0.03262955854126679,
+          -0.01871401151631478
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.0019425229239143475,
+        "ci95": [
+          -0.0030655668701640476,
+          -0.0010236377679455077
+        ]
+      }
+    },
+    "contain": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.057458563535911604,
+        "ci95": [
+          -0.06850828729281767,
+          -0.04696132596685083
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.004082274041781768,
+        "ci95": [
+          -0.005275919371546961,
+          -0.0030389370575794206
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.057458563535911604,
+        "ci95": [
+          -0.06795580110497237,
+          -0.04696132596685083
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.004082274041781768,
+        "ci95": [
+          -0.005198121466030731,
+          -0.0029854638536990683
+        ]
+      }
+    },
+    "lift": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.007469244288224956,
+        "ci95": [
+          -0.010984182776801407,
+          -0.003954305799648506
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.00011702874423330404,
+        "ci95": [
+          -0.00022564504184287125,
+          -3.507510220438819e-05
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.008347978910369069,
+        "ci95": [
+          -0.012302284710017574,
+          -0.0048330404217926184
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.00012287481807447275,
+        "ci95": [
+          -0.0002520288021577054,
+          -3.523600331928274e-05
+        ]
+      }
+    },
+    "openable": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.06422976501305483,
+        "ci95": [
+          -0.07571801566579635,
+          -0.053263707571801565
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.0036620456307114883,
+        "ci95": [
+          -0.004698079958285738,
+          -0.0027275081465200726
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.06527415143603134,
+        "ci95": [
+          -0.07676240208877284,
+          -0.05483028720626632
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.0036741570455287205,
+        "ci95": [
+          -0.004660037366901926,
+          -0.002737508031780353
+        ]
+      }
+    },
+    "layable": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.005734450816056462,
+        "ci95": [
+          -0.009263343625937363,
+          -0.0030877812086457872
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.00016008603399316276,
+        "ci95": [
+          -0.0003585714467254356,
+          -2.1268073083232253e-05
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.005734450816056462,
+        "ci95": [
+          -0.00882223202470225,
+          -0.0030877812086457872
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.00016008603399316276,
+        "ci95": [
+          -0.00036872019050507277,
+          -2.395771230218904e-05
+        ]
+      }
+    },
+    "sittable": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.02519496100779844,
+        "ci95": [
+          -0.032993401319736056,
+          -0.017996400719856028
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.0019228820251574684,
+        "ci95": [
+          -0.0028876548908968206,
+          -0.0011035683488302347
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.017996400719856028,
+        "ci95": [
+          -0.02519496100779844,
+          -0.010797840431913617
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.001494427676964607,
+        "ci95": [
+          -0.002202402537070711,
+          -0.0008608538302105204
+        ]
+      }
+    },
+    "support": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.026376146788990827,
+        "ci95": [
+          -0.03784403669724771,
+          -0.016055045871559634
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.004503302617904243,
+        "ci95": [
+          -0.006343222101893993,
+          -0.0028199782065295304
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.027522935779816515,
+        "ci95": [
+          -0.03901949541284404,
+          -0.017201834862385322
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.004111613702336582,
+        "ci95": [
+          -0.005814599553379443,
+          -0.002618572690071317
+        ]
+      }
+    },
+    "wrap_grasp": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.023266856600189935,
+        "ci95": [
+          -0.030389363722697058,
+          -0.017568850902184234
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.0034072455744005225,
+        "ci95": [
+          -0.004939538098921237,
+          -0.002081597338148445
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.02184235517568851,
+        "ci95": [
+          -0.02849002849002849,
+          -0.01566951566951567
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.0033635993515550807,
+        "ci95": [
+          -0.004827693928340901,
+          -0.0020821146589172315
+        ]
+      }
+    },
+    "pourable": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.023934897079942556,
+        "ci95": [
+          -0.030636668262326472,
+          -0.01771182383915749
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.0014766475810794638,
+        "ci95": [
+          -0.0021478137084318155,
+          -0.0008894405848903486
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.023934897079942556,
+        "ci95": [
+          -0.030636668262326472,
+          -0.01771182383915749
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.0014766475810794638,
+        "ci95": [
+          -0.002142120697328267,
+          -0.0008691870806718234
+        ]
+      }
+    },
+    "move": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.08527131782945736,
+        "ci95": [
+          -0.10523255813953489,
+          -0.06423034330011074
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.013291334657045958,
+        "ci95": [
+          -0.018173292124126175,
+          -0.009256491761402964
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.09523809523809523,
+        "ci95": [
+          -0.11627906976744186,
+          -0.07641196013289037
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.013322832312430786,
+        "ci95": [
+          -0.017730101187231798,
+          -0.00933022398753288
+        ]
+      }
+    },
+    "displaY": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.012838801711840228,
+        "ci95": [
+          -0.01759391345696624,
+          -0.008083689966714217
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.0009818446675879697,
+        "ci95": [
+          -0.0016302350924460593,
+          -0.0004607588350347724
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.011412268188302425,
+        "ci95": [
+          -0.016167379933428434,
+          -0.007132667617689016
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.0009618769131894912,
+        "ci95": [
+          -0.001597600293851046,
+          -0.0004327256170500476
+        ]
+      }
+    },
+    "pushable": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.004858657243816254,
+        "ci95": [
+          -0.007950530035335688,
+          -0.002208480565371025
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.0006846505424580389,
+        "ci95": [
+          -0.0014006611315184683,
+          -0.00019564679149182876
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.005742049469964664,
+        "ci95": [
+          -0.009275618374558304,
+          -0.00308083038869264
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.0006878317034286661,
+        "ci95": [
+          -0.0014057981673062058,
+          -0.00019657013694304888
+        ]
+      }
+    },
+    "pull": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.004847950639048039,
+        "ci95": [
+          -0.007933010136624064,
+          -0.0022036139268400176
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -7.47270445405465e-05,
+        "ci95": [
+          -0.000129014440127121,
+          -2.8510869153536818e-05
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.0057293962097840455,
+        "ci95": [
+          -0.00881445570736007,
+          -0.003085059497576025
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -7.585682707139709e-05,
+        "ci95": [
+          -0.0001308947210534652,
+          -2.8291637543383687e-05
+        ]
+      }
+    },
+    "listen": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.0061864781263809105,
+        "ci95": [
+          -0.009721608484312859,
+          -0.0030932390631904553
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -7.336085947856827e-05,
+        "ci95": [
+          -0.00014462473115402674,
+          -2.1468839759169244e-05
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.004418912947414936,
+        "ci95": [
+          -0.007512152010605391,
+          -0.0017675651789659744
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -7.255173235196641e-05,
+        "ci95": [
+          -0.0001402513990347437,
+          -2.098336348320813e-05
+        ]
+      }
+    },
+    "wear": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.0066254416961130744,
+        "ci95": [
+          -0.010159010600706713,
+          -0.0035335689045936395
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.0008193915808579947,
+        "ci95": [
+          -0.0017156769445843916,
+          -0.00021097432598208375
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.004858657243816254,
+        "ci95": [
+          -0.007950530035335688,
+          -0.0017667844522968198
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.000655750503809629,
+        "ci95": [
+          -0.001246027053455582,
+          -0.00020578202426222987
+        ]
+      }
+    },
+    "press": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.0026917900403768506,
+        "ci95": [
+          -0.00493494840735756,
+          -0.0008972633467922835
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -8.773290292732166e-05,
+        "ci95": [
+          -0.00020224980679046096,
+          -9.309983456707044e-07
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.0031404217137729925,
+        "ci95": [
+          -0.005832211754149843,
+          -0.0008972633467922835
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.00010038352750672948,
+        "ci95": [
+          -0.00022942263644711754,
+          -9.309983456707044e-07
+        ]
+      }
+    },
+    "cut": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.001776988005330964,
+        "ci95": [
+          -0.003553976010661928,
+          -0.000444247001332741
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": -0.0002683811535151044,
+        "ci95": [
+          -0.0005844855086107564,
+          -4.2010137421563325e-05
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.001776988005330964,
+        "ci95": [
+          -0.003553976010661928,
+          -0.000444247001332741
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": -0.0002996715001665926,
+        "ci95": [
+          -0.0006472939652689083,
+          -5.148671987797107e-05
+        ]
+      }
+    },
+    "stab": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": -0.003113879003558719,
+        "ci95": [
+          -0.005782918149466192,
+          -0.0008896797153024911
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 4.3441392348754446e-07,
+        "ci95": [
+          -1.1297477097697953e-05,
+          1.314102118549822e-05
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": -0.0017793594306049821,
+        "ci95": [
+          -0.00400355871886121,
+          1.1120996441220451e-05
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 4.2898374944395015e-06,
+        "ci95": [
+          -1.0317330682829182e-05,
+          2.3357893648520862e-05
+        ]
+      }
+    }
+  }
+}

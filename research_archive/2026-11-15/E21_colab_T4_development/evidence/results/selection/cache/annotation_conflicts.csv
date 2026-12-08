@@ -1,0 +1,2 @@
+shape_id,category,class_id,action,full_positive_points,partial_positive_points,handling
+e1ff64e53154ccfaf51f77a6d7299806,StorageFurniture,3,openable,0,7,unknown; exclude only from negative-object alarm evaluation

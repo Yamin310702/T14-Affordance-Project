@@ -1,0 +1,125 @@
+{
+  "status": "verified_complete_E25_saved_T4_results",
+  "exports": [
+    {
+      "archive": "T14-E25-query-20261203-053459-evidence-063313-181172.zip",
+      "sha256": "c71a2acca37c020af51202d2b5459637591cb3a6eb714f253a48869e52b831f9",
+      "files": 66
+    },
+    {
+      "archive": "T14-E25-query-20261203-053459-evidence-063646-499575.zip",
+      "sha256": "83623047b0153c9c68a9b566239764c48de41754d36064f33ae646e1f6b08b90",
+      "files": 123
+    },
+    {
+      "archive": "T14-E25-query-20261203-053459-evidence-064253-813873.zip",
+      "sha256": "639bd36dfd22baa20e91e4af22c8f760a5ce75372dccc4a791ef4377a24732fb",
+      "files": 140
+    }
+  ],
+  "earlier_exports_unchanged_subsets": true,
+  "all_visible_sources_match_trusted_local_sources": true,
+  "split_asset_and_training_weight_identities_verified": true,
+  "six_fits_ten_epochs_each": true,
+  "training_objects": 1200,
+  "development_objects": 400,
+  "confirmation_objects": 800,
+  "all_saved_gt_and_per_object_counts_recomputed": true,
+  "both_development_locks_recomputed": true,
+  "all_primary_paired_intervals_recomputed": true,
+  "new_model_inference_or_fitting": false,
+  "confirmation_table": [
+    {
+      "condition": "baseline",
+      "miou_18_percent": 48.28983701942252,
+      "background_point_fpr_percent": 29.79691034393731,
+      "any_foreground_recall_percent": 89.43405811189645
+    },
+    {
+      "condition": "e24_fixed",
+      "miou_18_percent": 48.790373512065024,
+      "background_point_fpr_percent": 29.022589314267105,
+      "any_foreground_recall_percent": 89.01655785580941
+    },
+    {
+      "condition": "residual_e10_b0.5",
+      "miou_18_percent": 48.37115840374505,
+      "background_point_fpr_percent": 28.497830404844404,
+      "any_foreground_recall_percent": 88.7347837266621
+    },
+    {
+      "condition": "query_e10_b0.5",
+      "miou_18_percent": 48.332276624249374,
+      "background_point_fpr_percent": 28.8100672735861,
+      "any_foreground_recall_percent": 88.90866159509818
+    }
+  ],
+  "paired_95_intervals": {
+    "query_e10_b0.5_minus_baseline": {
+      "miou_18_difference": [
+        -0.007034003953074073,
+        0.0066820150105763405
+      ],
+      "background_point_fpr_difference": [
+        -0.014346019389056771,
+        -0.005350384902847322
+      ],
+      "foreground_recall_difference": [
+        -0.008433496819004923,
+        -0.0024486187249534736
+      ]
+    },
+    "query_e10_b0.5_minus_residual_e10_b0.5": {
+      "miou_18_difference": [
+        -0.0015371099637672843,
+        0.000951454409864732
+      ],
+      "background_point_fpr_difference": [
+        0.00152271894896423,
+        0.004718366726523454
+      ],
+      "foreground_recall_difference": [
+        0.0007182784331500186,
+        0.0027283884364627774
+      ]
+    },
+    "query_e10_b0.5_minus_e24_fixed": {
+      "miou_18_difference": [
+        -0.008854967753226722,
+        -0.0004571651144441803
+      ],
+      "background_point_fpr_difference": [
+        -0.005699589825503448,
+        0.0013370095854050115
+      ],
+      "foreground_recall_difference": [
+        -0.0036565480869161144,
+        0.001297393197129516
+      ]
+    },
+    "e24_fixed_minus_baseline": {
+      "miou_18_difference": [
+        -0.0022389834972643087,
+        0.012457838279762944
+      ],
+      "background_point_fpr_difference": [
+        -0.010837271439765461,
+        -0.004446402483030565
+      ],
+      "foreground_recall_difference": [
+        -0.00621802713107274,
+        -0.0022494720191233142
+      ]
+    }
+  },
+  "scope": "fresh to the adapter-study evaluation; official-training objects may have been seen by released backbone",
+  "rare_class_caution": {
+    "lift": 0,
+    "layable": 2,
+    "pushable": 4,
+    "pull": 3,
+    "listen": 4,
+    "wear": 5,
+    "cut": 9
+  }
+}

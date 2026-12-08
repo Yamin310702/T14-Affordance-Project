@@ -1,0 +1,7 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e19-tools/run_e19_cuda.py', '--repo', '/content/T14-E19-20261114-175818-labelaudit-v2-190953/OpenAD', '--checkpoint', '/content/T14-E19-20261114-175818-labelaudit-v2-190953/OpenAD/checkpoints/best_model_openad_pn2_partial.t7', '--prompts', '/content/T14-e19-tools/prompts.json', '--split', 'partial', '--device', 'cuda', '--max-shapes', '3', '--bootstrap', '200', '--output-dir', '/content/T14-E19-20261114-175818-labelaudit-v2-190953/results/smoke_partial']
+DGCNN CLIP device: cuda
+Label audit: 2285 objects; 14 conflicting pairs excluded only from negative-object alarms.
+partial 1/3 shapes; 0.5s
+partial 3/3 shapes; 1.0s
+Final status: complete

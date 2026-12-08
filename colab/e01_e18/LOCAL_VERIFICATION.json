@@ -1,0 +1,16 @@
+{
+  "status": "local_checks_pass",
+  "gpu_execution_performed": false,
+  "tests": 6,
+  "cpu_sample452": {
+    "status": "complete",
+    "experiment": "E03",
+    "device": "cpu",
+    "miou_19": 0.005962171052631579,
+    "checkpoint_sha256": "cbcfe9ff70448d97a7047f1ade817645a9be29dd2782fba57776792a8210f2ae"
+  },
+  "limitations": [
+    "No remote Colab/T4 runtime available to assistant.",
+    "Installation and CUDA inference still require validation on the user runtime."
+  ]
+}

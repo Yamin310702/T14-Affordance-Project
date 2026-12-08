@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "smoke_only": false,
+  "engineering_only": false,
+  "schedule": [
+    {
+      "method": "canonical",
+      "repetition": 0,
+      "folder": "canonical_repeat0"
+    },
+    {
+      "method": "e24",
+      "repetition": 0,
+      "folder": "e24_repeat0"
+    },
+    {
+      "method": "e24",
+      "repetition": 1,
+      "folder": "e24_repeat1"
+    },
+    {
+      "method": "canonical",
+      "repetition": 1,
+      "folder": "canonical_repeat1"
+    },
+    {
+      "method": "canonical",
+      "repetition": 2,
+      "folder": "canonical_repeat2"
+    },
+    {
+      "method": "e24",
+      "repetition": 2,
+      "folder": "e24_repeat2"
+    }
+  ]
+}

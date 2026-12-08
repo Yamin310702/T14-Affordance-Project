@@ -1,0 +1,9 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e27-tools/run_e27.py', '--stage', 'development', '--assets', '/content/T14-E27-noise-assets', '--repo', '/content/T14-E27-noise-20261208-132104/OpenAD', '--run', '/content/T14-E27-noise-20261208-132104']
+DGCNN CLIP device: cuda
+development: 1/400 objects, all three conditions
+development: 100/400 objects, all three conditions
+development: 200/400 objects, all three conditions
+development: 300/400 objects, all three conditions
+development: 400/400 objects, all three conditions
+Locked: {'clean_continue': [5, 0.25], 'noise_aug': None} Qualified: {'clean_continue': False, 'noise_aug': False}

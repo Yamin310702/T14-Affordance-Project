@@ -1,0 +1,45 @@
+E28: verified development-only negative result
+
+All nine training fits and 27 checkpoints completed on T4. The source export
+still marked development failed because confirmation-only code was reached
+after successful scoring/selection. A local recovery verified all 222 saved
+candidate/condition prediction tables, per-object counts and core metrics,
+checkpoint hashes and selection, then finalized the record. Original failed
+record and original runner retained unchanged. No inference or training rerun.
+
+None of 24 candidates per method passed all clean guards. No qualifying
+protected method exists. Confirmation intentionally remains unused.
+
+Matched epoch-10, offset-.5 diagnostic comparison (percentages):
+condition, method, mIoU, background-point FPR, any-foreground recall
+clean, baseline, 46.2605, 25.6624, 88.7435
+clean, e24_fixed, 47.4189, 24.6447, 88.1974
+clean, noise_aug_e10_b0.5, 46.2495, 30.0115, 91.4542
+clean, bg_protect_e10_b0.5, 46.9781, 24.4424, 87.9576
+clean, bg_teacher_e10_b0.5, 46.9550, 24.7278, 88.2658
+noise_001, baseline, 42.9226, 20.9911, 80.2489
+noise_001, e24_fixed, 43.3823, 19.9661, 79.5086
+noise_001, noise_aug_e10_b0.5, 43.4058, 26.8746, 86.6402
+noise_001, bg_protect_e10_b0.5, 43.5823, 20.9939, 81.6311
+noise_001, bg_teacher_e10_b0.5, 43.5444, 21.3722, 82.3265
+noise_002, baseline, 30.4322, 13.8868, 53.6015
+noise_002, e24_fixed, 30.5051, 13.1570, 54.0923
+noise_002, noise_aug_e10_b0.5, 33.2615, 20.3897, 71.9885
+noise_002, bg_protect_e10_b0.5, 32.3206, 15.1494, 64.0749
+noise_002, bg_teacher_e10_b0.5, 32.3967, 15.5120, 66.0237
+
+At identical epoch/offset, background protection reduces false alarms versus
+noise-only training. Its .02-noise mIoU remains higher than E24 but FPR is
+also higher, and clean mIoU is lower. Thus it partially addresses E27 without
+meeting the joint objective. Teacher consistency adds a small descriptive
+recall/noisy-mIoU change with slightly higher FPR than background-only; no
+confirmed teacher benefit or significance claim.
+
+The selected fallback settings use offset 1 for the protected methods and
+offset .5 for noise-only. These fallback choices do not qualify, and are not
+the same-offset attribution comparison above. Never call them winners.
+
+Development reuses E27 scores/objects adaptively; no independent validation
+claim. The pretrained backbone may have seen these training-set objects.
+Keep E24 as the supported primary method. Report E28 and its failed gate
+honestly; do not relax selection rules to unlock confirmation.

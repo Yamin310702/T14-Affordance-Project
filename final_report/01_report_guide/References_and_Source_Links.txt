@@ -1,0 +1,16 @@
+Primary sources checked 9 December 2026 KST:
+OpenAD: https://arxiv.org/abs/2303.02401
+3D AffordanceNet: https://arxiv.org/abs/2103.16397
+PointNet++: https://arxiv.org/abs/1706.02413
+CLIP: https://arxiv.org/abs/2103.00020
+Learning without Forgetting: https://arxiv.org/abs/1606.09282
+AugMix: https://arxiv.org/abs/1912.02781
+CVPR author kit: https://github.com/cvpr-org/author-kit
+
+Prepared bibliography includes verified titles/authors. The professor's PDF
+is authoritative for course page limits/filenames. Current CVPR upstream sample
+is review mode by default; prepared starter explicitly uses camera-ready.
+Historical proposal references to other affordance papers are not verified
+publication claims. Add them only after checking the original paper.
+VideoAfford was the conference-presentation paper, not the model used to
+produce these T14 experiment results.

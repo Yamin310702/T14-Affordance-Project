@@ -1,0 +1,9 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e24-recall-tools/run_recall.py', '--stage', 'development', '--assets', '/content/T14-E24-recall-assets', '--repo', '/content/T14-E24-recall-20261120-200759/OpenAD', '--run', '/content/T14-E24-recall-20261120-200759']
+DGCNN CLIP device: cuda
+Objects: 1/400
+Objects: 100/400
+Objects: 200/400
+Objects: 300/400
+Objects: 400/400
+Locked candidate (epoch, offset): [10, 0.5]

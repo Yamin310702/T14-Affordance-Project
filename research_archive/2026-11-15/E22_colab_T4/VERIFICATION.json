@@ -1,0 +1,43 @@
+{
+  "status": "verified_saved_t4_evidence",
+  "exports": [
+    {
+      "name": "T14-E22-20261114-221117-evidence-223150-706767.zip",
+      "sha256": "ccd556dc14d6fde12321e2468edf34743dbcc84487873e64d719b70e962f1e4f",
+      "stages": [
+        "smoke",
+        "train"
+      ],
+      "files": 31
+    },
+    {
+      "name": "T14-E22-20261114-221117-evidence-223352-359006.zip",
+      "sha256": "a0d2611e43a55e691472270b4d7bdd5a46980522e50a3023149d63d6708a559a",
+      "stages": [
+        "smoke",
+        "train",
+        "development"
+      ],
+      "files": 41
+    },
+    {
+      "name": "T14-E22-20261114-221117-evidence-223543-704259.zip",
+      "sha256": "8f4794c1a6bb8d09212c810c0eaf52ea86fcd5ded763538ff23290e7568e9165",
+      "stages": [
+        "smoke",
+        "train",
+        "development",
+        "confirmation"
+      ],
+      "files": 49
+    }
+  ],
+  "sequential_unchanged_snapshots": true,
+  "model_source_and_helpers_verified": true,
+  "split_and_weight_identities_verified": true,
+  "smoke_train_development_confirmation_locks_verified": true,
+  "labels_negative_masks_and_per_object_counts_recomputed": true,
+  "metrics_selection_transitions_and_bootstrap_recomputed": true,
+  "no_new_model_inference": true,
+  "official_validation_evaluated": false
+}

@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "exports": [
+    {
+      "archive": "T14-E22-validation-20261115-190346-evidence-192213-463025.zip",
+      "sha256": "4a7debe7cbeb8409142b58871d299108e9cd684b4bfb8a9f1be2a9468be4dda7",
+      "files": 45
+    },
+    {
+      "archive": "T14-E22-validation-20261115-190346-evidence-193021-786900.zip",
+      "sha256": "6e12ec73ceced1e19f65311cffe373940e8fbe044fc3d524b3849295e1628a79",
+      "files": 53
+    }
+  ],
+  "earlier_export_is_unchanged_subset": true,
+  "locked_epoch": 5,
+  "locked_weights_sha256": "cc5974461477511cffc798d56952f0a8bfb3bbae85f5ea9f6ee91bac83ded442",
+  "exact_t4_package_inventory_match": true,
+  "source_and_inputs_verified": true,
+  "cached_gt_and_negative_masks_verified": true,
+  "counts_scores_transitions_and_intervals_recomputed": true,
+  "both_baselines_match_E19": true,
+  "no_new_model_inference": true,
+  "scope": "exploratory official validation previously used in E19/E20"
+}

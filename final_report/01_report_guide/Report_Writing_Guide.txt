@@ -1,0 +1,101 @@
+REPORT PLAN AND CLAIM CONTROL — CURRENT AUTHORITATIVE WRITING NOTES
+
+Suggested title: Balancing Localization, False Alarms and Recall in 3D
+Affordance Prediction with Frozen OpenAD Features.
+Members copied from submitted proposal: Yamin Myat Aung; Hakon Maelum.
+Team 07, task T14. Confirm names and contribution allocation before submission.
+
+NARRATIVE (do not write 28 disconnected experiments in the main 4-6 pages)
+Abstract: Original prompt comparison failed to improve mean localization.
+A follow-up small-head ensemble with a fixed background offset yielded modest
+partial-view gains with bounded recall loss. Robustness/teacher follow-ups
+expose limits. State reused evaluation data and reduced-study status.
+Introduction (~.75 page): input point cloud + action text, output point-wise
+affordance/none; localization, false-alarm and recall conflict; original
+proposal question and its actual hypothesis, followed by the adapter question.
+Related work (~.4 page): OpenAD, PointNet++, CLIP, 3D AffordanceNet; optional
+short motivation from consistency/distillation. Cite only implemented ideas.
+Method (~.75 page): frozen PN2 and CLIP; 512->64->512 residual head; three
+seed-logit ensemble; subtract .5 from the NONE logit to recover foreground.
+Setup (~.75 page): exact subsets, 2,048 points, four views, canonical 18 labels
+plus none; supervised head training, class-weighted CE; object-paired bootstrap;
+reused official validation, not an untouched test or unseen-geometry claim.
+Results/ablation (~1.5 pages): Table00 E19 proposal answer; Table01/Table02
+E24 main result; Table04 component ablation; Table05 cost; one useful and one
+failure qualitative figure. Keep full-shape control separate.
+Discussion/conclusion (~.75 page): E26 coordinate noise sensitivity; brief
+E27/E28 failed qualification. Keep expanded tables and historical E01-E18 in
+appendix (<=4 pages), not the main story. End with real contributions.
+Page allocations are suggestions, not justification for exceeding the limit.
+
+ORIGINAL HYPOTHESIS — DO NOT REVERSE ITS MEANING
+Submitted proposal slide 8 predicted action-dependent prompt effects and
+NO reliable positive average mIoU gain from three-prompt averaging; any
+localized gains might have false-alarm costs. E19's large negative average
+mIoU contrast supports the no-positive-average-gain part. It does not prove
+that all prompts increase false alarms. Original proposal slide 10 defines
+A/B/C and partial primary/full control. Earlier archive prose mentioning a
+k-NN hypothesis is superseded by the actual submitted proposal in 00_start_here.
+Higher mIoU with fewer false alarms was pursued as a later follow-up goal;
+do not claim that adapter training was the original prompt-only experiment.
+
+MAIN E24 CLAIM (all numbers percent; differences in percentage points)
+Same 2,285 official-validation objects, 9,140 partial views:
+canonical mIoU18 40.2893 -> E24 40.7528; +.4635 pp, paired 95% CI
+[+.1288,+.9787]. Background-point FPR 28.6069 -> 27.4380; -1.1689 pp,
+CI [-1.3713,-.9696]. Any-foreground recall 86.7200 -> 85.9947;
+-.7252 pp, CI [-.8640,-.5980], within the prespecified 2 pp allowance.
+This is a modest exploratory improvement on reused official validation.
+The CI conditions on fitted heads; three ensemble seeds are not three new
+independent datasets. It is not zero recall loss, a SOTA claim, or proof of
+unseen-data generalization. Ten class IoUs rose and eight fell; supports differ.
+
+ABLATION / COST
+Unshifted three-head ensemble: mIoU 40.6339, FPR 18.1935, recall 78.5744.
+Offset .5 restores much of the recall, at higher FPR than unshifted, while
+remaining below canonical FPR. The offset subtracts from NONE, not foreground.
+This ablation combines learned heads with an operating-point adjustment;
+do not attribute all gains to one new architecture.
+T4 benchmark, 100 objects x4 views x3 repetitions: 221.53 ->225.91 ms/object
+(+1.98%), peak allocated 1570.70->1571.46 MiB. Shared frozen features once;
+not three complete backbone passes. GPU inference segment excludes model/text
+loading, preprocessing and host transfers. This is inference cost, not all
+historical training cost. Original E23 trained 18 fits; E24 reused three of
+them rather than claiming a free fresh method. Apple MPS sampled allocation
+is not directly comparable to NVIDIA peak allocated memory.
+
+FULL-SHAPE / REPLICATION / ROBUSTNESS LIMITS
+Full shapes use the partial-trained checkpoint as a separate control:
+35.0469->35.1240 mIoU; CI crosses zero. No established full-shape mIoU gain.
+Each E20-E25 confirmation set is different; keep its paired baseline beside
+its method. Do not put 49-51% confirmation and 40% official-validation scores
+on a progression curve. Some training-set holdouts may have been seen by the
+frozen backbone; they are only fresh to adapter-study fitting/selection.
+E25 parameter-matched query head did not beat E24; not LM-AD reproduction.
+E26: lower FPR under all tested stressors does not establish robustness.
+At .02 coordinate noise both models lost substantial recall and E24 had
+lower mIoU than canonical. At 25% random point removal the mIoU difference
+favored E24; degradation robustness was not established, and random removal
+is not equivalent to real occlusion.
+E27: six fits on T4; all 400 development objects evaluated; no qualifying
+noise candidate; confirmation not run. Interrupted CPU attempts are engineering
+history only and not new independent runs.
+E28: nine fits; background penalty reduced FPR vs noise-only at MATCHED
+EPOCH/OFFSET, but no candidate met all clean/noisy/recall rules. Teacher
+benefit is not confirmed. The 400 development group was reused adaptively
+from E27. The 800 confirmation group remains unscored. Fallback comparisons
+use different offsets and are not accepted winners. Do not change thresholds
+to force confirmation. E28 record recovery preserved the failed original and
+verified predictions/counts; it changed finalization status, not scores.
+
+WHAT TO CONFIRM BEFORE SUBMITTING
+Actual contribution allocation; final git commit (newer source is currently
+local/uncommitted); whether any optional webpage is really online; main-page
+count; readability of figures; every table's denominator/data scope; full
+video audio/playback. Small-head training was explicitly allowed by the user;
+include original instructor approval if available. Backbone fine-tuning was
+not performed. The included scaffold is not a finished compliant report.
+
+AUC: use each original run's auc_status. Do not invent missing AUC or replace
+it with mIoU/accuracy. Main evidence uses metrics actually computed. Historical
+summaries are provenance, not the current experiment register or claim authority.

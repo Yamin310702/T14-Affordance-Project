@@ -1,0 +1,2 @@
+shape_id,category,class_id,action,full_positive_points,partial_positive_points,handling
+5654b9e3d9b62661ae0c7300d2b2cc1d,Bag,0,grasp,0,17,unknown; exclude only from negative-object alarm evaluation

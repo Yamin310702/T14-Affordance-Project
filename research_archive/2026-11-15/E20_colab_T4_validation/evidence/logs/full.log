@@ -1,0 +1,132 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e20-validation-tools/run_e20_validation.py', '--repo', '/content/T14-E20-Validation-20261114-201924/OpenAD', '--data', '/content/T14-E20-Validation-20261114-201924/OpenAD/data', '--checkpoint', '/content/T14-E20-Validation-20261114-201924/OpenAD/checkpoints/best_model_openad_pn2_partial.t7', '--split', 'full', '--device', 'cuda', '--max-shapes', '0', '--output', '/content/T14-E20-Validation-20261114-201924/results/full']
+DGCNN CLIP device: cuda
+full: 1/2285 objects; 0.5s
+full: 25/2285 objects; 4.6s
+full: 50/2285 objects; 9.9s
+full: 75/2285 objects; 14.2s
+full: 100/2285 objects; 18.6s
+full: 125/2285 objects; 23.8s
+full: 150/2285 objects; 28.1s
+full: 175/2285 objects; 32.9s
+full: 200/2285 objects; 37.9s
+full: 225/2285 objects; 42.4s
+full: 250/2285 objects; 47.8s
+full: 275/2285 objects; 52.2s
+full: 300/2285 objects; 56.6s
+full: 325/2285 objects; 61.8s
+full: 350/2285 objects; 66.1s
+full: 375/2285 objects; 70.5s
+full: 400/2285 objects; 75.7s
+full: 425/2285 objects; 80.1s
+full: 450/2285 objects; 84.6s
+full: 475/2285 objects; 89.6s
+full: 500/2285 objects; 94.0s
+full: 525/2285 objects; 98.8s
+full: 550/2285 objects; 103.6s
+full: 575/2285 objects; 107.9s
+full: 600/2285 objects; 113.3s
+full: 625/2285 objects; 117.6s
+full: 650/2285 objects; 121.9s
+full: 675/2285 objects; 127.1s
+full: 700/2285 objects; 131.5s
+full: 725/2285 objects; 135.8s
+full: 750/2285 objects; 141.0s
+full: 775/2285 objects; 145.4s
+full: 800/2285 objects; 149.9s
+full: 825/2285 objects; 154.9s
+full: 850/2285 objects; 159.3s
+full: 875/2285 objects; 164.1s
+full: 900/2285 objects; 169.0s
+full: 925/2285 objects; 173.5s
+full: 950/2285 objects; 178.9s
+full: 975/2285 objects; 183.2s
+full: 1000/2285 objects; 187.6s
+full: 1025/2285 objects; 193.0s
+full: 1050/2285 objects; 197.4s
+full: 1075/2285 objects; 201.6s
+full: 1100/2285 objects; 207.0s
+full: 1125/2285 objects; 211.3s
+full: 1150/2285 objects; 215.9s
+full: 1175/2285 objects; 220.9s
+full: 1200/2285 objects; 225.2s
+full: 1225/2285 objects; 230.1s
+full: 1250/2285 objects; 234.8s
+full: 1275/2285 objects; 239.2s
+full: 1300/2285 objects; 244.4s
+full: 1325/2285 objects; 248.8s
+full: 1350/2285 objects; 253.1s
+full: 1375/2285 objects; 258.3s
+full: 1400/2285 objects; 262.6s
+full: 1425/2285 objects; 267.0s
+full: 1450/2285 objects; 272.3s
+full: 1475/2285 objects; 276.6s
+full: 1500/2285 objects; 281.3s
+full: 1525/2285 objects; 286.2s
+full: 1550/2285 objects; 290.6s
+full: 1575/2285 objects; 295.2s
+full: 1600/2285 objects; 300.1s
+full: 1625/2285 objects; 304.4s
+full: 1650/2285 objects; 309.6s
+full: 1675/2285 objects; 314.0s
+full: 1700/2285 objects; 318.3s
+full: 1725/2285 objects; 323.6s
+full: 1750/2285 objects; 327.9s
+full: 1775/2285 objects; 332.3s
+full: 1800/2285 objects; 337.6s
+full: 1825/2285 objects; 342.0s
+full: 1850/2285 objects; 346.4s
+full: 1875/2285 objects; 351.5s
+full: 1900/2285 objects; 355.9s
+full: 1925/2285 objects; 360.7s
+full: 1950/2285 objects; 365.6s
+full: 1975/2285 objects; 369.9s
+full: 2000/2285 objects; 375.0s
+full: 2025/2285 objects; 379.5s
+full: 2050/2285 objects; 383.8s
+full: 2075/2285 objects; 389.0s
+full: 2100/2285 objects; 393.3s
+full: 2125/2285 objects; 397.6s
+full: 2150/2285 objects; 402.8s
+full: 2175/2285 objects; 407.2s
+full: 2200/2285 objects; 411.7s
+full: 2225/2285 objects; 416.8s
+full: 2250/2285 objects; 421.1s
+full: 2275/2285 objects; 425.7s
+full: 2285/2285 objects; 428.0s
+{
+  "status": "complete",
+  "selected_b": 0.75,
+  "paired_95_intervals": {
+    "miou_18_difference": [
+      -0.019923478240868715,
+      -0.011252478791076905
+    ],
+    "background_point_fpr_difference": [
+      -0.13467697152284006,
+      -0.12425893045145489
+    ]
+  },
+  "joint_interval_criterion_met": false,
+  "baseline_matches_E19_reference": true,
+  "baseline": {
+    "miou_18": 0.35046854433533414,
+    "miou_19": 0.3605627130683109,
+    "background_point_fpr": 0.2808815877277999,
+    "any_foreground_recall": 0.7535691348243119,
+    "defined_actions": 18,
+    "b": 0.0,
+    "macro_negative_object_any_alarm": 0.019980584194906153,
+    "macro_negative_object_fp_fraction": 0.0022574506781974863
+  },
+  "adjusted": {
+    "miou_18": 0.33452403946753667,
+    "miou_19": 0.34613639748469854,
+    "background_point_fpr": 0.15147454281129347,
+    "any_foreground_recall": 0.6007333345337991,
+    "defined_actions": 18,
+    "b": 0.75,
+    "macro_negative_object_any_alarm": 0.0147464514822549,
+    "macro_negative_object_fp_fraction": 0.0014734705650160788
+  }
+}

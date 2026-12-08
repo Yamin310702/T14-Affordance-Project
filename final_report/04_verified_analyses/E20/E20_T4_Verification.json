@@ -1,0 +1,32 @@
+{
+  "source_zips": [
+    {
+      "file": "T14-E20-20261114-200000-evidence-200647.zip",
+      "bytes": 13030021,
+      "sha256": "57079c066fff8f60d12ef018dd14be99c47641f0b14530d21b20191cc39d35cd",
+      "zip_crc_valid": true
+    },
+    {
+      "file": "T14-E20-20261114-200000-evidence-200537.zip",
+      "bytes": 6530940,
+      "sha256": "38a7f9b644483be95aff58bfe55e4b89689ffb8d7302039d5b746a7cedd03465",
+      "zip_crc_valid": true
+    }
+  ],
+  "earlier_zip_is_same_calibration_snapshot": true,
+  "both_phases_complete_on_Tesla_T4": true,
+  "exact_training_object_manifests_verified": true,
+  "calibration_confirmation_disjoint": true,
+  "manifest_reports_train_validation_overlap": 0,
+  "source_and_input_hashes_match": true,
+  "every_candidate_recomputed_from_cached_margins": true,
+  "selected_b_recomputed": 0.75,
+  "confirmation_uses_exact_calibration_record_hash": true,
+  "paired_count_arrays_verified": true,
+  "alarm_monotonicity_verified": true,
+  "confirmation_2000_object_bootstrap_intervals_recomputed": true,
+  "joint_development_interval_criterion_met": true,
+  "official_validation_evaluation_in_these_zips": false,
+  "scope": "training-only T4 development confirmation; not unseen-object benchmark validation",
+  "execution_evidence_source": "user-supplied Colab ZIP; no new model inference in this analysis"
+}

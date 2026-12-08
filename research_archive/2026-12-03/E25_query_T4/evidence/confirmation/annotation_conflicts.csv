@@ -1,0 +1,5 @@
+shape_id,category,class_id,action,full_positive_points,partial_positive_points,handling
+30d2d3c887f9592551ae1a6e89264401,Chair,6,support,0,7,unknown; exclude only from negative-object alarm evaluation
+a6ab184a68bc67d179b3e1be3524f72f,Chair,6,support,0,2,unknown; exclude only from negative-object alarm evaluation
+c1a44efab8a2616c44a16a1c9776e2ce,Knife,17,stab,0,1,unknown; exclude only from negative-object alarm evaluation
+d93760fda8d73aaece101336817a135f,Chair,6,support,0,2,unknown; exclude only from negative-object alarm evaluation

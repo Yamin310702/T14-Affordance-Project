@@ -1,0 +1,13 @@
+# E20 locked validation continuation
+
+The user-supplied T4 development evidence was verified before this continuation. Calibration and a disjoint training confirmation group both completed, selected b=0.75, and met the joint development criterion. Preserve their exact run JSON files and hashes. Do not change b, canonical queries, checkpoint or preprocessing after observing validation.
+
+Evaluate b=0 and locked b=0.75 on identical frozen canonical features and points for every official validation partial view. Then evaluate the same pair on full shapes for matching object IDs, with the same partial-trained checkpoint. A CPU run is allowed only as a limited implementation smoke check, never as the T4 validation result. T4 validation must match the calibrated PyTorch version, checkpoint, helper and protocol identities.
+
+Primary outcomes are global 18-action macro IoU (exclude none) and background-point false-positive rate. Recompute both after 2,000 paired whole-object bootstrap resamples, seed 20261115. A strong joint directional result requires the mIoU-difference interval entirely above zero and background-FPR-difference interval entirely below zero. Report point estimates even when that criterion fails. Report 19-class mIoU, any-foreground recall, per-action IoU and action-negative-object alarms as secondary outcomes. Increasing none by a positive scalar only deletes action predictions: alarm monotonicity must be checked on the paired predictions. It does not guarantee a localization gain.
+
+Use label-audit v2 for action-negative objects: full-reference absence without a contradictory partial positive. Keep every object and point for localization. Save all 14 contradictory pairs and denominators. A strict any-point alarm is point-count sensitive; compare paired identical inputs.
+
+Save labels, best foreground class, canonical foreground-minus-none margin, object offsets, object IDs, negative eligibility masks, paired object counts, class summaries, source/data/checkpoint hashes, both exact development records and logs. Cache once and apply only b=0 and the locked scalar; no validation bias sweep is included. The E19 baseline fingerprint is a provenance comparison, not a substitute for a freshly paired b=0 evaluation; a mismatch must be investigated before cross-run claims.
+
+This validation set has already been examined and motivated E20. Results remain exploratory reused validation, not an untouched test or unseen-category generalization claim. There is one seed; object-bootstrap intervals do not measure variation across model or sampling seeds. Do not claim the full-shape comparison isolates occlusion causally. Keep failures, uncertainty and regressions.

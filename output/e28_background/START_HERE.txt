@@ -1,0 +1,29 @@
+E28 — three-arm background/teacher comparison
+
+1. Open T14_E28_Background_Teacher_Comparison_T4.ipynb in Google Colab.
+2. Select T4 GPU, connect, and run cells in order. Stop if GPU validation fails.
+3. Upload the EXISTING T14-E27-noise-assets.zip (~215 MB) into /content.
+   The old 1.64 GB T14-work-backup.zip is not needed.
+4. Run smoke, then train. Keep the training cell running. Expect nine fits,
+   ten additional epochs each, and 27 saved checkpoints. Initial E24 heads
+   already had ten epochs. Only the small heads train; encoders are frozen.
+5. Export evidence, then run development. All thresholds are fixed in advance.
+6. Run the guarded confirmation cell. If winner is None it intentionally stops.
+   If a protected arm qualifies, the fixed confirmation comparison runs.
+7. Download final evidence and share the latest ZIP for analysis.
+
+At least 34 GB free disk is needed. Full E28 T4 duration is unmeasured.
+Completed stages verify identity/hashes and reuse results on rerun. Interrupted
+stages remain protected; do not delete learned checkpoints. There is no
+partial-cache or mid-training resume. /content is temporary.
+
+Methods: noise only; noise + GT-background foreground-probability penalty;
+noise + same penalty + detached original E24 clean-teacher consistency.
+Background coefficient .25, KL coefficient .5, temperature 2, fixed once.
+Teacher mask uses training points whose clean teacher top-1 label is correct.
+
+The same E27 development group is reused adaptively. Confirmation remains
+unused until a winner is locked. These are official-training objects and
+may have been seen by the frozen backbone; no unseen-data claim is allowed.
+13 automated tests and all nine local CPU engineering smoke paths passed.
+Research T4 training and any improvement remain untested at build time.

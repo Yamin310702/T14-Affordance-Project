@@ -1,0 +1,46 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e25-tools/run_e25.py', '--stage', 'train', '--assets', '/content/T14-E25-query-assets', '--repo', '/content/T14-E25-query-20261203-053459/OpenAD', '--run', '/content/T14-E25-query-20261203-053459']
+DGCNN CLIP device: cuda
+Frozen features 1/1200
+Frozen features 100/1200
+Frozen features 200/1200
+Frozen features 300/1200
+Frozen features 400/1200
+Frozen features 500/1200
+Frozen features 600/1200
+Frozen features 700/1200
+Frozen features 800/1200
+Frozen features 900/1200
+Frozen features 1000/1200
+Frozen features 1100/1200
+Frozen features 1200/1200
+{'seed': 20261203, 'epoch': 1, 'loss': {'residual': 0.6736260079902907, 'query': 0.6734649118160209}, 'head_update_seconds': {'residual': 5.7837567610010865, 'query': 6.82462657200017}}
+{'seed': 20261203, 'epoch': 2, 'loss': {'residual': 0.677378253651162, 'query': 0.6765626188864311}, 'head_update_seconds': {'residual': 5.330802208995465, 'query': 6.764412994993791}}
+{'seed': 20261203, 'epoch': 3, 'loss': {'residual': 0.6718235311284662, 'query': 0.6722106640661756}, 'head_update_seconds': {'residual': 5.2350013470024805, 'query': 6.737835611000264}}
+{'seed': 20261203, 'epoch': 4, 'loss': {'residual': 0.6759109277464449, 'query': 0.6766478650520246}, 'head_update_seconds': {'residual': 5.246630640994681, 'query': 6.743131490003179}}
+{'seed': 20261203, 'epoch': 5, 'loss': {'residual': 0.6747855965855221, 'query': 0.6736298739351332}, 'head_update_seconds': {'residual': 5.247862347002183, 'query': 6.70816893099618}}
+{'seed': 20261203, 'epoch': 6, 'loss': {'residual': 0.6729125144518912, 'query': 0.6731821958782772}, 'head_update_seconds': {'residual': 5.269770226001356, 'query': 6.745590274001188}}
+{'seed': 20261203, 'epoch': 7, 'loss': {'residual': 0.6838387605672082, 'query': 0.680208986500899}, 'head_update_seconds': {'residual': 5.2523694740023075, 'query': 6.727481839999427}}
+{'seed': 20261203, 'epoch': 8, 'loss': {'residual': 0.6757013234558205, 'query': 0.675420370195061}, 'head_update_seconds': {'residual': 5.312590301008186, 'query': 6.785245657010819}}
+{'seed': 20261203, 'epoch': 9, 'loss': {'residual': 0.6743627518508584, 'query': 0.6748181667458266}, 'head_update_seconds': {'residual': 5.244684360003248, 'query': 6.7459068849957475}}
+{'seed': 20261203, 'epoch': 10, 'loss': {'residual': 0.6743332959835728, 'query': 0.6743869794905186}, 'head_update_seconds': {'residual': 5.218139729003724, 'query': 6.7336655420044735}}
+{'seed': 20261204, 'epoch': 1, 'loss': {'residual': 0.6771945241341988, 'query': 0.6766003113798797}, 'head_update_seconds': {'residual': 5.244324506005341, 'query': 6.7329438639994805}}
+{'seed': 20261204, 'epoch': 2, 'loss': {'residual': 0.6776261219878992, 'query': 0.67690393704921}, 'head_update_seconds': {'residual': 5.23913121699934, 'query': 6.732053933001225}}
+{'seed': 20261204, 'epoch': 3, 'loss': {'residual': 0.6731256148219109, 'query': 0.6714670696109534}, 'head_update_seconds': {'residual': 5.321135959984076, 'query': 6.874152211993078}}
+{'seed': 20261204, 'epoch': 4, 'loss': {'residual': 0.6732237545028329, 'query': 0.6740855836992462}, 'head_update_seconds': {'residual': 5.213672000005317, 'query': 6.6905023780032025}}
+{'seed': 20261204, 'epoch': 5, 'loss': {'residual': 0.6825511856687566, 'query': 0.6827385593702395}, 'head_update_seconds': {'residual': 5.219119020011021, 'query': 6.711532103006903}}
+{'seed': 20261204, 'epoch': 6, 'loss': {'residual': 0.672952023682495, 'query': 0.6738017801630001}, 'head_update_seconds': {'residual': 5.291082087999257, 'query': 6.775759576994915}}
+{'seed': 20261204, 'epoch': 7, 'loss': {'residual': 0.6728367684036494, 'query': 0.6727621649888654}, 'head_update_seconds': {'residual': 5.252962137012673, 'query': 6.732345060001535}}
+{'seed': 20261204, 'epoch': 8, 'loss': {'residual': 0.6768247038001816, 'query': 0.6773471776892741}, 'head_update_seconds': {'residual': 5.241598564999549, 'query': 6.759036433001711}}
+{'seed': 20261204, 'epoch': 9, 'loss': {'residual': 0.6702980372868478, 'query': 0.6718094706473251}, 'head_update_seconds': {'residual': 5.30060699001433, 'query': 6.774131634006153}}
+{'seed': 20261204, 'epoch': 10, 'loss': {'residual': 0.6792590813773374, 'query': 0.6781163260589044}, 'head_update_seconds': {'residual': 5.284125169000163, 'query': 6.769744741990962}}
+{'seed': 20261205, 'epoch': 1, 'loss': {'residual': 0.6729458574981739, 'query': 0.6728189663526912}, 'head_update_seconds': {'residual': 5.319740483997521, 'query': 6.740869915004168}}
+{'seed': 20261205, 'epoch': 2, 'loss': {'residual': 0.6720183055351178, 'query': 0.6720780284019808}, 'head_update_seconds': {'residual': 5.368324906990438, 'query': 6.807444203989689}}
+{'seed': 20261205, 'epoch': 3, 'loss': {'residual': 0.6767551885172725, 'query': 0.6769048585370183}, 'head_update_seconds': {'residual': 5.241504788001748, 'query': 6.718278018004639}}
+{'seed': 20261205, 'epoch': 4, 'loss': {'residual': 0.6725848720843594, 'query': 0.6725751363858581}, 'head_update_seconds': {'residual': 5.261821759993836, 'query': 6.7098024799865925}}
+{'seed': 20261205, 'epoch': 5, 'loss': {'residual': 0.6739391964363555, 'query': 0.6729097321939965}, 'head_update_seconds': {'residual': 5.278085467011351, 'query': 6.743463914985114}}
+{'seed': 20261205, 'epoch': 6, 'loss': {'residual': 0.6763507701208195, 'query': 0.6752254844612131}, 'head_update_seconds': {'residual': 5.2497915179965275, 'query': 6.741962402989884}}
+{'seed': 20261205, 'epoch': 7, 'loss': {'residual': 0.6755274206617227, 'query': 0.6743084373231977}, 'head_update_seconds': {'residual': 5.250457385004211, 'query': 6.7343345389972455}}
+{'seed': 20261205, 'epoch': 8, 'loss': {'residual': 0.676175705815355, 'query': 0.674244346221288}, 'head_update_seconds': {'residual': 5.301482533008766, 'query': 6.765456157013887}}
+{'seed': 20261205, 'epoch': 9, 'loss': {'residual': 0.6718662609346211, 'query': 0.6723491509569188}, 'head_update_seconds': {'residual': 5.231226904998039, 'query': 6.748172974996578}}
+{'seed': 20261205, 'epoch': 10, 'loss': {'residual': 0.6726593426490823, 'query': 0.6714136683195829}, 'head_update_seconds': {'residual': 5.215701178999552, 'query': 6.7606435010038695}}

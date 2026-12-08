@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "smoke_only": true,
+  "engineering_only": false,
+  "schedule": [
+    {
+      "method": "canonical",
+      "repetition": 0,
+      "folder": "canonical_repeat0"
+    },
+    {
+      "method": "e24",
+      "repetition": 0,
+      "folder": "e24_repeat0"
+    }
+  ]
+}

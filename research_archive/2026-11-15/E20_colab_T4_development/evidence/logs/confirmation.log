@@ -1,0 +1,20 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e20-tools/run_e20.py', '--subset-root', '/content/T14-E20-assets', '--repo', '/content/T14-E20-20261114-200000/OpenAD', '--checkpoint', '/content/T14-E20-assets/checkpoints/best_model_openad_pn2_partial.t7', '--phase', 'confirmation', '--device', 'cuda', '--output', '/content/T14-E20-20261114-200000/results/confirmation', '--locked-setting', '/content/T14-E20-20261114-200000/results/calibration/run.json']
+DGCNN CLIP device: cuda
+confirmation: 1/200 objects; 0.5s
+confirmation: 25/200 objects; 5.6s
+confirmation: 50/200 objects; 11.7s
+confirmation: 75/200 objects; 17.0s
+confirmation: 100/200 objects; 23.3s
+confirmation: 125/200 objects; 28.6s
+confirmation: 150/200 objects; 34.5s
+confirmation: 175/200 objects; 40.0s
+confirmation: 200/200 objects; 45.2s
+b=0: mIoU18=48.193% background FPR=32.116%
+b=0.75: mIoU18=49.319% background FPR=20.106%
+{
+  "status": "complete",
+  "phase": "confirmation",
+  "selected_b": 0.75,
+  "joint_point_estimate_gain": true
+}

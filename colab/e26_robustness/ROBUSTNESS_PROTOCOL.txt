@@ -1,0 +1,66 @@
+E26 — fixed E24 synthetic corruption stress test (8 December 2026)
+
+Purpose: test whether E24 retains its localization/false-alarm/recall balance
+under specific synthetic changes. No training, threshold search, new model,
+checkpoint selection or new full-shape gain claim. This uses reused official
+partial-view validation, not an independent unseen-object test.
+
+Inputs and model lock
+Use the original E24 official-validation assets ZIP, frozen partial-trained
+OpenAD, canonical 18-action names plus none, the same three original epoch-10
+adapters and background offset .5. Use the verified float32 T4 environment.
+Take the first 400 sorted official-validation object IDs, four views/object.
+IDs and clean prediction fingerprints are specified before stress results.
+
+Fixed conditions (report all)
+1 clean: original normalized 2048-point partial views.
+2 noise_001: add independent zero-mean Gaussian coordinate noise, std .01.
+3 noise_002: same noise directions, std .02.
+Noise scale is relative to a unit-radius normalized clean cloud. Do not
+renormalize after corruption. Labels remain attached to their source points.
+4 drop_25: randomly retain 1536 of 2048 points per view (25% removal).
+5 drop_50: randomly retain 1024 points per view (50% removal).
+Use a per-object/view deterministic permutation, nested retained sets across
+severities, with retained indices sorted to preserve relative source order.
+No duplicate-padding or copying of a removed point's label. Both models see
+exactly the same retained points/labels. Nearest-neighbor interpolation is
+not used. Sampling-only effects are controlled by evaluating the original
+clean predictions on the identical retained point indices as reference.
+
+Randomness
+Object forward seed is the original SHA-256 shape-ID seed. Corruption seeds
+include the shape ID, view index, family (noise/drop) and fixed tag E26-20261208.
+Use the same base random samples for the two severities within a family.
+These are fixed single corruption realizations, not independent seed trials.
+
+Evidence and statistics
+Clean outputs must exactly match the original official baseline/E24
+fingerprints on the selected IDs. Hashes, original E24 lock chain, all input
+assets and helper/model source are verified. Smoke uses the first two objects
+and all conditions but exports no research metrics. CPU is engineering-smoke
+only; real T4 smoke with identical identity is required for the full run.
+
+For each condition export GT labels, source indices, baseline/E24 predictions,
+matched clean predictions, per-object TP/FP/FN, per-action IoUs and supports.
+Primary metrics: fixed 18-action mIoU (empty union contributes zero), annotated
+background-point FPR, any-foreground recall (not necessarily correct action).
+Point removal changes the evaluation population. Report both corrupt scores
+and degradation against clean predictions restricted to the same points.
+Never compare that degradation to the full clean point population.
+
+Use 2000 paired whole-object bootstrap draws, seed 20261208. Report baseline
+and E24 scores, E24-minus-baseline differences, each model's corrupt-minus-
+matched-clean degradation, and the difference of those degradations. Positive
+mIoU degradation difference means E24 lost less mIoU; negative FPR degradation
+difference means E24's FPR worsened less. These descriptive intervals condition
+on the trained model, the chosen object subset and single corruption draws.
+They do not cover arbitrary noise seeds or all multiple comparisons.
+No overall pass/winner selection is defined. Report all conditions, uncertainty
+and per-action coverage, including negative or mixed outcomes. A clean higher
+score alone is not proof of improved corruption robustness. Partial-view
+geometry is already incomplete; random point removal is not a test of all
+real occlusion patterns. Real-domain generalization remains untested.
+
+Reference motivation: PointCloud-C corruption benchmarking,
+https://pointcloud-c.github.io/home . This is a small T14 stress test,
+not an official PointCloud-C benchmark reproduction.

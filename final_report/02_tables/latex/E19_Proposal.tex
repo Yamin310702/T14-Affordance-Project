@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Query condition & mIoU18 (\%) & BG FPR (\%) & FG recall (\%) \\
+\midrule
+A\_canonical & 40.29 & 28.61 & 86.72 \\
+B\_single\_paraphrase & 16.09 & 0.94 & 20.34 \\
+C\_three\_map\_average & 16.52 & 1.22 & 24.75 \\
+\bottomrule
+\end{tabular}
+\caption{E19 original proposal comparison on 2,285 partial-view objects. Prompt ensembling did not provide a positive average localization gain. Alarm suppression accompanies substantial foreground loss.}
+\label{tab:e19_proposal}
+\end{table*}

@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Condition & mIoU18 (\%) & BG FPR (\%) & FG recall (\%) \\
+\midrule
+baseline & 40.29 & 28.61 & 86.72 \\
+epoch10\_offset0 & 40.63 & 18.19 & 78.57 \\
+e24\_epoch10\_offset0.5 & 40.75 & 27.44 & 85.99 \\
+\bottomrule
+\end{tabular}
+\caption{E24 ablation on the same 9,140 partial views. Subtracting 0.5 from the none logit recovers foreground recall relative to the unshifted ensemble. Selected conditions are fixed; gains are not from three backbone passes.}
+\label{tab:e24_ablation}
+\end{table*}

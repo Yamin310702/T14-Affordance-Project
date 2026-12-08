@@ -1,0 +1,107 @@
+{
+  "scores": {
+    "baseline": {
+      "miou_18": 0.38952443084292476,
+      "background_point_fpr": 0.22326880487296472,
+      "foreground_recall": 0.7709071397689249
+    },
+    "e24": {
+      "miou_18": 0.3915515849341736,
+      "background_point_fpr": 0.21260172463224752,
+      "foreground_recall": 0.7610742386970271
+    },
+    "clean_baseline": {
+      "miou_18": 0.4038618344207964,
+      "background_point_fpr": 0.2650058727989454,
+      "foreground_recall": 0.8694440421405465
+    },
+    "clean_e24": {
+      "miou_18": 0.4113419717351843,
+      "background_point_fpr": 0.2548595543787034,
+      "foreground_recall": 0.8614533069469481
+    }
+  },
+  "changes": {
+    "e24_minus_baseline": {
+      "miou_18": 0.0020271540912488173,
+      "background_point_fpr": -0.010667080240717192,
+      "foreground_recall": -0.009832901071897826
+    },
+    "baseline_degradation": {
+      "miou_18": -0.01433740357787161,
+      "background_point_fpr": -0.04173706792598067,
+      "foreground_recall": -0.0985369023716216
+    },
+    "e24_degradation": {
+      "miou_18": -0.019790386801010695,
+      "background_point_fpr": -0.042257829746455866,
+      "foreground_recall": -0.10037906824992104
+    },
+    "degradation_difference": {
+      "miou_18": -0.005452983223139085,
+      "background_point_fpr": -0.0005207618204751963,
+      "foreground_recall": -0.00184216587829944
+    }
+  },
+  "paired_95_intervals": {
+    "e24_minus_baseline": {
+      "miou_18": [
+        -0.006911515855667275,
+        0.010373125642425617
+      ],
+      "background_point_fpr": [
+        -0.01520676998159962,
+        -0.006083151998538109
+      ],
+      "foreground_recall": [
+        -0.014495190074288242,
+        -0.005404660959691035
+      ]
+    },
+    "baseline_degradation": {
+      "miou_18": [
+        -0.03134378579935076,
+        -0.005236438773521268
+      ],
+      "background_point_fpr": [
+        -0.05319744546787956,
+        -0.029574265167984858
+      ],
+      "foreground_recall": [
+        -0.1104162184422574,
+        -0.08816353524357443
+      ]
+    },
+    "e24_degradation": {
+      "miou_18": [
+        -0.036047770409210485,
+        -0.010273434900542163
+      ],
+      "background_point_fpr": [
+        -0.05378655191772941,
+        -0.029453886256915456
+      ],
+      "foreground_recall": [
+        -0.11185367420807514,
+        -0.08967882556702261
+      ]
+    },
+    "degradation_difference": {
+      "miou_18": [
+        -0.009922218040796068,
+        -6.7705820615516e-05
+      ],
+      "background_point_fpr": [
+        -0.0035088059752860314,
+        0.002450290208939692
+      ],
+      "foreground_recall": [
+        -0.005388685508390059,
+        0.0012289549166675045
+      ]
+    }
+  },
+  "points_per_view": 2048,
+  "predictions_sha256": "79d6a190651c8f85798f8d9baa7924d5ee35c2b4dad02afc20bab96b614f8d39",
+  "counts_sha256": "0fe68c5cac87d3158d4356204f4e94a62b2c8818313ee6c9b4207abd6d55b7f2"
+}

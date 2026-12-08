@@ -1,0 +1,22 @@
+{
+  "status": "verified_saved_T4_evidence",
+  "exports": [
+    {
+      "archive": "T14-E24-official-20261120-204907-evidence-210557-586684.zip",
+      "sha256": "f1fff968958e8c599790d64abb0fc45e01d7baab169c3997b8fcee4ab8d2de8b",
+      "files": 55
+    },
+    {
+      "archive": "T14-E24-official-20261120-204907-evidence-211420-409376.zip",
+      "sha256": "c8f92a406cc6eb2e7b2232df602b0cd72b21c593955d66fb34015a972f99a8a0",
+      "files": 64
+    }
+  ],
+  "same_run_unchanged_snapshots": true,
+  "all_locks_inputs_helpers_and_three_weights_verified": true,
+  "exact_E24_package_inventory_match": true,
+  "both_baselines_match_E19": true,
+  "metrics_masks_transitions_and_intervals_recomputed": true,
+  "no_new_model_inference": true,
+  "scope": "exploratory reused official validation"
+}

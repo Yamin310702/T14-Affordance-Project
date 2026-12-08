@@ -1,0 +1,87 @@
+{
+  "source_zip_inventory": [
+    {
+      "file": "T14-E19-20261114-175818-labelaudit-v2-190953-evidence-192858.zip",
+      "bytes": 2919114,
+      "sha256": "0fd8896c05c89c39adc1be9b651b11def164074a0ad1c9a79597d22698c69705",
+      "zip_crc_valid": true,
+      "statuses": {
+        "results/partial/run.json": "complete",
+        "results/full/run.json": "complete",
+        "results/smoke_partial/run.json": "complete",
+        "results/smoke_full/run.json": "complete"
+      }
+    },
+    {
+      "file": "T14-E19-20261114-175818-labelaudit-v2-190953-evidence-192850.zip",
+      "bytes": 2918371,
+      "sha256": "ce1dc0873914e8d7fe0ca26e8833ccbaf1d9d7a801de577dae3af487a8949ba4",
+      "zip_crc_valid": true,
+      "statuses": {
+        "results/partial/run.json": "complete",
+        "results/full/run.json": "complete",
+        "results/smoke_partial/run.json": "complete",
+        "results/smoke_full/run.json": "complete"
+      }
+    },
+    {
+      "file": "T14-E19-20261114-175818-labelaudit-v2-190953-evidence-192101.zip",
+      "bytes": 1520447,
+      "sha256": "d0fcb6f70203b752e60931740f8c33da8b0201f6ffc579244c00d531caf266fc",
+      "zip_crc_valid": true,
+      "statuses": {
+        "results/partial/run.json": "complete",
+        "results/smoke_partial/run.json": "complete",
+        "results/smoke_full/run.json": "complete"
+      }
+    },
+    {
+      "file": "T14-E19-20261114-175818-evidence-190953.zip",
+      "bytes": 91324,
+      "sha256": "a6f6a9875288ccc2002596002f1af586820d58566088b7ded2b1c58329540a29",
+      "zip_crc_valid": true,
+      "statuses": {
+        "results/partial/run.json": "failed",
+        "results/smoke_partial/run.json": "complete",
+        "results/smoke_full/run.json": "complete"
+      }
+    },
+    {
+      "file": "T14-E19-20261114-175818-evidence-185632.zip",
+      "bytes": 47088,
+      "sha256": "74de1e7f3bb87f0bec9d5e99a0d3d768d09e0fc3d6f39fd33e4bff12aab2faba",
+      "zip_crc_valid": true,
+      "statuses": {
+        "results/smoke_partial/run.json": "complete",
+        "results/smoke_full/run.json": "complete"
+      }
+    }
+  ],
+  "latest_two_comparison": {
+    "result_files_identical_between_latest_two": true,
+    "latest_extra_files": [
+      "logs/final_summary.log"
+    ],
+    "changed_common_files": []
+  },
+  "latest_evidence_directory": "/Users/yaminmyataung/Documents/ChatGPT/3D Vision Research/research_archive/2026-11-15/E19_colab_T4_labelaudit_v2/evidence",
+  "latest_sha256": "0fd8896c05c89c39adc1be9b651b11def164074a0ad1c9a79597d22698c69705",
+  "full_partial_complete_on_Tesla_T4": true,
+  "same_objects_prompts_checkpoint_runner_and_audit": true,
+  "input_hashes_match_expected": true,
+  "packaged_code_hashes_verified": true,
+  "fixed_prompts_match_original": true,
+  "metric_and_bootstrap_recomputation_passed": true,
+  "all_per_object_and_negative_csv_counts_verified": true,
+  "alarm_interval_recomputation_passed": true,
+  "native_forward_check": {
+    "status": "complete",
+    "device": "cuda",
+    "shape_id": "0dacd08b-26eb-4cbb-9bb7-0efec828d1ed",
+    "views": 4,
+    "max_absolute_probability_difference": 3.5762786865234375e-07,
+    "argmax_identical": true,
+    "scope": "single-object implementation check, not a dataset accuracy result"
+  },
+  "execution_evidence_source": "user-supplied Colab ZIP; no new inference run by this analysis"
+}

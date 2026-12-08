@@ -1,0 +1,11 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '-m', 'unittest', 'discover', '-s', '/content/T14-e20-tools', '-p', 'test_e20.py', '-v']
+test_bias_can_remove_false_positives_without_losing_true_positives (test_e20.E20Tests) ... ok
+test_conservative_bias_never_adds_or_switches_foreground (test_e20.E20Tests) ... ok
+test_selector_requires_both_gains_and_uses_smallest_tied_bias (test_e20.E20Tests) ... ok
+test_zero_bias_preserves_argmax_ties (test_e20.E20Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.014s
+
+OK

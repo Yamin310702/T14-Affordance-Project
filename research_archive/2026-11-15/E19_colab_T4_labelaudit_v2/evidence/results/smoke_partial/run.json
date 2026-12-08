@@ -1,0 +1,810 @@
+{
+  "experiment": "E19_prompt_strategies",
+  "status": "complete",
+  "split": "partial",
+  "device": "cuda",
+  "seed": 1,
+  "conditions": [
+    "A_canonical",
+    "B_single_paraphrase",
+    "C_three_map_average"
+  ],
+  "prompts": {
+    "experiment": "E19_prompt_strategies",
+    "canonical_baseline": "label-aligned training-name queries, selected by user on 2026-11-09",
+    "none_query": "none",
+    "actions": [
+      {
+        "canonical": "grasp",
+        "paraphrases": [
+          "the part to grasp",
+          "the region used for grasping",
+          "the part that can be grasped"
+        ]
+      },
+      {
+        "canonical": "contain",
+        "paraphrases": [
+          "the part that contains something",
+          "the region used to contain something",
+          "the part where something can be contained"
+        ]
+      },
+      {
+        "canonical": "lift",
+        "paraphrases": [
+          "the part to use when lifting the object",
+          "the region used to lift the object",
+          "the part by which the object can be lifted"
+        ]
+      },
+      {
+        "canonical": "openable",
+        "paraphrases": [
+          "the part that can be opened",
+          "the region used to open the object",
+          "the part involved in opening the object"
+        ]
+      },
+      {
+        "canonical": "layable",
+        "paraphrases": [
+          "the surface to lie on",
+          "the region used for lying down",
+          "the part on which a person can lie"
+        ]
+      },
+      {
+        "canonical": "sittable",
+        "paraphrases": [
+          "the surface to sit on",
+          "the region used for sitting",
+          "the part on which a person can sit"
+        ]
+      },
+      {
+        "canonical": "support",
+        "paraphrases": [
+          "the part that supports something",
+          "the region used to support something",
+          "the part on which something can be supported"
+        ]
+      },
+      {
+        "canonical": "wrap_grasp",
+        "paraphrases": [
+          "the part to grasp by wrapping a hand around it",
+          "the region used for a wrap grasp",
+          "the part held with a hand wrapped around it"
+        ]
+      },
+      {
+        "canonical": "pourable",
+        "paraphrases": [
+          "the part used for pouring",
+          "the region from which something is poured",
+          "the part through which contents can be poured out"
+        ]
+      },
+      {
+        "canonical": "move",
+        "paraphrases": [
+          "the part used to move the object",
+          "the region used when moving the object",
+          "the part by which the object can be moved"
+        ]
+      },
+      {
+        "canonical": "displaY",
+        "paraphrases": [
+          "the part that displays information",
+          "the region used to display information",
+          "the part where information is displayed"
+        ]
+      },
+      {
+        "canonical": "pushable",
+        "paraphrases": [
+          "the part to push",
+          "the region used for pushing",
+          "the part that can be pushed"
+        ]
+      },
+      {
+        "canonical": "pull",
+        "paraphrases": [
+          "the part to pull",
+          "the region used for pulling",
+          "the part that can be pulled"
+        ]
+      },
+      {
+        "canonical": "listen",
+        "paraphrases": [
+          "the part used for listening",
+          "the region from which a person listens to sound",
+          "the part that provides sound to listen to"
+        ]
+      },
+      {
+        "canonical": "wear",
+        "paraphrases": [
+          "the part that can be worn",
+          "the region used when wearing the object",
+          "the part worn on the body"
+        ]
+      },
+      {
+        "canonical": "press",
+        "paraphrases": [
+          "the part to press",
+          "the region used for pressing",
+          "the part that can be pressed"
+        ]
+      },
+      {
+        "canonical": "cut",
+        "paraphrases": [
+          "the part used for cutting",
+          "the region that cuts something",
+          "the part with which something can be cut"
+        ]
+      },
+      {
+        "canonical": "stab",
+        "paraphrases": [
+          "the part used for stabbing",
+          "the region that stabs something",
+          "the part with which something can be stabbed"
+        ]
+      }
+    ]
+  },
+  "prompts_sha256": "630f862487dd23bf3577357668ce0ae6e8c8504bde9eb5bcd6a7fffcca2b3340",
+  "runner_sha256": "8d03833502363d1d37f93cadd5c84dd0fbf5d3c2b40c2196c85a5070bff5e05d",
+  "checkpoint": "/content/T14-work-backup/checkpoints/best_model_openad_pn2_partial.t7",
+  "checkpoint_sha256": "cbcfe9ff70448d97a7047f1ade817645a9be29dd2782fba57776792a8210f2ae",
+  "max_shapes": 3,
+  "bootstrap_resamples": 200,
+  "claim_scope": "smoke check only",
+  "protocol_version": "E19_label_audit_v2",
+  "label_audit_sha256": "6c93bf194919a69b0dc027269b2694bc4ca54e8c17280b84189646f87479f9d5",
+  "negative_definition": "absent in full-shape labels and not contradicted by any stored partial label; conflicting pairs are unknown and excluded only from negative-object alarm denominators",
+  "precision_policy": "float32; TF32 and autocast disabled; not bitwise-equivalent to Mac",
+  "adaptation": "separate Colab CUDA runner derived from the frozen E19 CPU/MPS protocol",
+  "ensemble_rule": "mean of three complete 19-class softmax probability maps, then 19-way argmax; fixed none text",
+  "primary_metric": "global 18-action macro IoU; absent-union slots undefined, explicitly excluded",
+  "primary_contrast": "C minus A; object-paired bootstrap recomputes global macro IoU",
+  "interpretation": "all 18 query slots change together in B/C; this is a whole-vocabulary strategy study, unlike E18 one-slot changes",
+  "cuda_available": true,
+  "gpu_name": "Tesla T4",
+  "clip_dtype": "torch.float32",
+  "geometry_helper_sha256": "9ed5267e6e4424dd7436f08beb3f79538658792f55a5637f8d401390a89e1a92",
+  "label_audit": {
+    "protocol_version": "E19_label_audit_v2",
+    "object_count": 2285,
+    "conflicting_object_count": 14,
+    "conflicting_object_action_pairs": 14,
+    "conflicts_by_action": {
+      "support": 8,
+      "openable": 4,
+      "wrap_grasp": 1,
+      "pull": 1
+    },
+    "negative_objects_by_action": {
+      "grasp": 2084,
+      "contain": 1810,
+      "lift": 2276,
+      "openable": 1915,
+      "layable": 2267,
+      "sittable": 1667,
+      "support": 872,
+      "wrap_grasp": 2106,
+      "pourable": 2089,
+      "move": 903,
+      "displaY": 2103,
+      "pushable": 2264,
+      "pull": 2269,
+      "listen": 2263,
+      "wear": 2264,
+      "press": 2229,
+      "cut": 2251,
+      "stab": 2248
+    },
+    "rule": "full-reference absence is eligible only if no partial view contradicts it; contradictions are unknown",
+    "localization_handling": "retain all objects, points, labels, prompts and predictions unchanged",
+    "scope": "same label-only audit and exclusions for A/B/C and partial/full inputs"
+  },
+  "shape_count": 3,
+  "view_count": 12,
+  "torch_version": "2.5.1+cu121",
+  "mps_available": false,
+  "dataset_label_names": [
+    "grasp",
+    "contain",
+    "lift",
+    "openable",
+    "layable",
+    "sittable",
+    "support",
+    "wrap_grasp",
+    "pourable",
+    "move",
+    "displaY",
+    "pushable",
+    "pull",
+    "listen",
+    "wear",
+    "press",
+    "cut",
+    "stab"
+  ],
+  "dataset_files": {
+    "full_shape_val_data.pkl": "9f91a003ca95a24f5112f74d25be484e4271a9fd08befdcf755c0e8f6161b1aa",
+    "partial_view_val_data.pkl": "7b6fa650f15df28f56eee8ff5f3c8bf177f4a0448a372eb102b512af2c313bba"
+  },
+  "inference_seconds": 0.9687689160000446,
+  "macro_iou_18": {
+    "A_canonical": 0.6925783229918236,
+    "B_single_paraphrase": 0.16186623799020525,
+    "C_three_map_average": 0.16596070656092285
+  },
+  "defined_action_count": {
+    "A_canonical": 5,
+    "B_single_paraphrase": 5,
+    "C_three_map_average": 5
+  },
+  "paired_95_intervals": {
+    "B_single_paraphrase_minus_A": [
+      -0.735918697452852,
+      -0.2679958032692509
+    ],
+    "C_three_map_average_minus_A": [
+      -0.735918697452852,
+      -0.24255994222652166
+    ]
+  },
+  "auc_status": "not computed in this initial runner; no AUC result claimed",
+  "negative_paired_differences": {
+    "grasp": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "contain": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "lift": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "openable": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "layable": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "sittable": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "support": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "wrap_grasp": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pourable": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "move": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "displaY": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pushable": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pull": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "listen": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "wear": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "press": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "cut": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "stab": {
+      "B_single_paraphrase_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B_single_paraphrase_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_any_alarm": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C_three_map_average_false_positive_point_fraction": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

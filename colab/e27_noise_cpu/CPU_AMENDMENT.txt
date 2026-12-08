@@ -1,0 +1,37 @@
+E27 CPU hardware amendment — 8 December 2026, before research training
+
+Reason: a T4 could not be allocated. The small residual adapters and frozen
+OpenAD geometry operations can execute on CPU. The prior GPU-only restriction
+was an experiment-platform guard, not a mathematical requirement.
+
+This is a separately labelled CPU version of the prepared E27 study. No E27
+research training or evaluation was completed on T4. Reuse the existing E27
+input ZIP, reserved splits, exact weights, objectives, noise seeds, six fits,
+ten additional epochs and selection/confirmation rules unchanged.
+
+Run every compared model and both training arms on CPU under the same
+Python 3.10 / PyTorch 2.5.1+cpu / torchvision 0.20.1+cpu / NumPy 1.26.4 /
+recorded CLIP commit environment, four torch threads, float32. CUDA packages
+are not required. Frozen OpenAD and CLIP source/weights remain unchanged.
+The CPU runner records the amendment and helper hashes in every stage lock.
+CPU engineering smoke may use another installed local PyTorch version, but
+that cannot unlock research stages in a different environment. The research
+runner independently enforces the CPU environment before training/evaluation.
+A fresh CPU smoke must pass in that exact research environment.
+
+The T4-specific statements in the original E27 protocol are superseded only
+for hardware and CPU eligibility. All scientific rules remain unchanged.
+Paired canonical, fixed E24 and new method scores must be computed together
+on CPU. Do not describe CPU timings as T4 measurements or compare new CPU
+scores against saved GPU scores as a model gain. Record CPU/software details
+and separately benchmark a successful method if required by the final report.
+
+Use CPU Colab (select hardware accelerator None/CPU), or a compatible Linux
+CPU machine. /content remains temporary. Feature cache: ~30.2 GB plus 3 GiB
+headroom (allow >=34 GB free). Free CPU speed varies substantially. The
+engineering smoke records feature/adapter-update timing estimates only;
+these exclude I/O, setup, evaluation and other work. They are not a reliable
+full-job duration promise. No automatic mid-training resume is provided.
+
+This amendment does not claim a robustness improvement, full-shape gain,
+independent generalization or a completed research run. E19–E26 stay unchanged.

@@ -1,0 +1,76 @@
+{
+  "numerical_tests_passed": 5,
+  "notebook_schema_valid": true,
+  "all_code_cells_parse": true,
+  "visible_helpers_match_source": true,
+  "fixed_prompts_identical_to_original": true,
+  "geometry_function_identical_to_original": true,
+  "staging_and_three_asset_hash_checks_passed": true,
+  "cpu_smoke": {
+    "smoke_partial": {
+      "status": "complete",
+      "shapes": 3,
+      "counts_identical_to_archived_cpu_smoke": true
+    },
+    "smoke_full": {
+      "status": "complete",
+      "shapes": 3,
+      "counts_identical_to_archived_cpu_smoke": true
+    }
+  },
+  "cpu_native_forward_check": {
+    "status": "complete",
+    "device": "cpu",
+    "shape_id": "0dacd08b-26eb-4cbb-9bb7-0efec828d1ed",
+    "views": 4,
+    "max_absolute_probability_difference": 2.980232238769531e-07,
+    "argmax_identical": true,
+    "scope": "single-object implementation check, not a dataset accuracy result"
+  },
+  "cuda_unavailable_rejected_without_fallback": true,
+  "t4_execution_performed": false,
+  "full_dataset_e19_execution_performed": false,
+  "protocol_version": "E19_label_audit_v2",
+  "numerical_and_audit_tests_passed": 9,
+  "real_dataset_label_audit": {
+    "protocol_version": "E19_label_audit_v2",
+    "object_count": 2285,
+    "conflicting_object_count": 14,
+    "conflicting_object_action_pairs": 14,
+    "conflicts_by_action": {
+      "support": 8,
+      "openable": 4,
+      "wrap_grasp": 1,
+      "pull": 1
+    },
+    "negative_objects_by_action": {
+      "grasp": 2084,
+      "contain": 1810,
+      "lift": 2276,
+      "openable": 1915,
+      "layable": 2267,
+      "sittable": 1667,
+      "support": 872,
+      "wrap_grasp": 2106,
+      "pourable": 2089,
+      "move": 903,
+      "displaY": 2103,
+      "pushable": 2264,
+      "pull": 2269,
+      "listen": 2263,
+      "wear": 2264,
+      "press": 2229,
+      "cut": 2251,
+      "stab": 2248
+    },
+    "rule": "full-reference absence is eligible only if no partial view contradicts it; contradictions are unknown",
+    "localization_handling": "retain all objects, points, labels, prompts and predictions unchanged",
+    "scope": "same label-only audit and exclusions for A/B/C and partial/full inputs"
+  },
+  "conflicting_object_cpu_regression": {
+    "partial": "passed; two support-labelled points retained",
+    "full": "passed; same negative-pair exclusion"
+  },
+  "non_conflict_localization_counts_unchanged": true,
+  "t4_execution_of_v2_performed": false
+}

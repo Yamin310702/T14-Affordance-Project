@@ -1,0 +1,528 @@
+{
+  "status": "all saved core metrics/counts/predictions verified by recovery script",
+  "hardware": "Tesla T4",
+  "training_runs": 9,
+  "checkpoints": 27,
+  "updates": 108000,
+  "development_objects": 400,
+  "source_export_status": "failed finalization; recovered locally with original record preserved",
+  "recovery": {
+    "reason": "Development completed, then confirmation-only block was incorrectly reached due to indentation. No scores or selection rules changed.",
+    "original_failed_record_sha256": "9a9af4a80da371f593e3b0383b80a6e1506aac41556c39c47eeb462a2bf8f804",
+    "recovery_script_sha256": "d044e6f03496c40f84fbcc09edcfc2c92db27c412cf5a4ddf82e5062d864af8c",
+    "predictions_counts_metrics_and_selection_verified": true,
+    "confirmation": "not run; no qualifying protected method"
+  },
+  "selected_comparator_settings": {
+    "noise_aug": [
+      10,
+      0.5
+    ],
+    "bg_protect": [
+      10,
+      1.0
+    ],
+    "bg_teacher": [
+      10,
+      1.0
+    ]
+  },
+  "qualified": {
+    "noise_aug": false,
+    "bg_protect": false,
+    "bg_teacher": false
+  },
+  "winner": null,
+  "confirmation_present": false,
+  "candidate_guard_pass_counts_out_of_24": {
+    "noise_aug": {
+      "clean_mIoU_guard": 0,
+      "clean_FPR_guard": 6,
+      "clean_recall_guard": 21,
+      "all_clean_guards": 0,
+      "qualified_all_conditions": 0
+    },
+    "bg_protect": {
+      "clean_mIoU_guard": 6,
+      "clean_FPR_guard": 10,
+      "clean_recall_guard": 15,
+      "all_clean_guards": 0,
+      "qualified_all_conditions": 0
+    },
+    "bg_teacher": {
+      "clean_mIoU_guard": 6,
+      "clean_FPR_guard": 9,
+      "clean_recall_guard": 16,
+      "all_clean_guards": 0,
+      "qualified_all_conditions": 0
+    }
+  },
+  "failures": {
+    "noise_aug_e2_b0": [
+      "clean:mIoU_below_E24",
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard"
+    ],
+    "noise_aug_e2_b0.1": [
+      "clean:mIoU_below_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e2_b0.25": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e2_b0.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e2_b0.75": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e2_b1": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e2_b1.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e2_b2": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e5_b0": [
+      "clean:mIoU_below_E24",
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard"
+    ],
+    "noise_aug_e5_b0.1": [
+      "clean:mIoU_below_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e5_b0.25": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e5_b0.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e5_b0.75": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e5_b1": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e5_b1.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e5_b2": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e10_b0": [
+      "clean:mIoU_below_E24",
+      "clean:recall_below_guard",
+      "noise_001:recall_below_guard"
+    ],
+    "noise_aug_e10_b0.1": [
+      "clean:mIoU_below_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e10_b0.25": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e10_b0.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e10_b0.75": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e10_b1": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e10_b1.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "noise_aug_e10_b2": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e2_b0": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard",
+      "noise_002:mIoU_below_E24",
+      "noise_002:recall_below_guard"
+    ],
+    "bg_protect_e2_b0.1": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard",
+      "noise_002:mIoU_below_E24"
+    ],
+    "bg_protect_e2_b0.25": [
+      "clean:mIoU_below_E24",
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard"
+    ],
+    "bg_protect_e2_b0.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e2_b0.75": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e2_b1": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e2_b1.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e2_b2": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e5_b0": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard",
+      "noise_002:mIoU_below_E24"
+    ],
+    "bg_protect_e5_b0.1": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard"
+    ],
+    "bg_protect_e5_b0.25": [
+      "clean:mIoU_below_E24",
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24"
+    ],
+    "bg_protect_e5_b0.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e5_b0.75": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e5_b1": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e5_b1.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e5_b2": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e10_b0": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard",
+      "noise_002:mIoU_below_E24",
+      "noise_002:recall_below_guard"
+    ],
+    "bg_protect_e10_b0.1": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard",
+      "noise_002:mIoU_below_E24"
+    ],
+    "bg_protect_e10_b0.25": [
+      "clean:mIoU_below_E24",
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard"
+    ],
+    "bg_protect_e10_b0.5": [
+      "clean:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e10_b0.75": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e10_b1": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e10_b1.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_protect_e10_b2": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e2_b0": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard",
+      "noise_002:mIoU_below_E24"
+    ],
+    "bg_teacher_e2_b0.1": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard"
+    ],
+    "bg_teacher_e2_b0.25": [
+      "clean:mIoU_below_E24",
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e2_b0.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e2_b0.75": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e2_b1": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e2_b1.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e2_b2": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e5_b0": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard",
+      "noise_002:mIoU_below_E24"
+    ],
+    "bg_teacher_e5_b0.1": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard"
+    ],
+    "bg_teacher_e5_b0.25": [
+      "clean:mIoU_below_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e5_b0.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e5_b0.75": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e5_b1": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e5_b1.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e5_b2": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e10_b0": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard",
+      "noise_002:mIoU_below_E24"
+    ],
+    "bg_teacher_e10_b0.1": [
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard",
+      "noise_002:mIoU_below_E24"
+    ],
+    "bg_teacher_e10_b0.25": [
+      "clean:mIoU_below_E24",
+      "clean:recall_below_guard",
+      "noise_001:mIoU_below_E24",
+      "noise_001:recall_below_guard"
+    ],
+    "bg_teacher_e10_b0.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e10_b0.75": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e10_b1": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e10_b1.5": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ],
+    "bg_teacher_e10_b2": [
+      "clean:mIoU_below_E24",
+      "clean:FPR_above_E24",
+      "noise_001:mIoU_below_E24",
+      "noise_001:FPR_above_E24",
+      "noise_002:FPR_above_E24"
+    ]
+  },
+  "E27_noise_control_metrics_reproduced_exactly": true,
+  "confirmation_or_significance_claim": "none; development-only adaptive follow-up"
+}

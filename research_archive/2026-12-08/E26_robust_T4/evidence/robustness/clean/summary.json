@@ -1,0 +1,107 @@
+{
+  "scores": {
+    "baseline": {
+      "miou_18": 0.4038618344207964,
+      "background_point_fpr": 0.2650058727989454,
+      "foreground_recall": 0.8694440421405465
+    },
+    "e24": {
+      "miou_18": 0.4113419717351843,
+      "background_point_fpr": 0.2548595543787034,
+      "foreground_recall": 0.8614533069469481
+    },
+    "clean_baseline": {
+      "miou_18": 0.4038618344207964,
+      "background_point_fpr": 0.2650058727989454,
+      "foreground_recall": 0.8694440421405465
+    },
+    "clean_e24": {
+      "miou_18": 0.4113419717351843,
+      "background_point_fpr": 0.2548595543787034,
+      "foreground_recall": 0.8614533069469481
+    }
+  },
+  "changes": {
+    "e24_minus_baseline": {
+      "miou_18": 0.007480137314387902,
+      "background_point_fpr": -0.010146318420241995,
+      "foreground_recall": -0.007990735193598386
+    },
+    "baseline_degradation": {
+      "miou_18": 0.0,
+      "background_point_fpr": 0.0,
+      "foreground_recall": 0.0
+    },
+    "e24_degradation": {
+      "miou_18": 0.0,
+      "background_point_fpr": 0.0,
+      "foreground_recall": 0.0
+    },
+    "degradation_difference": {
+      "miou_18": 0.0,
+      "background_point_fpr": 0.0,
+      "foreground_recall": 0.0
+    }
+  },
+  "paired_95_intervals": {
+    "e24_minus_baseline": {
+      "miou_18": [
+        -0.0010100922337360331,
+        0.01618166895155547
+      ],
+      "background_point_fpr": [
+        -0.014434689730915166,
+        -0.005796319124508499
+      ],
+      "foreground_recall": [
+        -0.0110070071590048,
+        -0.005150397760229054
+      ]
+    },
+    "baseline_degradation": {
+      "miou_18": [
+        0.0,
+        0.0
+      ],
+      "background_point_fpr": [
+        0.0,
+        0.0
+      ],
+      "foreground_recall": [
+        0.0,
+        0.0
+      ]
+    },
+    "e24_degradation": {
+      "miou_18": [
+        0.0,
+        0.0
+      ],
+      "background_point_fpr": [
+        0.0,
+        0.0
+      ],
+      "foreground_recall": [
+        0.0,
+        0.0
+      ]
+    },
+    "degradation_difference": {
+      "miou_18": [
+        0.0,
+        0.0
+      ],
+      "background_point_fpr": [
+        0.0,
+        0.0
+      ],
+      "foreground_recall": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "points_per_view": 2048,
+  "predictions_sha256": "3676ff27852d108ae19db0578fa9af81dc8ecbc09ed50fe4c2343818319af53a",
+  "counts_sha256": "1e47013b3c39ba7bc222e8003888ebe9f5acd6d5c1c61a1f263fc58bfe506a65"
+}

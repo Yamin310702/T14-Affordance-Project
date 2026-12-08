@@ -1,0 +1,66 @@
+{
+  "status": "verified",
+  "source_archives": [
+    {
+      "file": "T14-E21-20261114-211300-evidence-212048.zip",
+      "sha256": "6e2f7f4ed1e811fea3554debdf1d4052d7309b4b3e94de3013d2b661b65d6490",
+      "bytes": 19559019,
+      "files": 37,
+      "phases": {
+        "fit": "complete"
+      }
+    },
+    {
+      "file": "T14-E21-20261114-211300-evidence-212207.zip",
+      "sha256": "9dc96f25d2c8a59384a68b324134669b31e56b0ee3ce4e0c236bfc5d362d8358",
+      "bytes": 26070990,
+      "files": 50,
+      "phases": {
+        "fit": "complete",
+        "selection": "complete"
+      }
+    },
+    {
+      "file": "T14-E21-20261114-211300-evidence-212342.zip",
+      "sha256": "68d928f5b3bab2bef21542daa174e11fd969cdf0f7459c00fe601e0c8aa2a704",
+      "bytes": 35818938,
+      "files": 60,
+      "phases": {
+        "fit": "complete",
+        "selection": "complete",
+        "confirmation": "complete"
+      }
+    },
+    {
+      "file": "T14-E21-20261114-211300-evidence-212356.zip",
+      "sha256": "68d928f5b3bab2bef21542daa174e11fd969cdf0f7459c00fe601e0c8aa2a704",
+      "bytes": 35818938,
+      "files": 60,
+      "phases": {
+        "fit": "complete",
+        "selection": "complete",
+        "confirmation": "complete"
+      }
+    }
+  ],
+  "latest_two_identical_content": true,
+  "earlier_snapshots_are_identical_subsets": true,
+  "helper_hashes_match_prepared_local_source": true,
+  "model_source_and_float32_patch_verified": true,
+  "input_and_checkpoint_identity_verified": true,
+  "all_phase_locks_verified": true,
+  "T4_and_pinned_stack_recorded": true,
+  "phase_object_counts": {
+    "fit": 600,
+    "selection": 200,
+    "confirmation": 300
+  },
+  "e20_object_overlap": 0,
+  "cached_gt_matches_original_subset_labels": true,
+  "label_audits_and_negative_masks_recomputed": true,
+  "fitting_candidates_and_selection_recomputed": true,
+  "all_metrics_counts_and_alarm_monotonicity_recomputed": true,
+  "confirmation_bootstrap_recomputed": true,
+  "no_new_model_inference_performed_by_analysis": true,
+  "duplicate_confirmation_global_rows": "Winner equals secondary global comparator; identical rows are expected, not independent experiments."
+}

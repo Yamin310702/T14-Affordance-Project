@@ -1,0 +1,32 @@
+{
+  "protocol_version": "E19_label_audit_v2",
+  "object_count": 800,
+  "conflicting_object_count": 3,
+  "conflicting_object_action_pairs": 3,
+  "conflicts_by_action": {
+    "support": 3
+  },
+  "negative_objects_by_action": {
+    "grasp": 720,
+    "contain": 639,
+    "lift": 788,
+    "openable": 673,
+    "layable": 788,
+    "sittable": 575,
+    "support": 296,
+    "wrap_grasp": 745,
+    "pourable": 737,
+    "move": 308,
+    "displaY": 743,
+    "pushable": 788,
+    "pull": 788,
+    "listen": 788,
+    "wear": 788,
+    "press": 785,
+    "cut": 788,
+    "stab": 788
+  },
+  "rule": "full-reference absence is eligible only if no partial view contradicts it; contradictions are unknown",
+  "localization_handling": "retain all objects, points, labels, prompts and predictions unchanged",
+  "scope": "same label-only audit and exclusions for A/B/C and partial/full inputs"
+}

@@ -1,0 +1,41 @@
+{
+  "status": "complete_real_T4_benchmark",
+  "table": [
+    {
+      "method": "canonical",
+      "objects_per_repetition": 100,
+      "repetitions": 3,
+      "wall_mean_ms_per_object": 221.52967435666446,
+      "wall_run_mean_min_ms": 217.44763878999495,
+      "wall_run_mean_max_ms": 226.9220326200002,
+      "cuda_event_mean_ms_per_object": 221.48107152303058,
+      "views_per_second": 18.05627174605949,
+      "peak_allocated_MiB": 1570.69873046875,
+      "peak_reserved_MiB": 2046.0
+    },
+    {
+      "method": "e24",
+      "objects_per_repetition": 100,
+      "repetitions": 3,
+      "wall_mean_ms_per_object": 225.90845121333624,
+      "wall_run_mean_min_ms": 220.73997075000193,
+      "wall_run_mean_max_ms": 230.27654538000664,
+      "cuda_event_mean_ms_per_object": 225.85839869181314,
+      "views_per_second": 17.706287562578204,
+      "peak_allocated_MiB": 1571.4560546875,
+      "peak_reserved_MiB": 2046.0
+    }
+  ],
+  "latency_ratio_e24_over_canonical": 1.0197660962098554,
+  "scope": "GPU inference cost only, four partial views/object, 100 fixed official objects, three timed repetitions; no new accuracy estimate",
+  "exclusions": [
+    "disk I/O",
+    "CPU normalization",
+    "host/device transfers",
+    "model loading",
+    "text encoding",
+    "evaluation metrics"
+  ],
+  "memory_scope": "PyTorch process allocated/reserved GPU memory; includes resident model/text and active input, not total device-wide memory",
+  "accuracy_parity": "All six workers exactly match saved official predictions for their 100 objects."
+}

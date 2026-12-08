@@ -1,0 +1,38 @@
+{
+  "adapter_train/partial_view_train_data.pkl": {
+    "bytes": 197177186,
+    "sha256": "6626efd8bc228651be5664a8f25473e359f265cd3a7e21f02268df7ce8502251"
+  },
+  "best_model_openad_pn2_partial.t7": {
+    "bytes": 7230839,
+    "sha256": "cbcfe9ff70448d97a7047f1ade817645a9be29dd2782fba57776792a8210f2ae"
+  },
+  "confirmation/full_shape_train_data.pkl": {
+    "bytes": 13218944,
+    "sha256": "50c107d099b2fe9b7c1091ca0bf33141fb267fa84c31787931327133ac564230"
+  },
+  "confirmation/partial_view_train_data.pkl": {
+    "bytes": 131451595,
+    "sha256": "09e52827729dd12005812dbb173d8dc9609f121e90162160d8486160f51c1ad9"
+  },
+  "development/full_shape_train_data.pkl": {
+    "bytes": 6609603,
+    "sha256": "9c5d3f2a2abcc989e8302b7ac6d7c78c5774dfe26eac92567135541bd2caa5c4"
+  },
+  "development/partial_view_train_data.pkl": {
+    "bytes": 65725954,
+    "sha256": "4f63890f3f90621b6be105180a400d7e1f28fbab43d2be4f7475fce6d93cb0cf"
+  },
+  "split_manifest.json": {
+    "bytes": 275664,
+    "sha256": "c3de832544d92976588f777d40e6e57bcdf7932accf26c16aa076035d82bc7e4"
+  },
+  "teacher_epoch_5.pt": {
+    "bytes": 266384,
+    "sha256": "cc5974461477511cffc798d56952f0a8bfb3bbae85f5ea9f6ee91bac83ded442"
+  },
+  "teacher_record.json": {
+    "bytes": 5181,
+    "sha256": "65bf8530aee412f72a2be36f2e45eb0b9afeecbf10358ce0db1f4b697e7cb906"
+  }
+}

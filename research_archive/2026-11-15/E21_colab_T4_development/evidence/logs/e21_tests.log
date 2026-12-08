@@ -1,0 +1,15 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '-m', 'unittest', 'discover', '-s', '/content/T14-e21-tools', '-p', 'test_e21.py', '-v']
+test_action_gate_can_preserve_low_margin_true_positives (test_e21.DecisionTests) ... ok
+test_each_class_counts_equal_its_scalar_gate_counts (test_e21.DecisionTests) ... ok
+test_gates_never_add_or_switch_actions (test_e21.DecisionTests) ... ok
+test_lock_rejects_incomplete_changed_or_wrong_phase_records (test_e21.DecisionTests) ... ok
+test_rare_actions_stay_zero (test_e21.DecisionTests) ... ok
+test_selection_requires_both_gains_and_deterministic_ties (test_e21.DecisionTests) ... ok
+test_three_phase_handoff_with_synthetic_inference (test_e21.DecisionTests) ... ok
+test_zero_threshold_ties_and_invalid_vectors (test_e21.DecisionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.866s
+
+OK

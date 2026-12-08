@@ -1,0 +1,20 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e26-robust-tools/run_robustness.py', '--assets', '/content/T14-E24-official-validation-assets', '--repo', '/content/T14-E26-robust-20261208-063138/OpenAD', '--output', '/content/T14-E26-robust-20261208-063138/robustness']
+DGCNN CLIP device: cuda
+1/400 objects, all five conditions; 1.9s
+25/400 objects, all five conditions; 30.6s
+50/400 objects, all five conditions; 59.7s
+75/400 objects, all five conditions; 88.8s
+100/400 objects, all five conditions; 118.1s
+125/400 objects, all five conditions; 147.7s
+150/400 objects, all five conditions; 177.6s
+175/400 objects, all five conditions; 206.9s
+200/400 objects, all five conditions; 236.2s
+225/400 objects, all five conditions; 266.0s
+250/400 objects, all five conditions; 295.8s
+275/400 objects, all five conditions; 325.1s
+300/400 objects, all five conditions; 354.8s
+325/400 objects, all five conditions; 384.4s
+350/400 objects, all five conditions; 414.6s
+375/400 objects, all five conditions; 443.9s
+400/400 objects, all five conditions; 473.2s

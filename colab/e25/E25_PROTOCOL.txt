@@ -1,0 +1,97 @@
+E25 — parameter-matched learned text–point query head
+Specified 3 December 2026, before E25 model scores.
+
+Question
+Does learned action–point interaction improve mIoU and false alarms beyond a
+parameter-matched independent-point residual head and the fixed E24 reference,
+while limiting any-foreground recall loss relative to canonical OpenAD to 2 pp?
+This is a compact LM-AD-inspired adaptation, not a reproduction of LM-AD's
+BERT/AQM architecture. E23's context method used fixed cosine-score pooling;
+E25 learns its query/key projection through training.
+
+Training (required)
+Frozen released partial-trained OpenAD and frozen canonical CLIP text features.
+Two small heads, three seeds (20261203, 20261204, 20261205), ten epochs each:
+six fits, 60 aggregate head epochs, 72,000 object updates for 1,200 objects.
+Both heads have exactly 66,112 trainable parameters and identical initial
+weights per seed, zero-initialized down projection, same weighted 19-class CE,
+AdamW lr .001, weight decay .0001, class weights from training only, and identical
+per-epoch object order. Checkpoint epochs 2/5/10. Features are float32 and
+cached once for all fits (~20.2 GB on disk, plus >=2 GiB headroom). No backbone,
+CLIP or language-model fine-tuning. One update uses one object's four views.
+
+Architecture
+Residual control: f + down(GELU(up(f))), with 512->64->512 projection.
+Query head uses the same parameter tensors. Project point features and 18
+frozen action text tokens with the shared up projection. Scaled dot-product
+affinities produce (a) action-to-point softmax pooling into per-view tokens
+and (b) point-to-action softmax decoding of those tokens. Add .25 times
+centered decoded context to up(f), then apply the same GELU/down residual.
+There is no BERT module, attention dropout, extra loss or extra parameters.
+The 19-way cosine classifier and separate none competitor remain unchanged.
+All four views are processed independently; no cross-view feature pooling.
+
+Splits and history
+Reuse exactly the 1,200 E23 adapter-training objects for the matched new fits.
+Select 400 development and 800 confirmation objects by a fixed SHA-256 ordering
+from official-training objects, excluding every ID in the E24 exclusion
+manifest and E24 development/confirmation, all E23 splits, and official
+validation. No predictions/scores are read when reserving these IDs. Subsets
+are adapter-study-fresh, not unseen to the pretrained backbone. Official
+validation has already been reused; no official-validation scores enter E25
+selection and no independent generalization claim follows.
+
+Development selection
+For each method separately, compare three equal-weight three-seed checkpoint
+ensembles (epochs 2/5/10) under the same eight fixed background-subtraction
+offsets: 0,.1,.25,.5,.75,1,1.5,2. Canonical wording only. Qualify if mIoU18
+strictly increases, background-point FPR strictly decreases, and foreground
+recall is no more than .02 below canonical. Select highest mIoU, then lowest
+FPR, highest recall, smallest offset, earliest epoch. Do not choose new
+architectures, seeds, losses, offsets or prompts after these scores.
+The residual control uses its qualifying winner, or (only as a comparator)
+its highest-mIoU candidate under the recall guardrail; if none, its highest-
+mIoU candidate overall. Record the fallback explicitly. If the query method
+has no qualifying candidate, report a development negative result and stop
+before confirmation. Confirmation data may not be read before a lock exists.
+
+Confirmation
+Evaluate only canonical, unchanged E24 (three original epoch-10 adapters,
+offset .5), the locked query head and the locked residual control. Also show
+each fitted seed's results under its ensemble-selected epoch/offset, without
+seed selection. Primary comparison is query vs the matched residual control.
+Secondary comparisons are query vs canonical and fixed E24. All comparisons
+use identical points/features and the same E19 label-audit negative masks.
+Report per-action metrics, saved point predictions, per-object TP/FP/FN counts,
+wrong-action/foreground-miss transitions and resource/environment identities.
+Use fixed 18-action macro IoU (empty union contributes zero), background-point
+FPR, and any-foreground recall. The negative-object any-point alarm metric has
+a different denominator and is secondary. Exclude annotation-conflicting pairs
+only from negative-object alarm denominators, never from localization metrics.
+
+Intervals and interpretation
+Use 2,000 paired whole-object bootstrap draws, seed 20261203. Report 95%
+intervals for mIoU, FPR and foreground-recall differences. These condition on
+the fitted ensembles; three seeds are a separate descriptive stability check.
+All three query-vs-canonical targets require mIoU interval above zero, FPR
+interval below zero, and the complete recall-difference interval >=-.02.
+Call architectural evidence positive only if query-vs-control mIoU interval
+is above zero, its FPR interval below zero, and the canonical recall rule holds.
+Claim improvement over E24 only if those directional intervals also clear
+zero against fixed E24 with the same recall rule. Otherwise report mixed,
+uncertain or negative evidence. No superiority is promised. No new official
+validation or threshold retuning is authorized by this experiment script.
+
+Engineering
+Real T4, Python 3.10, PyTorch 2.5.1+cu121, NumPy 1.26.4, recorded CLIP/CUDA
+pins, explicit float32/no autocast/no TF32. Two-object smoke must verify
+baseline-equivalent initialization, changed trained-head parameters, frozen
+backbone/text and nonzero gradient into the learned query projection. CPU is
+allowed only for that engineering smoke, never for research stages. Evidence
+ZIP excludes raw data, baseline checkpoint and large feature caches. Download
+stage exports because /content is temporary.
+
+Related source: Capturing Fine-Grained Alignments Improves 3D Affordance
+Detection, Tokumitsu and Wada (2025), https://arxiv.org/abs/2506.19312 .
+The experiment borrows text–point interaction as a hypothesis. Paper scores
+use a different protocol and must not be compared numerically to E24/E25.

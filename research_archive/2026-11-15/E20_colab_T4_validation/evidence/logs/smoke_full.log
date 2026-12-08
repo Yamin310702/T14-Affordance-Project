@@ -1,0 +1,41 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e20-validation-tools/run_e20_validation.py', '--repo', '/content/T14-E20-Validation-20261114-201924/OpenAD', '--data', '/content/T14-E20-Validation-20261114-201924/OpenAD/data', '--checkpoint', '/content/T14-E20-Validation-20261114-201924/OpenAD/checkpoints/best_model_openad_pn2_partial.t7', '--split', 'full', '--device', 'cuda', '--max-shapes', '3', '--output', '/content/T14-E20-Validation-20261114-201924/results/smoke_full']
+DGCNN CLIP device: cuda
+full: 1/3 objects; 0.5s
+full: 3/3 objects; 0.9s
+{
+  "status": "complete",
+  "selected_b": 0.75,
+  "paired_95_intervals": {
+    "miou_18_difference": [
+      -0.06303680489935992,
+      0.044339150595186116
+    ],
+    "background_point_fpr_difference": [
+      -0.3572895277207392,
+      -0.0015313935681470138
+    ]
+  },
+  "joint_interval_criterion_met": false,
+  "baseline_matches_E19_reference": null,
+  "baseline": {
+    "miou_18": 0.382899084898638,
+    "miou_19": 0.38216657860402886,
+    "background_point_fpr": 0.5406143344709897,
+    "any_foreground_recall": 0.8030491599253267,
+    "defined_actions": 6,
+    "b": 0.0,
+    "macro_negative_object_any_alarm": 0.018518518518518517,
+    "macro_negative_object_fp_fraction": 0.00490089699074074
+  },
+  "adjusted": {
+    "miou_18": 0.3907404275090234,
+    "miou_19": 0.4073205103729736,
+    "background_point_fpr": 0.31331058020477814,
+    "any_foreground_recall": 0.6764156813939017,
+    "defined_actions": 6,
+    "b": 0.75,
+    "macro_negative_object_any_alarm": 0.018518518518518517,
+    "macro_negative_object_fp_fraction": 0.003209997106481481
+  }
+}

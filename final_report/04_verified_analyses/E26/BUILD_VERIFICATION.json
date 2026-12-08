@@ -1,0 +1,32 @@
+{
+  "status": "prepared_pending_real_T4_stress_test",
+  "notebook_sha256": "a013be97e96cc6e796e0c31f1c574f7a5ce3fdaa2b844cb4d3fca6861ff88c5e",
+  "notebook_schema_valid": true,
+  "all_code_AST_valid": true,
+  "embedded_sources_exact": {
+    "adapter.py": "6df4f103c774cb112a8a271226f61711c9f2bb16d06d52b555706b99a8b74152",
+    "metrics.py": "c4d0a8a14ce3b90f41b59c944154748d3b2613d500d90704ce2bdca3ce123195",
+    "audit_labels.py": "6c93bf194919a69b0dc027269b2694bc4ca54e8c17280b84189646f87479f9d5",
+    "e19_geometry.py": "9ed5267e6e4424dd7436f08beb3f79538658792f55a5637f8d401390a89e1a92",
+    "run_e22.py": "49c8de9a48bb3a874fe5acd0397588c39c71b1aa876de8eb734bd6ef1c921d50",
+    "PROTOCOL.md": "f7a62f8d7a393d67d2ec2d40aa5120e2e00d1abf3d4aeed7abe01f7ba05cc78c",
+    "assets_expected.json": "a169f0c02aafbf5dd1f61002241622c5cc152b82fcc8a6b4816528771b916fe4",
+    "run_recall.py": "38029ccec8c5468502c3de528988e7e8c723ffa58b49ad64e1d96f9ea57cb7e4",
+    "E24_PROTOCOL.md": "33c7c01e962d9831e1e8597fa9b346068b8e99ed9335b9aff1ae21023c8266a7",
+    "validation_assets.json": "e0d0be5994894a4eb1e84a55e1e3e44b7b51488e2dfdf5d75705ebd64d14e669",
+    "run_official.py": "8ebc53ea9002258fc7020fad71dcf3460652bf2faee2572bc33d54a0ee165d18",
+    "OFFICIAL_PROTOCOL.md": "cee56450810958ac5816c2c1ae1859cc53bd868e4f2bd62edb21d71ed2b5bcca",
+    "official_assets.json": "2c77da106db630c7f606d6d3d1bce4f8ea81d4744ae4fef6ea0497bfab7a3396",
+    "e19_baseline_reference.json": "051cdd780f00108916f6b0021d4e2b7754dd40e780d0cf7ac537c95f820728bb",
+    "corruptions.py": "de4d4ee44d4ef7aaa43eaf12eae26f38da3168c4e2481b36d0f3449adb99eef6",
+    "run_robustness.py": "e8b617de1a4dc7e8f14a1e798739bd9569b81ee1b990350c0a8aa3f12d7162e7",
+    "ROBUSTNESS_PROTOCOL.txt": "16603bea44b8a2f93518d0543d12b3e844f670181b16aaeb35612749b397745b",
+    "robustness_reference.json": "2a18301b39b26bfa05313ce2c0358a6f315a96149a9685b14235627cdcd9c27d"
+  },
+  "synthetic_tests_passed": 6,
+  "local_two_object_all_five_conditions_passed": true,
+  "clean_fingerprints_match_official_predictions": true,
+  "local_smoke_record_sha256": "49717cab9610fdb2ab3da8a8fc063855c973a40a7501ab7cbd9697678f5fd8b5",
+  "new_T4_robustness_results": false,
+  "scope": "specific synthetic corruption evaluation on 400 reused official partial-view objects; no independent unseen-data claim"
+}

@@ -1,0 +1,6 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e24-official-tools/run_official.py', '--split', 'full', '--assets', '/content/T14-E24-official-validation-assets', '--repo', '/content/T14-E24-official-20261120-204907/OpenAD', '--output', '/content/T14-E24-official-20261120-204907/smoke_full', '--smoke']
+DGCNN CLIP device: cuda
+full: 1/2 objects; 0.7s
+full: 2/2 objects; 0.9s
+full smoke (no metrics) complete.

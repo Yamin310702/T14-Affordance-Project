@@ -1,0 +1,4 @@
+Official source: https://github.com/cvpr-org/author-kit
+Snapshot commit: 7f4a6a18cf2f4b283560fb92aced3137af65bc9f
+Retrieved 9 December 2026 KST. Current official kit identifies CVPR 2027.
+Unmodified official main.tex defaults to review mode. For this course use the prepared 09_CVPR_camera_ready_starter/main.tex, which enables \usepackage{cvpr} (camera-ready). Do not claim this course report is a CVPR publication.

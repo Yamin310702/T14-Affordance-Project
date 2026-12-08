@@ -1,0 +1,260 @@
+{
+  "scope": "post-hoc descriptive error analysis; fitting-only neighborhood probe and example selection; no new method fitting or validation",
+  "phase_budgets": {
+    "fit": {
+      "points": 4915200,
+      "baseline": {
+        "correct_background": 1557417,
+        "correct_action": 1965410,
+        "background_false_alarm": 590628,
+        "wrong_action": 471798,
+        "missed_foreground": 329947
+      },
+      "locked": {
+        "correct_background": 1753949,
+        "correct_action": 1826210,
+        "background_false_alarm": 394096,
+        "wrong_action": 437727,
+        "missed_foreground": 503218
+      },
+      "removed": {
+        "correct_action": 139200,
+        "background_false_alarm": 196532,
+        "wrong_action": 34071
+      }
+    },
+    "selection": {
+      "points": 1638400,
+      "baseline": {
+        "correct_background": 509617,
+        "correct_action": 683319,
+        "background_false_alarm": 175749,
+        "wrong_action": 157423,
+        "missed_foreground": 112292
+      },
+      "locked": {
+        "correct_background": 577559,
+        "correct_action": 636170,
+        "background_false_alarm": 107807,
+        "wrong_action": 147278,
+        "missed_foreground": 169586
+      },
+      "removed": {
+        "correct_action": 47149,
+        "background_false_alarm": 67942,
+        "wrong_action": 10145
+      }
+    },
+    "confirmation": {
+      "points": 2457600,
+      "baseline": {
+        "correct_background": 769090,
+        "correct_action": 1034271,
+        "background_false_alarm": 281652,
+        "wrong_action": 237815,
+        "missed_foreground": 134772
+      },
+      "locked": {
+        "correct_background": 858806,
+        "correct_action": 968045,
+        "background_false_alarm": 191936,
+        "wrong_action": 225330,
+        "missed_foreground": 213483
+      },
+      "removed": {
+        "correct_action": 66226,
+        "background_false_alarm": 89716,
+        "wrong_action": 12485
+      }
+    }
+  },
+  "fitting_neighbor_probe": {
+    "background_false_alarm_points": 590628,
+    "background_false_alarm_majority_matches_gt": 18649,
+    "background_false_alarm_majority_changes_correct_to_wrong": 0,
+    "background_false_alarm_low_prediction_agreement": 25287,
+    "background_false_alarm_interior_gt_purity_90pct": 438705,
+    "wrong_action_points": 471798,
+    "wrong_action_majority_matches_gt": 20961,
+    "wrong_action_majority_changes_correct_to_wrong": 0,
+    "wrong_action_low_prediction_agreement": 22160,
+    "wrong_action_interior_gt_purity_90pct": 293187,
+    "missed_foreground_points": 329947,
+    "missed_foreground_majority_matches_gt": 14148,
+    "missed_foreground_majority_changes_correct_to_wrong": 0,
+    "missed_foreground_low_prediction_agreement": 15024,
+    "missed_foreground_interior_gt_purity_90pct": 242601,
+    "correct_action_points": 1965410,
+    "correct_action_majority_matches_gt": 1934040,
+    "correct_action_majority_changes_correct_to_wrong": 31370,
+    "correct_action_low_prediction_agreement": 26518,
+    "correct_action_interior_gt_purity_90pct": 1628941,
+    "correct_background_points": 1557417,
+    "correct_background_majority_matches_gt": 1523834,
+    "correct_background_majority_changes_correct_to_wrong": 33583,
+    "correct_background_low_prediction_agreement": 23336,
+    "correct_background_interior_gt_purity_90pct": 1430210
+  },
+  "neighbor_probe_definition": "16 spatial nearest neighbors excluding self; majority over saved baseline predictions; lowest class index wins ties. Descriptive only, not a new calibrated predictor or reported mIoU experiment.",
+  "example_selection": "Two highest-count fitting views per error family, different objects and categories within each family; globally unique objects. Deliberately high-error examples, not random or typical cases.",
+  "examples": [
+    {
+      "kind": "region_spillover",
+      "ranking_metric": "spillover_into_background_for_present_action",
+      "ranking_value": 1544,
+      "figure": "case_01_region_spillover.png",
+      "shape_id": "825c5f7bad217f49d96790493cac7283",
+      "category": "Table",
+      "view_id": "view_3",
+      "baseline_background_fp": 1544,
+      "baseline_wrong_action": 13,
+      "correct_action_removed": 0
+    },
+    {
+      "kind": "region_spillover",
+      "ranking_metric": "spillover_into_background_for_present_action",
+      "ranking_value": 1461,
+      "figure": "case_02_region_spillover.png",
+      "shape_id": "8fc855cef77177e8c598d38a6a69ad2",
+      "category": "Clock",
+      "view_id": "view_2",
+      "baseline_background_fp": 1461,
+      "baseline_wrong_action": 0,
+      "correct_action_removed": 0
+    },
+    {
+      "kind": "wrong_action",
+      "ranking_metric": "baseline_wrong_action",
+      "ranking_value": 1436,
+      "figure": "case_03_wrong_action.png",
+      "shape_id": "93c837235aa98a7ee685b534d1dbc410",
+      "category": "Vase",
+      "view_id": "view_0",
+      "baseline_background_fp": 0,
+      "baseline_wrong_action": 1436,
+      "correct_action_removed": 0
+    },
+    {
+      "kind": "wrong_action",
+      "ranking_metric": "baseline_wrong_action",
+      "ranking_value": 1359,
+      "figure": "case_04_wrong_action.png",
+      "shape_id": "9ba6291a60113dbfeb6d856318cd1a7e",
+      "category": "Bottle",
+      "view_id": "view_2",
+      "baseline_background_fp": 15,
+      "baseline_wrong_action": 1359,
+      "correct_action_removed": 0
+    },
+    {
+      "kind": "correct_region_removed",
+      "ranking_metric": "correct_action_removed",
+      "ranking_value": 753,
+      "figure": "case_05_correct_region_removed.png",
+      "shape_id": "ad14b4bde4a656dd53b1634376cbfb93",
+      "category": "Table",
+      "view_id": "view_3",
+      "baseline_background_fp": 308,
+      "baseline_wrong_action": 6,
+      "correct_action_removed": 753
+    },
+    {
+      "kind": "correct_region_removed",
+      "ranking_metric": "correct_action_removed",
+      "ranking_value": 694,
+      "figure": "case_06_correct_region_removed.png",
+      "shape_id": "9aece6c6436cde6fd9ac1bf1eddffd24",
+      "category": "Chair",
+      "view_id": "view_0",
+      "baseline_background_fp": 0,
+      "baseline_wrong_action": 51,
+      "correct_action_removed": 694
+    }
+  ],
+  "top_foreground_confusions": [
+    {
+      "ground_truth": "move",
+      "predicted": "support",
+      "points": 142923
+    },
+    {
+      "ground_truth": "support",
+      "predicted": "move",
+      "points": 118757
+    },
+    {
+      "ground_truth": "move",
+      "predicted": "sittable",
+      "points": 44534
+    },
+    {
+      "ground_truth": "support",
+      "predicted": "sittable",
+      "points": 36871
+    },
+    {
+      "ground_truth": "contain",
+      "predicted": "wrap_grasp",
+      "points": 26582
+    },
+    {
+      "ground_truth": "wrap_grasp",
+      "predicted": "pourable",
+      "points": 15672
+    },
+    {
+      "ground_truth": "wrap_grasp",
+      "predicted": "contain",
+      "points": 14729
+    },
+    {
+      "ground_truth": "pourable",
+      "predicted": "wrap_grasp",
+      "points": 12040
+    },
+    {
+      "ground_truth": "grasp",
+      "predicted": "wear",
+      "points": 7926
+    },
+    {
+      "ground_truth": "sittable",
+      "predicted": "move",
+      "points": 6791
+    },
+    {
+      "ground_truth": "grasp",
+      "predicted": "wrap_grasp",
+      "points": 5108
+    },
+    {
+      "ground_truth": "contain",
+      "predicted": "pourable",
+      "points": 3495
+    },
+    {
+      "ground_truth": "contain",
+      "predicted": "grasp",
+      "points": 3059
+    },
+    {
+      "ground_truth": "grasp",
+      "predicted": "openable",
+      "points": 2984
+    },
+    {
+      "ground_truth": "openable",
+      "predicted": "pourable",
+      "points": 2349
+    }
+  ],
+  "provenance": {
+    "selection_record_sha256": "e4e4de47161e41e9a7ac571053c5ee7a96c288b2580a0b2d608a460cf9aeff0e",
+    "input_manifest_sha256": "960b0279d649e151419cd0e3962036ecd7b5be505a6adcc0ef10e5c3fc0f7f33",
+    "source_sha256": "bc465b7ae89297b53e69049a33e3416a8ed5b5f7d7f9c88bcf06f1cc9bb243f0",
+    "python_version": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:37:53) [Clang 19.1.7 ]",
+    "numpy_version": "2.2.6",
+    "no_new_model_inference": true,
+    "no_threshold_changes": true
+  }
+}

@@ -1,0 +1,17 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e28-tools/run_e28.py', '--stage', 'development', '--assets', '/content/T14-E27-noise-assets', '--repo', '/content/T14-E28-background-20261208-152956/OpenAD', '--run', '/content/T14-E28-background-20261208-152956']
+DGCNN CLIP device: cuda
+development: 1/400 objects, all three conditions
+development: 100/400 objects, all three conditions
+development: 200/400 objects, all three conditions
+development: 300/400 objects, all three conditions
+development: 400/400 objects, all three conditions
+Locked: {'noise_aug': [10, 0.5], 'bg_protect': [10, 1.0], 'bg_teacher': [10, 1.0]} Qualified: {'noise_aug': False, 'bg_protect': False, 'bg_teacher': False} Winner: None
+Traceback (most recent call last):
+  File "/content/T14-e28-tools/run_e28.py", line 304, in <module>
+    if __name__=='__main__':main()
+  File "/content/T14-e28-tools/run_e28.py", line 295, in main
+    references={'baseline':'baseline','e24_fixed':'e24_fixed',**{m:key(m,*dev['selected_candidates'][m]) for m in METHODS if m!=winner}}
+  File "/content/T14-e28-tools/run_e28.py", line 295, in <dictcomp>
+    references={'baseline':'baseline','e24_fixed':'e24_fixed',**{m:key(m,*dev['selected_candidates'][m]) for m in METHODS if m!=winner}}
+NameError: free variable 'dev' referenced before assignment in enclosing scope

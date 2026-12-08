@@ -1,0 +1,93 @@
+E28: background protection and frozen-clean-teacher consistency
+Specified 9 December 2026 AFTER observing E27 development results, before E28
+training or development scoring. This is an adaptive follow-up, not an
+independent replication. No model improvement is assumed.
+
+Question: can a background penalty preserve E27's noisy foreground recovery
+without its false-alarm increase, and does clean-teacher consistency help?
+Three matched arms:
+ noise_aug: exact E27-style weighted 19-class CE on mixed clean/noisy inputs.
+ bg_protect: same CE + .25 * mean foreground probability on GT-background.
+ bg_teacher: same as bg_protect + .5 * T^2 KL(clean E24 teacher || mixed student),
+             T=2, averaged over points with correct clean teacher top-1 label.
+The additional background loss is mean(1-p_none), only on GT label 18. It is
+a differentiable training surrogate, not the measured argmax false-alarm
+rate. Never apply it to foreground points. Empty background/teacher masks
+contribute exactly zero. Teacher uses TRAINING labels to mask incorrect
+teacher predictions; this avoids explicitly distilling known teacher errors.
+The detached teacher is the corresponding ORIGINAL E24 seed head applied to
+four CLEAN frozen feature views, with no background offset. Student sees
+noisy views 0/1 and clean views 2/3, with identical point indices and labels.
+All arms receive exactly the same student input and CE. This adapts ideas
+from Learning without Forgetting and AugMix; it reproduces neither paper.
+https://arxiv.org/abs/1606.09282
+https://github.com/google-research/augmix
+
+Fixed budget: original E24 heads seeds 20261115/16/17, 66,112 parameters each,
+AdamW lr .0003, wd .0001, original E27 training-only class weights. Ten
+ADDITIONAL epochs per seed/arm, save additional epochs 2/5/10. Nine fits,
+108,000 object updates, 27 checkpoints; each base head already had ten E24
+epochs. OpenAD and CLIP remain frozen. No architecture/backbone changes.
+Coefficients .25/.5 and temperature 2 are fixed once for this study, with no
+coefficient sweep. Report them even if the outcome is negative. Training
+object order/noise are identical across arms; head-update counts are matched,
+not FLOPs/time: teacher computation adds cost, recorded separately. Teacher
+logits/targets are computed once per seed/object update and shared; do not
+claim that teacher overhead is free. Log CE, background and KL losses.
+Cache exactly E27's four clean plus two noisy frozen feature views once,
+~30.2 GB, allow >=34 GB free disk. Feature cache removed only after success.
+This notebook does not implement partial-training or partial-cache resume.
+
+Inputs: reuse unmodified T14-E27-noise-assets.zip, exact manifest/reservation,
+1,200 training, 400 development, and 800 unused confirmation objects. The
+400 development objects WERE examined in E27. Reusing them is intentional
+adaptive development, not a fresh confirmation claim. The 800 confirmation
+objects have not been scored in supplied E27 evidence. Do not open or inspect
+them before locking an E28 winner. Both evaluation groups originate from
+OpenAD official TRAINING data and may have been seen by the backbone.
+No independent/unseen-geometry claim. No official validation tuning.
+
+Noise: retain exact E27 deterministic object/view samples and tags for a
+matched follow-up, .01 training, .01/.02 evaluation after clean unit-radius
+normalization, no renormalization, clean/noisy points stay label aligned.
+Evaluate all 3 arms plus canonical and fixed E24 together on clean/.01/.02.
+Development evaluates 3 saved epochs x 8 original offsets for EACH arm;
+0,.1,.25,.5,.75,1,1.5,2 are background-logit subtraction amounts. Equal-weight
+three-seed logit ensembles, no seed selection.
+
+Qualification unchanged from E27:
+ clean mIoU >= fixed E24 and clean background-point FPR <= E24;
+ at EACH noisy level mIoU >= E24 and FPR <= E24;
+ recall at EACH condition >= corresponding canonical recall minus .02;
+ strict mean-noisy mIoU increase AND mean-noisy FPR decrease versus E24.
+Rank qualified epoch/offset candidates by highest mean noisy mIoU, highest
+clean mIoU, lowest mean noisy FPR, smallest offset, earliest epoch.
+Only bg_protect/bg_teacher can be the new winner. Choose the highest-ranked
+qualified arm, exact ties prefer bg_protect (simpler). If neither qualifies,
+STOP before confirmation; keep the negative development result. Do not
+loosen conditions after seeing scores. Every arm gets a comparison setting:
+its qualified candidate, or best clean-guarded candidate, or overall best;
+flag any comparator fallback and do not call it a qualifying method.
+Lock all candidate choices, qualified flags, winner and training record hash.
+
+Confirmation, if unlocked: evaluate only the frozen three selected ensembles
+and their nine individual members, canonical and E24 (14 outputs/condition).
+No retuning. Per-point predictions, GT, negative-label audit, per-object
+TP/FP/FN, per-action supports and all conditions exported. Metrics: fixed
+18-action mIoU (empty union zero), background-point FPR, any-foreground recall.
+Use 2,000 paired whole-object bootstrap draws, original seed 20261208.
+Winner vs E24 needs positive mIoU CI and negative FPR CI at BOTH noisy levels;
+clean mIoU CI lower bound >=-.002 and FPR upper bound <=+.002; recall CI vs
+canonical lower bound >=-.02 at all conditions. Extra benefit over noise-only
+requires directional noisy intervals vs that matched arm too. If bg_teacher
+wins, report its incremental intervals vs bg_protect separately. These are
+conjunctive criteria, not multiplicity-adjusted standalone tests. Intervals
+condition on fitted heads and fixed corruption samples. Report mixed/negative
+results and all seed scores. No post-confirmation study selection.
+
+Hardware: same recorded E24 float32 T4/software/CLIP pins, frozen source and
+weights. CPU permitted only for engineering smoke. Two-object smoke checks
+all nine paths and frozen encoders; it is not a research run. Completed stage
+reruns verify hashes/identity and reuse records; interrupted stages remain
+protected. Never delete learned checkpoints to bypass a failed-stage guard.
+No E28 results exist at build time; GPU/runtime availability is not guaranteed.

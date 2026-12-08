@@ -1,0 +1,32 @@
+{
+  "status": "verified",
+  "analysis_runtime": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:37:53) [Clang 19.1.7 ]",
+  "numpy": "2.2.6",
+  "phase_budgets_independently_match_confusion_matrices": true,
+  "view_rows": 2400,
+  "fitting_objects": 600,
+  "neighbor_totals_match_all_view_rows": true,
+  "unique_visual_case_objects": 6,
+  "all_pngs_decodable": true,
+  "visual_inspection": "All six case panels and the error-budget chart inspected; matched cameras, legends and labels legible.",
+  "no_training_or_threshold_changes": true,
+  "no_new_model_inference": true,
+  "artifact_sha256": {
+    "E21_ERROR_REVIEW.md": "7c06f48a98f26ea92c53096eb1f68d6e1b13ac06d86f41ab2ce607f74575cdf6",
+    "E21_Error_Review.html": "e7938f3b8373f346ef0635a6c251035055b9d216e3856b59b121d65c1c2c3c9c",
+    "E22_NEXT_STUDY.md": "bdf81162469aba72d984c2d683668374ce4e726c70a8137dcccce8d1f47f672d",
+    "analyze_errors.py": "bc465b7ae89297b53e69049a33e3416a8ed5b5f7d7f9c88bcf06f1cc9bb243f0",
+    "build_review.py": "9591ed0e4c93c175746685598266f91b4aa167745b61df22f8bd8938c3b19d00",
+    "case_01_region_spillover.png": "93aaf0d2021ed7d8804487bdd61cfed1ac59afde6ab3af1a0a20cbd6e72386a3",
+    "case_02_region_spillover.png": "3c63169288ee6ca6c1c90a91d23286e21e683cdca2b5dc8fe2bd33a1e391d66a",
+    "case_03_wrong_action.png": "ac6f5572a2a42c02e7d8614aee5b383c3a9f5e26da8efa5333c160052031cdf9",
+    "case_04_wrong_action.png": "539f8bc325e27f1a7036c0b9e269435a6b9c5bfbc7d108382d268a7b71e4856f",
+    "case_05_correct_region_removed.png": "7fecaed7ddbdd2bd7a63ea38cbd7150edfb92283527464c5814f430977326fd9",
+    "case_06_correct_region_removed.png": "522e31825060e88c32411d22d5c741dab07e08dec5c3f3f813877029dc4dae6f",
+    "confirmation_error_budget.png": "369190596015f56c1705a0f6deb5eb9efa693bfec84a2eff592b9bbbfa33c596",
+    "error_diagnosis.json": "66c0846d427e2b0e13d02503accff3d4c25323eba5820f79abe5cf872a957e3a",
+    "fitting_view_errors.csv": "8f5fcab6dab02702be845e95a5e961f1fba7d769a356f707c46bd77186e717b4",
+    "foreground_confusions.csv": "3243ac0bfd2b98b1265968f997ba1c7240a2d5a3068bf194c99458b4f02bacb9",
+    "phase_error_budgets.csv": "5ac137f4cefc4dfa82eacdd84301dc9563fbf1495da196e3f9bc007159d9db41"
+  }
+}

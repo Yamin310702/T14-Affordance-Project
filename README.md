@@ -1,84 +1,67 @@
-# Team 07: T14 3D Affordance Prediction
+# Team 07 — T14 3D Affordance Prediction
 
-Course research project on how text-query wording changes 3D affordance localization and false alarms. This repository shares research scripts, experiment records, and the current Team 07 proposal with the team.
+Final research materials for CSE 59358-01, 3D Machine Intelligence, Fall 2026.
+Team: Yamin Myat Aung and Hakon Maelum.
 
-## Start here
+## Professor and reviewer entry points
 
-For setup from a fresh clone, follow the [step-by-step clone and run guide (PDF)](output/pdf/T14_Project_Clone_and_Run_Guide.pdf). It covers the external OpenAD setup, data and checkpoint downloads, path fixes, baseline evaluation, E17/E18, and troubleshooting. The guide distinguishes runnable experiments from historical or proposed work.
+- **[Final-report materials and result index](final_report/README.md)** — verified tables, figures, experiment register E01–E28 and camera-ready CVPR authoring scaffold.
+- **[Complete downloads](https://github.com/Yamin310702/T14-Affordance-Project/releases/tag/final-research-2026-12-09)** — full report-data ZIP, graded code ZIP and checksums.
+- **[Code submission and reproduction guide](submission/README.md)** — environment, data/checkpoint requirements, exact source identities and commands.
+- **[Submission status](final_report/SUBMISSION_STATUS.json)** — distinguishes research materials from the four finished submission files.
 
-1. **Current proposal:** [Team07_T14_proposal.pptx](output/Team07_T14_proposal.pptx).
-2. **Experiment overview:** [TEAMMATE_START_HERE.md](TEAMMATE_START_HERE.md).
-3. **Completed experiment map:** [ALL_EXPERIMENTS_PROPOSAL_MAP.md](research_archive/2026-10-11/ALL_EXPERIMENTS_PROPOSAL_MAP.md).
-4. **Latest dated archive:** [2026-10-11 README](research_archive/2026-10-11/README.md).
+The report-data bundle is authoring material, **not a finished report PDF**. The PowerPoint presentation is a separate saved deck. The required report PDF, slide PDF and recorded video must be exported/prepared and submitted separately on e-Class. This GitHub upload does not submit anything to e-Class.
 
-## Current research direction
+## Main result and scope
 
-The next implementation is [E19: three fixed prompt strategies](research_archive/2026-11-09/E19_prompt_strategies/README.md). On 2026-11-09 the team selected OpenAD's label-aligned names as the canonical baseline. The runner and frozen prompt file are available; see the dated study record for verification and run status. Older K=1/3/5 notes are superseded by this three-condition protocol.
+The supported primary method is E24: three residual heads on frozen OpenAD PN2/CLIP features, with a fixed subtraction of 0.5 from the `none` logit. On the same 2,285 reused official-validation objects (9,140 partial views):
 
-Keep OpenAD frozen and compare three query strategies on identical point samples:
+| Metric | Canonical OpenAD | E24 | Change, percentage points | Paired 95% interval |
+|---|---:|---:|---:|---:|
+| 18-action mIoU | 40.2893% | 40.7528% | +0.4635 | +0.1288 to +0.9787 |
+| Background-point FPR | 28.6069% | 27.4380% | -1.1689 | -1.3713 to -0.9696 |
+| Any-foreground recall | 86.7200% | 85.9947% | -0.7252 | -0.8640 to -0.5980 |
 
-- Canonical action word.
-- One fixed paraphrase per action.
-- Average of three fixed paraphrase score maps.
+The improvement is modest and exploratory because official validation was reused. Recall decreased within the prespecified 2-point allowance. Full-shape mIoU improvement, unseen-geometry generalization and coordinate-noise robustness are not established. See [the verified E24 report](output/e24/E24_Official_Results.md).
 
-We aim to identify whether localization can improve without increasing false alarms. Report the measured trade-off even when no strategy improves both. Use 18-action mean IoU, per-action results, and false alarms on verified negative object-query pairs. Keep prompts and the decision rule fixed before evaluation, and calculate paired uncertainty by object.
+## Research sequence
 
-The proposed three-condition study is not a completed result. The current proposal predicts no reliable positive mean-IoU gain from averaging. Earlier files discuss different candidate ideas, including background-score adjustment and five-prompt embedding averaging. They remain historical drafts; use the current proposal above to identify the agreed three-score-map comparison. Later methodology discussions must be reconciled explicitly before running the study.
+- **E01–E18:** adapted baselines, diagnostic and prompt/threshold pilots. Some use unofficial Espresso with Affogato-pretrained weights. Their settings and metrics differ from modern OpenAD evaluation.
+- **E19:** answers the submitted proposal. One paraphrase and three-map averaging reduced partial-view mIoU to 16.09% and 16.52%, versus canonical 40.29%. This supports the original prediction of no reliable positive average prompt-ensemble gain. Lower alarms accompanied severe foreground suppression.
+- **E20–E24:** calibration and small-head adaptation. E24 balances localization, annotated-background false positives and recall.
+- **E25:** a parameter-matched query head did not improve over fixed E24. This is a local adaptation, not a full LM-AD reproduction.
+- **E26:** synthetic point removal and coordinate-noise stress exposed limits. Lower FPR under severe noise partly reflects missed foreground.
+- **E27:** six T4 fits, completed development, no qualifying noise-trained candidate. Confirmation did not run.
+- **E28:** nine T4 fits. Background protection lowered FPR relative to noise-only training at identical epoch/offset, but no candidate passed all clean/noisy/recall guards. Teacher benefit remains unconfirmed. E28 reused E27 development adaptively. The finalization bug and verified recovery are preserved transparently.
 
-## What the existing evidence supports
+Different studies use different confirmation groups. Pair every method with its own baseline. Do not interpret their absolute scores as one improvement curve. The pretrained backbone may have seen official-training objects reserved from adapter fitting.
 
-- E17 compares training-associated query names with replacement names. It measures vocabulary sensitivity, not proof of new-action generalization.
-- E18 tests fixed prompt transfer to OpenAD. Effects vary by action, and a localization gain can coincide with more false alarms.
-- E08-E16 include exploratory studies with an unofficial Espresso-3D implementation and Affogato-pretrained weights. They are not official Affogato benchmark reproductions.
-- Affostruction inference was not completed locally. No local Affostruction performance claim is supported.
+## Repository layout
 
-Use the dated result reports for exact metrics, object manifests, devices and limitations. Earlier pilot notes describe the state at the time they were written and can be superseded by later runs.
+| Path | Contents |
+|---|---|
+| `final_report/` | Report tables, figures, authoring guide, CVPR scaffold and evidence map |
+| `colab/` | Experiment runners, losses, protocols, asset identities and tests |
+| `output/e19/` through `output/e28_background/` | Verified analyses and readable Colab notebooks |
+| `research_archive/` | Original records, compact per-object counts, logs and historical source snapshots |
+| `submission/` | Professor code-ZIP packaging and reproduction instructions |
+| `pilot/` | Historical exploratory runners and results |
 
-## Repository contents
+Large datasets, checkpoints, environments, cached feature tensors and duplicate ZIPs stay out of Git. Large per-point result arrays and cached scores are available in the full report-data **release asset**. Compact counts retained in Git support recomputing reported metrics without downloading the input datasets.
 
-| Location | Contents |
-| --- | --- |
-| `pilot/` | Experiment runners, analysis scripts, result tables, saved predictions and figures |
-| `research_archive/2026-10-05/` | Earlier OpenAD baseline and diagnostic evidence, including adapted source snapshots |
-| `research_archive/2026-10-08/` | Query-sensitivity studies |
-| `research_archive/2026-10-11/` | Later prompt, calibration, transfer and CPU/MPS comparison records |
-| `output/` | Current Team 07 proposal |
-| `pilot_scores*/`, `partial_dataset_scores/` | Dataset-analysis summaries |
-| `MPS_RERUN_GUIDE.md` | Existing instructions for E17/E18 on Apple MPS |
+## Clone
 
-The repository retains small raw prediction arrays and archived run records. Large model downloads, Python environments, separate upstream Git checkouts, duplicate ZIP packages and temporary presentation renders are excluded. Superseded proposal output variants and paper-presentation preparation remain local and are excluded from the current repository tree.
-
-## Reproducing experiments on another computer
-
-This is a research handoff, not a turnkey installation. Several scripts and run records contain the original author's absolute paths. Do not expect them to run unchanged on a collaborator's computer.
-
-1. Obtain the external source, weights and dataset separately, following their upstream licenses and instructions.
-2. Read the relevant experiment's `run.json`, `PROTOCOL.md` and `RESULTS.md` before running anything. Some experiments provide only a subset of these files.
-3. Update executable paths for your machine. In particular, many scripts reference an external OpenAD checkout under `/Users/yaminmyataung/`. Preserve archived JSON/log provenance rather than rewriting past run records.
-4. Match the checkpoint identity, label/query ordering, point sampling and metric implementation. Archived adapted source files are not a full replacement for setting up the original repository.
-5. Use a new output directory for a new run. Keep CPU and MPS outputs separate. Start with the small smoke runs in the MPS guide if using the same Mac environment.
-6. Never select prompts or thresholds using the final evaluation results. Disclose reuse of previously examined validation data as exploratory.
-
-No new model inference or full experiment rerun was performed as part of this GitHub handoff.
-
-## Collaboration
-
-Clone this private repository using an account that already has access:
-
-```sh
+```bash
 git clone https://github.com/Yamin310702/T14-Affordance-Project.git
 cd T14-Affordance-Project
-git switch -c yourname/research-update
 ```
 
-Keep research changes on a separate branch and open a pull request for review. Record new experiment protocols and results together, including failures. Please keep model checkpoints and complete datasets out of ordinary Git commits.
+For existing clones, commit or save your own changes before pulling. Read [submission/README.md](submission/README.md) before attempting model reruns. Do not replace original archived identities to bypass a source/environment mismatch.
 
-If a collaborator cannot clone the private repository, the owner must grant that GitHub account access under the repository's collaborator settings. Uploading files does not automatically invite collaborators.
+## Sources
 
-## Upstream references and attribution
+- [OpenAD paper](https://arxiv.org/abs/2303.02401), [official source](https://github.com/Fsoft-AIC/Open-Vocabulary-Affordance-Detection-in-3D-Point-Clouds).
+- [3D AffordanceNet](https://arxiv.org/abs/2103.16397), [PointNet++](https://arxiv.org/abs/1706.02413), [CLIP](https://arxiv.org/abs/2103.00020).
+- [Official CVPR author kit](https://github.com/cvpr-org/author-kit), used as course-report formatting.
 
-- [OpenAD paper](https://arxiv.org/abs/2303.02401) and [official source](https://github.com/Fsoft-AIC/Open-Vocabulary-Affordance-Detection-in-3D-Point-Clouds).
-- [Affogato project](https://junha-l.github.io/affogato/) and [unofficial Espresso implementation](https://github.com/LHC0312/espresso-3d-reimplementation).
-- [Affostruction source](https://github.com/chrockey/Affostruction).
-
-Archived third-party source retains its included license files. Papers and course materials retain their original authorship and terms. This handoff does not relicense those materials.
+Original source attribution and historical records remain intact. This is a reduced course study, not an untouched benchmark-paper reproduction. No new research inference or training was run during this GitHub packaging task.

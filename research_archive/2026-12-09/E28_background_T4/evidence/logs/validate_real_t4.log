@@ -1,0 +1,6 @@
+
+COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '-c', "\nimport sys, torch, torchvision, numpy, clip\nassert torch.cuda.is_available(), 'CUDA unavailable; stop.'\nassert 'T4' in torch.cuda.get_device_name(0), 'T4 required.'\nx = torch.ones(16, 16, device='cuda')\ny = x @ x\nassert float(y[0,0]) == 16\nprint('Python:', sys.executable)\nprint('PyTorch:', torch.__version__)\nprint('GPU:', torch.cuda.get_device_name(0))\nprint('Real T4 CUDA and imports OK')\n"]
+Python: /content/t14-miniforge/envs/t14-openad/bin/python
+PyTorch: 2.5.1+cu121
+GPU: Tesla T4
+Real T4 CUDA and imports OK

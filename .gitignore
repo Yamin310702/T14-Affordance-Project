@@ -54,3 +54,20 @@ pilot/espresso-3d-reimplementation/
 /data/
 /datasets/
 /checkpoints/
+
+# Final-report local bundles, inputs and derived caches
+*.pkl
+*.t7
+*.zip
+.chart-data-*/
+/output/report_bundle/
+/output/conference/
+/output/VideoAfford_2602.09638.pdf
+/output/**/T14-*-assets/
+/output/**/T14-work-backup*/
+/output/**/local_cpu*/
+/output/**/validation_preflight/
+/output/**/frozen_features.npy
+/output/final_presentation/
+/submission/stage_paths.json
+/submission/*verification*.json

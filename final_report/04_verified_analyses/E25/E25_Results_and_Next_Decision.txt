@@ -1,0 +1,81 @@
+E25 — verified result and next decision (3 December 2026)
+
+All three ZIPs are intact. The first two are unchanged subsets of the final
+export, not independent runs. All six fits, training locks, exact source and
+asset identities, development selections, saved labels, per-object TP/FP/FN,
+class localization statistics and primary paired intervals were checked.
+No new model inference, fitting or setting selection was performed here.
+
+Confirmation: 800 adapter-study-fresh official-training objects, four views
+per object. These may have been seen by the released OpenAD backbone.
+Do not compare their absolute scores with the older 2,285-object official
+validation scores as a model improvement.
+
+Condition                    mIoU18 (%)    Background FPR (%)    FG recall (%)
+baseline                       48.2898              29.7969            89.4341
+e24_fixed                      48.7904              29.0226            89.0166
+residual_e10_b0.5              48.3712              28.4978            88.7348
+query_e10_b0.5                 48.3323              28.8101            88.9087
+
+Query minus fixed E24: mIoU -0.4581 pp, paired 95% interval [-0.8855,-0.0457].
+Its background FPR change is -0.2125 pp, with interval [-0.5700,+0.1337].
+Thus query mIoU is lower in this comparison; an FPR improvement over E24 is
+not established. Query vs residual control mIoU is uncertain, while FPR is
+higher: +0.3122 pp, interval [+0.1523,+0.4718]. Query vs canonical mIoU change
+is only +0.0424 pp and its interval crosses zero. The query's recall allowance
+passes but does not rescue either required directional comparison.
+
+E24 has the highest mIoU point estimate on these 800 objects, but its own
+mIoU difference versus canonical is uncertain here: +0.5005 pp, interval
+[-0.2239,+1.2458]. Its FPR difference is supported: interval [-1.0837,-0.4446]
+pp. This does not replace or invalidate the earlier, separate official
+partial-view evaluation; the cohorts and uncertainty differ.
+
+Both methods selected epoch 10 / offset 0.5 on development, without fallback.
+Training was real and both small heads updated while the encoders stayed
+frozen. This is a negative result for this small learned-query design under
+this budget. It does not test or disprove full LM-AD's BERT/AQM architecture.
+
+Diagnostics, not proven causes
+- The matched residual control also trails fixed E24 in point-estimate mIoU.
+  It uses the same 1,200 training objects and recipe but different seeds.
+  This makes seed/optimization sensitivity a confound in comparing either
+  newly fitted ensemble with E24. Query versus matched residual is the cleaner
+  architectural comparison, and it provides no gain here.
+- Query seed mIoUs range from 46.16% to 48.69%; background FPR ranges from
+  24.87% to 34.86%. The corresponding residual seed outcomes also vary.
+  These are descriptive, not confidence intervals or grounds to pick a seed.
+- Confirmation contains zero positive lift objects and only 2 layable,
+  3 pull and 4 pushable objects. The fixed 18-action denominator is preserved;
+  this is limited evidence for those individual actions.
+- The new head does not add explicit local coordinates or new backbone
+  features. Its failure does not prove that representation quality is the
+  bottleneck; a controlled geometry or representation test is needed.
+
+Recommended next experiment
+Keep E24 as the current reference. Before another elaborate architecture,
+run a bounded training-stability ablation on the residual head: current
+learning rate 1e-3 versus one prespecified smaller rate, 3e-4, with the same
+three seeds, 1,200 training objects, loss, checkpoints and offset candidates.
+Reuse the verified E25 residual checkpoints as the 1e-3 reference, with
+the same training objects, seeds and checkpoint/offset candidates. Only the
+three lower-rate fits need new training. Apply the same selection procedure
+to both rates on the new development group.
+Record fixed-probe training loss at initialization and after each epoch, not
+only the mean online loss over changing parameters. Compare learning-rate
+ensembles and all seed outcomes on a prespecified development group.
+Freeze the winner before any new confirmation evaluation. E25 confirmation
+has now been inspected; it cannot be reused as fresh confirmation for E26.
+Report any reuse explicitly or reserve another group excluding all prior IDs.
+This is a testable optimization hypothesis, not a promised improvement.
+
+If training is stable but no gain appears, the next architectural test is
+geometry-aware neighborhood refinement with a matched nonspatial control.
+This would supply explicit neighborhood/relative-coordinate information to
+the small head. Avoid plain label smoothing across thin affordance regions.
+A full LM-AD/OpenAD-KD reproduction is a separate larger study requiring code,
+checkpoint, training-permission and evaluation-compatibility verification.
+
+For the final report, keep E25 as an informative negative ablation alongside
+E24's positive primary partial-view result and the verified T4 cost benchmark.
+Neither result guarantees a grade or an improvement on unseen geometry.

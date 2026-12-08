@@ -1,0 +1,1020 @@
+{
+  "partial": {
+    "objects": 2285,
+    "results": {
+      "baseline": {
+        "miou_18": 0.4028932686652633,
+        "miou_19": 0.4135936905507501,
+        "background_point_fpr": 0.28606930341707976,
+        "any_foreground_recall": 0.8671997593969916,
+        "defined_actions": 18,
+        "macro_negative_any_alarm": 0.025228029771911797,
+        "macro_negative_fp_point_fraction": 0.002257920187095168
+      },
+      "epoch_5": {
+        "miou_18": 0.40517554015790713,
+        "miou_19": 0.416305276342293,
+        "background_point_fpr": 0.25937698649089386,
+        "any_foreground_recall": 0.8497516541223474,
+        "defined_actions": 18,
+        "macro_negative_any_alarm": 0.02353554706770661,
+        "macro_negative_fp_point_fraction": 0.002206345528512283,
+        "point_transitions": {
+          "baseline_wrong_action_points": 1951134,
+          "wrong_action_corrected": 111312,
+          "new_wrong_action": 151913,
+          "correct_action_lost": 309136,
+          "new_background_false_alarms": 38452,
+          "background_false_alarms_removed": 252141
+        }
+      }
+    },
+    "per_action": {
+      "baseline": [
+        {
+          "action": "grasp",
+          "iou": 0.4440635240736073,
+          "gt_points": 519421,
+          "gt_objects": 201,
+          "tp": 334704,
+          "fp": 234309,
+          "fn": 184717,
+          "negative_objects": 2084,
+          "negative_any_alarm": 0.030230326295585412,
+          "negative_fp_point_fraction": 0.002040811783979127
+        },
+        {
+          "action": "contain",
+          "iou": 0.396813945697361,
+          "gt_points": 735745,
+          "gt_objects": 463,
+          "tp": 416934,
+          "fp": 314959,
+          "fn": 318811,
+          "negative_objects": 1810,
+          "negative_any_alarm": 0.057458563535911604,
+          "negative_fp_point_fraction": 0.004082274041781768
+        },
+        {
+          "action": "lift",
+          "iou": 0.1416248320724033,
+          "gt_points": 5687,
+          "gt_objects": 9,
+          "tp": 2003,
+          "fp": 8456,
+          "fn": 3684,
+          "negative_objects": 2276,
+          "negative_any_alarm": 0.008787346221441126,
+          "negative_fp_point_fraction": 0.0001271655144716608
+        },
+        {
+          "action": "openable",
+          "iou": 0.2736037277313237,
+          "gt_points": 264476,
+          "gt_objects": 370,
+          "tp": 147146,
+          "fp": 273331,
+          "fn": 117330,
+          "negative_objects": 1915,
+          "negative_any_alarm": 0.06945169712793733,
+          "negative_fp_point_fraction": 0.00369927229520235
+        },
+        {
+          "action": "layable",
+          "iou": 0.39034623377641847,
+          "gt_points": 22963,
+          "gt_objects": 18,
+          "tp": 19910,
+          "fp": 28043,
+          "fn": 3053,
+          "negative_objects": 2267,
+          "negative_any_alarm": 0.005734450816056462,
+          "negative_fp_point_fraction": 0.00016008603399316276
+        },
+        {
+          "action": "sittable",
+          "iou": 0.5797964544653538,
+          "gt_points": 947930,
+          "gt_objects": 618,
+          "tp": 846228,
+          "fp": 511596,
+          "fn": 101702,
+          "negative_objects": 1667,
+          "negative_any_alarm": 0.03479304139172166,
+          "negative_fp_point_fraction": 0.002569554448485303
+        },
+        {
+          "action": "support",
+          "iou": 0.5580571589520186,
+          "gt_points": 2551949,
+          "gt_objects": 1410,
+          "tp": 1850546,
+          "fp": 764102,
+          "fn": 701403,
+          "negative_objects": 872,
+          "negative_any_alarm": 0.045871559633027525,
+          "negative_fp_point_fraction": 0.006370334450258027
+        },
+        {
+          "action": "wrap_grasp",
+          "iou": 0.4223982524108357,
+          "gt_points": 571922,
+          "gt_objects": 179,
+          "tp": 366229,
+          "fp": 295101,
+          "fn": 205693,
+          "negative_objects": 2106,
+          "negative_any_alarm": 0.02564102564102564,
+          "negative_fp_point_fraction": 0.00344631271144943
+        },
+        {
+          "action": "pourable",
+          "iou": 0.4385908586772518,
+          "gt_points": 305428,
+          "gt_objects": 196,
+          "tp": 195351,
+          "fp": 139978,
+          "fn": 110077,
+          "negative_objects": 2089,
+          "negative_any_alarm": 0.023934897079942556,
+          "negative_fp_point_fraction": 0.0014766475810794638
+        },
+        {
+          "action": "move",
+          "iou": 0.4866954875677888,
+          "gt_points": 4139933,
+          "gt_objects": 1382,
+          "tp": 2663626,
+          "fp": 1332947,
+          "fn": 1476307,
+          "negative_objects": 903,
+          "negative_any_alarm": 0.10077519379844961,
+          "negative_fp_point_fraction": 0.013340406111572537
+        },
+        {
+          "action": "displaY",
+          "iou": 0.6038209143876234,
+          "gt_points": 361000,
+          "gt_objects": 181,
+          "tp": 278987,
+          "fp": 101036,
+          "fn": 82013,
+          "negative_objects": 2103,
+          "negative_any_alarm": 0.01378982406086543,
+          "negative_fp_point_fraction": 0.000990435445643129
+        },
+        {
+          "action": "pushable",
+          "iou": 0.2631106752767143,
+          "gt_points": 40496,
+          "gt_objects": 21,
+          "tp": 25221,
+          "fp": 55361,
+          "fn": 15275,
+          "negative_objects": 2264,
+          "negative_any_alarm": 0.005742049469964664,
+          "negative_fp_point_fraction": 0.0006878317034286661
+        },
+        {
+          "action": "pull",
+          "iou": 0.038899113267525515,
+          "gt_points": 5100,
+          "gt_objects": 16,
+          "tp": 465,
+          "fp": 6854,
+          "fn": 4635,
+          "negative_objects": 2269,
+          "negative_any_alarm": 0.00617011899515205,
+          "negative_fp_point_fraction": 7.591062623953283e-05
+        },
+        {
+          "action": "listen",
+          "iou": 0.5249241546012875,
+          "gt_points": 51094,
+          "gt_objects": 22,
+          "tp": 42564,
+          "fp": 29992,
+          "fn": 8530,
+          "negative_objects": 2263,
+          "negative_any_alarm": 0.007070260715863898,
+          "negative_fp_point_fraction": 7.346874309544852e-05
+        },
+        {
+          "action": "wear",
+          "iou": 0.36269426219200984,
+          "gt_points": 67669,
+          "gt_objects": 21,
+          "tp": 49033,
+          "fp": 67522,
+          "fn": 18636,
+          "negative_objects": 2264,
+          "negative_any_alarm": 0.007067137809187279,
+          "negative_fp_point_fraction": 0.000824136363322659
+        },
+        {
+          "action": "press",
+          "iou": 0.3374633356933347,
+          "gt_points": 26518,
+          "gt_objects": 56,
+          "tp": 20019,
+          "fp": 32804,
+          "fn": 6499,
+          "negative_objects": 2229,
+          "negative_any_alarm": 0.0031404217137729925,
+          "negative_fp_point_fraction": 0.00010038352750672948
+        },
+        {
+          "action": "cut",
+          "iou": 0.5916460193911776,
+          "gt_points": 85626,
+          "gt_objects": 34,
+          "tp": 74264,
+          "fp": 39895,
+          "fn": 11362,
+          "negative_objects": 2251,
+          "negative_any_alarm": 0.003998223011994669,
+          "negative_fp_point_fraction": 0.00054495094194247
+        },
+        {
+          "action": "stab",
+          "iou": 0.397529885740704,
+          "gt_points": 10126,
+          "gt_objects": 37,
+          "tp": 6019,
+          "fp": 5015,
+          "fn": 4107,
+          "negative_objects": 2248,
+          "negative_any_alarm": 0.004448398576512456,
+          "negative_fp_point_fraction": 3.258104426156583e-05
+        },
+        {
+          "action": "none",
+          "iou": 0.6062012844895128,
+          "gt_points": 8005637,
+          "gt_objects": 2173,
+          "tp": 5715470,
+          "fp": 1422700,
+          "fn": 2290167,
+          "negative_objects": 0,
+          "negative_any_alarm": null,
+          "negative_fp_point_fraction": null
+        }
+      ],
+      "epoch_5": [
+        {
+          "action": "grasp",
+          "iou": 0.4356021836725979,
+          "gt_points": 519421,
+          "gt_objects": 201,
+          "tp": 316218,
+          "fp": 206512,
+          "fn": 203203,
+          "negative_objects": 2084,
+          "negative_any_alarm": 0.02543186180422265,
+          "negative_fp_point_fraction": 0.0018017086094949616
+        },
+        {
+          "action": "contain",
+          "iou": 0.3585534689142961,
+          "gt_points": 735745,
+          "gt_objects": 463,
+          "tp": 333833,
+          "fp": 195310,
+          "fn": 401912,
+          "negative_objects": 1810,
+          "negative_any_alarm": 0.04861878453038674,
+          "negative_fp_point_fraction": 0.002624107065780387
+        },
+        {
+          "action": "lift",
+          "iou": 0.14649203303578878,
+          "gt_points": 5687,
+          "gt_objects": 9,
+          "tp": 1756,
+          "fp": 6300,
+          "fn": 3931,
+          "negative_objects": 2276,
+          "negative_any_alarm": 0.004393673110720563,
+          "negative_fp_point_fraction": 7.37463443266696e-05
+        },
+        {
+          "action": "openable",
+          "iou": 0.27434261773932084,
+          "gt_points": 264476,
+          "gt_objects": 370,
+          "tp": 156372,
+          "fp": 305512,
+          "fn": 108104,
+          "negative_objects": 1915,
+          "negative_any_alarm": 0.07101827676240209,
+          "negative_fp_point_fraction": 0.004076957204634465
+        },
+        {
+          "action": "layable",
+          "iou": 0.45723623520729556,
+          "gt_points": 22963,
+          "gt_objects": 18,
+          "tp": 17348,
+          "fp": 14978,
+          "fn": 5615,
+          "negative_objects": 2267,
+          "negative_any_alarm": 0.0030877812086457872,
+          "negative_fp_point_fraction": 8.410843763784738e-05
+        },
+        {
+          "action": "sittable",
+          "iou": 0.5868127553673315,
+          "gt_points": 947930,
+          "gt_objects": 618,
+          "tp": 834000,
+          "fp": 473307,
+          "fn": 113930,
+          "negative_objects": 1667,
+          "negative_any_alarm": 0.03239352129574085,
+          "negative_fp_point_fraction": 0.002467548482491002
+        },
+        {
+          "action": "support",
+          "iou": 0.5567967940106917,
+          "gt_points": 2551949,
+          "gt_objects": 1410,
+          "tp": 1808432,
+          "fp": 695972,
+          "fn": 743517,
+          "negative_objects": 872,
+          "negative_any_alarm": 0.04357798165137615,
+          "negative_fp_point_fraction": 0.0061837292592459864
+        },
+        {
+          "action": "wrap_grasp",
+          "iou": 0.4236649375896217,
+          "gt_points": 571922,
+          "gt_objects": 179,
+          "tp": 440226,
+          "fp": 467168,
+          "fn": 131696,
+          "negative_objects": 2106,
+          "negative_any_alarm": 0.027540360873694207,
+          "negative_fp_point_fraction": 0.00552979674887227
+        },
+        {
+          "action": "pourable",
+          "iou": 0.3869595453468615,
+          "gt_points": 305428,
+          "gt_objects": 196,
+          "tp": 151906,
+          "fp": 87135,
+          "fn": 153522,
+          "negative_objects": 2089,
+          "negative_any_alarm": 0.023456199138343705,
+          "negative_fp_point_fraction": 0.0010601242744734322
+        },
+        {
+          "action": "move",
+          "iou": 0.4834058512707848,
+          "gt_points": 4139933,
+          "gt_objects": 1382,
+          "tp": 2605413,
+          "fp": 1249768,
+          "fn": 1534520,
+          "negative_objects": 903,
+          "negative_any_alarm": 0.09966777408637874,
+          "negative_fp_point_fraction": 0.012727891619947397
+        },
+        {
+          "action": "displaY",
+          "iou": 0.5979184210913169,
+          "gt_points": 361000,
+          "gt_objects": 181,
+          "tp": 284715,
+          "fp": 115177,
+          "fn": 76285,
+          "negative_objects": 2103,
+          "negative_any_alarm": 0.015691868758915834,
+          "negative_fp_point_fraction": 0.0011511642593913457
+        },
+        {
+          "action": "pushable",
+          "iou": 0.2733857733008885,
+          "gt_points": 40496,
+          "gt_objects": 21,
+          "tp": 24155,
+          "fp": 47859,
+          "fn": 16341,
+          "negative_objects": 2264,
+          "negative_any_alarm": 0.00530035335689046,
+          "negative_fp_point_fraction": 0.0005398807593032244
+        },
+        {
+          "action": "pull",
+          "iou": 0.04129686650969027,
+          "gt_points": 5100,
+          "gt_objects": 16,
+          "tp": 456,
+          "fp": 5942,
+          "fn": 4644,
+          "negative_objects": 2269,
+          "negative_any_alarm": 0.004847950639048039,
+          "negative_fp_point_fraction": 5.853349493168797e-05
+        },
+        {
+          "action": "listen",
+          "iou": 0.5378342628830131,
+          "gt_points": 51094,
+          "gt_objects": 22,
+          "tp": 39441,
+          "fp": 22239,
+          "fn": 11653,
+          "negative_objects": 2263,
+          "negative_any_alarm": 0.004860804242156429,
+          "negative_fp_point_fraction": 2.804974038886434e-05
+        },
+        {
+          "action": "wear",
+          "iou": 0.3697580739050458,
+          "gt_points": 67669,
+          "gt_objects": 21,
+          "tp": 47640,
+          "fp": 61172,
+          "fn": 20029,
+          "negative_objects": 2264,
+          "negative_any_alarm": 0.006183745583038869,
+          "negative_fp_point_fraction": 0.0006795283341155035
+        },
+        {
+          "action": "press",
+          "iou": 0.36845011536868677,
+          "gt_points": 26518,
+          "gt_objects": 56,
+          "tp": 18683,
+          "fp": 24189,
+          "fn": 7835,
+          "negative_objects": 2229,
+          "negative_any_alarm": 0.0013458950201884253,
+          "negative_fp_point_fraction": 7.601327669358457e-05
+        },
+        {
+          "action": "cut",
+          "iou": 0.5994840032880547,
+          "gt_points": 85626,
+          "gt_objects": 34,
+          "tp": 73658,
+          "fp": 37243,
+          "fn": 11968,
+          "negative_objects": 2251,
+          "negative_any_alarm": 0.003553976010661928,
+          "negative_fp_point_fraction": 0.000524452239976677
+        },
+        {
+          "action": "stab",
+          "iou": 0.39516578434104205,
+          "gt_points": 10126,
+          "gt_objects": 37,
+          "tp": 5673,
+          "fp": 4230,
+          "fn": 4453,
+          "negative_objects": 2248,
+          "negative_any_alarm": 0.0026690391459074734,
+          "negative_fp_point_fraction": 2.6879361515791815e-05
+        },
+        {
+          "action": "none",
+          "iou": 0.6166405276612384,
+          "gt_points": 8005637,
+          "gt_objects": 2173,
+          "tp": 5929159,
+          "fp": 1609623,
+          "fn": 2076478,
+          "negative_objects": 0,
+          "negative_any_alarm": null,
+          "negative_fp_point_fraction": null
+        }
+      ]
+    },
+    "paired_95_intervals": {
+      "miou_18_difference": [
+        -0.0015918460577835358,
+        0.007405706889401732
+      ],
+      "background_point_fpr_difference": [
+        -0.028727789656635815,
+        -0.02473650923805164
+      ]
+    },
+    "joint_interval_criterion_met": false,
+    "wrong_action_totals": {
+      "baseline": 1951134,
+      "epoch_5": 1943535
+    },
+    "baseline_matches_e19": true
+  },
+  "full": {
+    "objects": 2285,
+    "results": {
+      "baseline": {
+        "miou_18": 0.35046854433533414,
+        "miou_19": 0.3605627130683109,
+        "background_point_fpr": 0.2808815877277999,
+        "any_foreground_recall": 0.7535691348243119,
+        "defined_actions": 18,
+        "macro_negative_any_alarm": 0.019980584194906153,
+        "macro_negative_fp_point_fraction": 0.0022574506781974863
+      },
+      "epoch_5": {
+        "miou_18": 0.345333338001626,
+        "miou_19": 0.35591504057457873,
+        "background_point_fpr": 0.2558146578433086,
+        "any_foreground_recall": 0.726475747590065,
+        "defined_actions": 18,
+        "macro_negative_any_alarm": 0.01878630890569078,
+        "macro_negative_fp_point_fraction": 0.0022908985290032084,
+        "point_transitions": {
+          "baseline_wrong_action_points": 460593,
+          "wrong_action_corrected": 24632,
+          "new_wrong_action": 50875,
+          "correct_action_lost": 112399,
+          "new_background_false_alarms": 18218,
+          "background_false_alarms_removed": 68704
+        }
+      }
+    },
+    "per_action": {
+      "baseline": [
+        {
+          "action": "grasp",
+          "iou": 0.41765088910887943,
+          "gt_points": 127387,
+          "gt_objects": 201,
+          "tp": 78893,
+          "fp": 61510,
+          "fn": 48494,
+          "negative_objects": 2084,
+          "negative_any_alarm": 0.034069097888675626,
+          "negative_fp_point_fraction": 0.0023952491452735123
+        },
+        {
+          "action": "contain",
+          "iou": 0.3691583471675801,
+          "gt_points": 225414,
+          "gt_objects": 475,
+          "tp": 113631,
+          "fp": 82397,
+          "fn": 111783,
+          "negative_objects": 1810,
+          "negative_any_alarm": 0.04640883977900553,
+          "negative_fp_point_fraction": 0.0043227727900552486
+        },
+        {
+          "action": "lift",
+          "iou": 0.13260025873221215,
+          "gt_points": 939,
+          "gt_objects": 9,
+          "tp": 410,
+          "fp": 2153,
+          "fn": 529,
+          "negative_objects": 2276,
+          "negative_any_alarm": 0.007029876977152899,
+          "negative_fp_point_fraction": 9.61115992970123e-05
+        },
+        {
+          "action": "openable",
+          "iou": 0.2024247852190931,
+          "gt_points": 64201,
+          "gt_objects": 366,
+          "tp": 24410,
+          "fp": 56387,
+          "fn": 39791,
+          "negative_objects": 1915,
+          "negative_any_alarm": 0.05117493472584857,
+          "negative_fp_point_fraction": 0.00304264237924282
+        },
+        {
+          "action": "layable",
+          "iou": 0.36044387306313014,
+          "gt_points": 7441,
+          "gt_objects": 18,
+          "tp": 5327,
+          "fp": 7338,
+          "fn": 2114,
+          "negative_objects": 2267,
+          "negative_any_alarm": 0.009704455227172474,
+          "negative_fp_point_fraction": 0.000327387516541685
+        },
+        {
+          "action": "sittable",
+          "iou": 0.5377975985578087,
+          "gt_points": 288603,
+          "gt_objects": 618,
+          "tp": 210914,
+          "fp": 103578,
+          "fn": 77689,
+          "negative_objects": 1667,
+          "negative_any_alarm": 0.01919616076784643,
+          "negative_fp_point_fraction": 0.0026540590319436112
+        },
+        {
+          "action": "support",
+          "iou": 0.4630610443403273,
+          "gt_points": 602384,
+          "gt_objects": 1405,
+          "tp": 354614,
+          "fp": 163420,
+          "fn": 247770,
+          "negative_objects": 872,
+          "negative_any_alarm": 0.033256880733944956,
+          "negative_fp_point_fraction": 0.0047512229429472475
+        },
+        {
+          "action": "wrap_grasp",
+          "iou": 0.3865900965999848,
+          "gt_points": 131766,
+          "gt_objects": 178,
+          "tp": 91485,
+          "fp": 104880,
+          "fn": 40281,
+          "negative_objects": 2106,
+          "negative_any_alarm": 0.0365622032288699,
+          "negative_fp_point_fraction": 0.007144764957264957
+        },
+        {
+          "action": "pourable",
+          "iou": 0.33084496215704823,
+          "gt_points": 75452,
+          "gt_objects": 196,
+          "tp": 44762,
+          "fp": 59844,
+          "fn": 30690,
+          "negative_objects": 2089,
+          "negative_any_alarm": 0.04260411680229775,
+          "negative_fp_point_fraction": 0.005225006731689804
+        },
+        {
+          "action": "move",
+          "iou": 0.4231492373104373,
+          "gt_points": 978945,
+          "gt_objects": 1382,
+          "tp": 533840,
+          "fp": 282643,
+          "fn": 445105,
+          "negative_objects": 903,
+          "negative_any_alarm": 0.053156146179401995,
+          "negative_fp_point_fraction": 0.008497607800387597
+        },
+        {
+          "action": "displaY",
+          "iou": 0.2803725447561064,
+          "gt_points": 90656,
+          "gt_objects": 182,
+          "tp": 38683,
+          "fp": 47314,
+          "fn": 51973,
+          "negative_objects": 2103,
+          "negative_any_alarm": 0.011887779362815026,
+          "negative_fp_point_fraction": 0.0002085005052306229
+        },
+        {
+          "action": "pushable",
+          "iou": 0.2605890883632545,
+          "gt_points": 9530,
+          "gt_objects": 21,
+          "tp": 5211,
+          "fp": 10467,
+          "fn": 4319,
+          "negative_objects": 2264,
+          "negative_any_alarm": 0.00265017667844523,
+          "negative_fp_point_fraction": 0.0005618253782022968
+        },
+        {
+          "action": "pull",
+          "iou": 0.015968063872255488,
+          "gt_points": 1350,
+          "gt_objects": 15,
+          "tp": 32,
+          "fp": 654,
+          "fn": 1318,
+          "negative_objects": 2269,
+          "negative_any_alarm": 0.0022036139268400176,
+          "negative_fp_point_fraction": 1.377258704275011e-05
+        },
+        {
+          "action": "listen",
+          "iou": 0.4596842232132096,
+          "gt_points": 13737,
+          "gt_objects": 22,
+          "tp": 11442,
+          "fp": 11154,
+          "fn": 2295,
+          "negative_objects": 2263,
+          "negative_any_alarm": 0.0008837825894829872,
+          "negative_fp_point_fraction": 1.7261378700839594e-06
+        },
+        {
+          "action": "wear",
+          "iou": 0.3721947219775881,
+          "gt_points": 17465,
+          "gt_objects": 21,
+          "tp": 12256,
+          "fp": 15464,
+          "fn": 5209,
+          "negative_objects": 2264,
+          "negative_any_alarm": 0.004858657243816254,
+          "negative_fp_point_fraction": 0.0008173966155035335
+        },
+        {
+          "action": "press",
+          "iou": 0.3246322888204174,
+          "gt_points": 10028,
+          "gt_objects": 56,
+          "tp": 5584,
+          "fp": 7173,
+          "fn": 4444,
+          "negative_objects": 2229,
+          "negative_any_alarm": 0.00044863167339614175,
+          "negative_fp_point_fraction": 7.667045199641094e-06
+        },
+        {
+          "action": "cut",
+          "iou": 0.5664548826618678,
+          "gt_points": 18320,
+          "gt_objects": 34,
+          "tp": 15424,
+          "fp": 8909,
+          "fn": 2896,
+          "negative_objects": 2251,
+          "negative_any_alarm": 0.0026654820079964462,
+          "negative_fp_point_fraction": 0.0005457643824966681
+        },
+        {
+          "action": "stab",
+          "iou": 0.4048168921148136,
+          "gt_points": 2014,
+          "gt_objects": 37,
+          "tp": 1227,
+          "fp": 1017,
+          "fn": 787,
+          "negative_objects": 2248,
+          "negative_any_alarm": 0.0008896797153024911,
+          "negative_fp_point_fraction": 2.0634661365658364e-05
+        },
+        {
+          "action": "none",
+          "iou": 0.5422577502618926,
+          "gt_points": 2014048,
+          "gt_objects": 2175,
+          "tp": 1448339,
+          "fp": 656894,
+          "fn": 565709,
+          "negative_objects": 0,
+          "negative_any_alarm": null,
+          "negative_fp_point_fraction": null
+        }
+      ],
+      "epoch_5": [
+        {
+          "action": "grasp",
+          "iou": 0.4167869379840691,
+          "gt_points": 127387,
+          "gt_objects": 201,
+          "tp": 75661,
+          "fp": 54147,
+          "fn": 51726,
+          "negative_objects": 2084,
+          "negative_any_alarm": 0.030230326295585412,
+          "negative_fp_point_fraction": 0.0020121686060460653
+        },
+        {
+          "action": "contain",
+          "iou": 0.3068662156445145,
+          "gt_points": 225414,
+          "gt_objects": 475,
+          "tp": 84866,
+          "fp": 51143,
+          "fn": 140548,
+          "negative_objects": 1810,
+          "negative_any_alarm": 0.03314917127071823,
+          "negative_fp_point_fraction": 0.0025142437845303866
+        },
+        {
+          "action": "lift",
+          "iou": 0.17138939670932357,
+          "gt_points": 939,
+          "gt_objects": 9,
+          "tp": 375,
+          "fp": 1249,
+          "fn": 564,
+          "negative_objects": 2276,
+          "negative_any_alarm": 0.0021968365553602814,
+          "negative_fp_point_fraction": 2.252615608523726e-05
+        },
+        {
+          "action": "openable",
+          "iou": 0.20879625730277715,
+          "gt_points": 64201,
+          "gt_objects": 366,
+          "tp": 27269,
+          "fp": 66400,
+          "fn": 36932,
+          "negative_objects": 1915,
+          "negative_any_alarm": 0.05430809399477807,
+          "negative_fp_point_fraction": 0.0034610598890339427
+        },
+        {
+          "action": "layable",
+          "iou": 0.3788501026694045,
+          "gt_points": 7441,
+          "gt_objects": 18,
+          "tp": 4059,
+          "fp": 3273,
+          "fn": 3382,
+          "negative_objects": 2267,
+          "negative_any_alarm": 0.003970004411116012,
+          "negative_fp_point_fraction": 8.809308833259815e-05
+        },
+        {
+          "action": "sittable",
+          "iou": 0.5338816288721301,
+          "gt_points": 288603,
+          "gt_objects": 618,
+          "tp": 204025,
+          "fp": 93551,
+          "fn": 84578,
+          "negative_objects": 1667,
+          "negative_any_alarm": 0.01859628074385123,
+          "negative_fp_point_fraction": 0.0025650143408818236
+        },
+        {
+          "action": "support",
+          "iou": 0.4528317825808865,
+          "gt_points": 602384,
+          "gt_objects": 1405,
+          "tp": 337707,
+          "fp": 143383,
+          "fn": 264677,
+          "negative_objects": 872,
+          "negative_any_alarm": 0.03555045871559633,
+          "negative_fp_point_fraction": 0.004445487206135321
+        },
+        {
+          "action": "wrap_grasp",
+          "iou": 0.3534245512138489,
+          "gt_points": 131766,
+          "gt_objects": 178,
+          "tp": 109287,
+          "fp": 177457,
+          "fn": 22479,
+          "negative_objects": 2106,
+          "negative_any_alarm": 0.04226020892687559,
+          "negative_fp_point_fraction": 0.01269415323777303
+        },
+        {
+          "action": "pourable",
+          "iou": 0.24757705161529892,
+          "gt_points": 75452,
+          "gt_objects": 196,
+          "tp": 26669,
+          "fp": 32268,
+          "fn": 48783,
+          "negative_objects": 2089,
+          "negative_any_alarm": 0.03925323121110579,
+          "negative_fp_point_fraction": 0.0036928460836524652
+        },
+        {
+          "action": "move",
+          "iou": 0.4105319533649875,
+          "gt_points": 978945,
+          "gt_objects": 1382,
+          "tp": 507445,
+          "fp": 257122,
+          "fn": 471500,
+          "negative_objects": 903,
+          "negative_any_alarm": 0.05204872646733112,
+          "negative_fp_point_fraction": 0.007857921511627907
+        },
+        {
+          "action": "displaY",
+          "iou": 0.3133418616901196,
+          "gt_points": 90656,
+          "gt_objects": 182,
+          "tp": 45804,
+          "fp": 55523,
+          "fn": 44852,
+          "negative_objects": 2103,
+          "negative_any_alarm": 0.01331431288635283,
+          "negative_fp_point_fraction": 0.00036568852532097
+        },
+        {
+          "action": "pushable",
+          "iou": 0.27873563218390807,
+          "gt_points": 9530,
+          "gt_objects": 21,
+          "tp": 4850,
+          "fp": 7870,
+          "fn": 4680,
+          "negative_objects": 2264,
+          "negative_any_alarm": 0.00265017667844523,
+          "negative_fp_point_fraction": 0.00034529076026943464
+        },
+        {
+          "action": "pull",
+          "iou": 0.015806111696522657,
+          "gt_points": 1350,
+          "gt_objects": 15,
+          "tp": 30,
+          "fp": 548,
+          "fn": 1320,
+          "negative_objects": 2269,
+          "negative_any_alarm": 0.0017628911414720142,
+          "negative_fp_point_fraction": 1.1405423644777435e-05
+        },
+        {
+          "action": "listen",
+          "iou": 0.4577020754882214,
+          "gt_points": 13737,
+          "gt_objects": 22,
+          "tp": 10453,
+          "fp": 9101,
+          "fn": 3284,
+          "negative_objects": 2263,
+          "negative_any_alarm": 0.0008837825894829872,
+          "negative_fp_point_fraction": 4.3153446752098985e-07
+        },
+        {
+          "action": "wear",
+          "iou": 0.37371937639198216,
+          "gt_points": 17465,
+          "gt_objects": 21,
+          "tp": 11746,
+          "fp": 13965,
+          "fn": 5719,
+          "negative_objects": 2264,
+          "negative_any_alarm": 0.003975265017667844,
+          "negative_fp_point_fraction": 0.0006446433994037103
+        },
+        {
+          "action": "press",
+          "iou": 0.31491029078160443,
+          "gt_points": 10028,
+          "gt_objects": 56,
+          "tp": 4581,
+          "fp": 4519,
+          "fn": 5447,
+          "negative_objects": 2229,
+          "negative_any_alarm": 0.00044863167339614175,
+          "negative_fp_point_fraction": 2.1905843427545984e-07
+        },
+        {
+          "action": "cut",
+          "iou": 0.5753481526210514,
+          "gt_points": 18320,
+          "gt_objects": 34,
+          "tp": 15245,
+          "fp": 8177,
+          "fn": 3075,
+          "negative_objects": 2251,
+          "negative_any_alarm": 0.0026654820079964462,
+          "negative_fp_point_fraction": 0.0005008624639049311
+        },
+        {
+          "action": "stab",
+          "iou": 0.40550070521861775,
+          "gt_points": 2014,
+          "gt_objects": 37,
+          "tp": 1150,
+          "fp": 822,
+          "fn": 864,
+          "negative_objects": 2248,
+          "negative_any_alarm": 0.0008896797153024911,
+          "negative_fp_point_fraction": 1.4118452513345196e-05
+        },
+        {
+          "action": "none",
+          "iou": 0.5463856868877278,
+          "gt_points": 2014048,
+          "gt_objects": 2175,
+          "tp": 1498825,
+          "fp": 729115,
+          "fn": 515223,
+          "negative_objects": 0,
+          "negative_any_alarm": null,
+          "negative_fp_point_fraction": null
+        }
+      ]
+    },
+    "paired_95_intervals": {
+      "miou_18_difference": [
+        -0.010926695292667984,
+        0.0012920669512946708
+      ],
+      "background_point_fpr_difference": [
+        -0.027283444936144378,
+        -0.02270415886001422
+      ]
+    },
+    "joint_interval_criterion_met": false,
+    "wrong_action_totals": {
+      "baseline": 460593,
+      "epoch_5": 465295
+    },
+    "baseline_matches_e19": true
+  }
+}
