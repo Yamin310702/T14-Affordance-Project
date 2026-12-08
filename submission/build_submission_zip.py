@@ -8,7 +8,7 @@ def include(name):
  if p.suffix.lower() in {'.pkl','.t7','.pt','.pth','.ckpt','.safetensors','.bin','.zip','.pptx','.mp4'}:return False
  if p.suffix=='.npz' and p.name not in {'paired_counts.npz','object_counts.npz','aggregates.npz'}:return False
  if p.suffix=='.pdf' and not name.startswith('final_report/'):return False
- if any(x in p.parts for x in ['.git','.codex','.aws','__pycache__','source_zips','venv','.venv']):return False
+ if any(x.startswith('.') or x in {'__pycache__','source_zips','venv'} for x in p.parts):return False
  return True
 proc=subprocess.Popen(['git','archive','--format=tar',commit],cwd=ROOT,stdout=subprocess.PIPE)
 with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
@@ -16,7 +16,7 @@ with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
   for item in tar:
    if not item.isfile() or not include(item.name):continue
    data=tar.extractfile(item).read();z.writestr(prefix+item.name,data);manifest[item.name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
- text=(commit+'\nRepository: https://github.com/Yamin310702/T14-Affordance-Project\nRelease: final-research-2026-12-09\n').encode();z.writestr(prefix+'GIT_COMMIT.txt',text);manifest['GIT_COMMIT.txt']={'bytes':len(text),'sha256':hashlib.sha256(text).hexdigest()};z.writestr(prefix+'PACKAGE_FILES_SHA256.json',json.dumps(manifest,indent=2)+'\n')
+ text=(commit+'\nRepository: https://github.com/Yamin310702/T14-Affordance-Project\nRelease: cse-project-final-2026-12-09\n').encode();z.writestr(prefix+'GIT_COMMIT.txt',text);manifest['GIT_COMMIT.txt']={'bytes':len(text),'sha256':hashlib.sha256(text).hexdigest()};z.writestr(prefix+'PACKAGE_FILES_SHA256.json',json.dumps(manifest,indent=2)+'\n')
 assert proc.wait()==0
 with zipfile.ZipFile(target) as z:
  assert z.testzip() is None

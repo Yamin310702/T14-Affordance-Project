@@ -1,3 +1,0 @@
-
-COMMAND: ['git', 'clone', '--no-checkout', 'https://github.com/Yamin310702/T14-Affordance-Project.git', '/content/T14-e21-source']
-Cloning into '/content/T14-e21-source'...

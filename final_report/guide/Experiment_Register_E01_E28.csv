@@ -1,0 +1,29 @@
+experiment,title,status,reporting_limit
+E01,Adapted OpenAD original baselines,completed historical adapted evaluation,Different vocabulary/evaluation; not comparable to modern label-aligned scores
+E02,Selected baseline failure examples,qualitative only,Selected failures; original stdout incomplete
+E03,One-object OpenAD CPU check,engineering/diagnostic,Not a representative accuracy or speed benchmark
+E04,One-object OpenAD MPS check,engineering/diagnostic,Timing boundaries not a matched benchmark
+E05,All partial-view diagnostic analysis,completed historical evaluation,Batch/sampling/metric differ from E01 and modern T4
+E06,Espresso compatibility,engineering smoke only,Random weights/synthetic inputs are not a semantic accuracy result
+E07,Unofficial Espresso pretrained single case,exploratory,Affogato-pretrained cross-dataset case; not official benchmark
+E08,Single-object paraphrase sensitivity,exploratory,Selected case; cannot generalize
+E09,Multi-object paraphrase sensitivity,exploratory,Small selected positive-object sample
+E10,Held-out query sensitivity,exploratory,Local cross-dataset Espresso setup
+E11,Grab-query sensitivity,exploratory,Local cross-dataset Espresso setup
+E12,Five-affordance prompt study and CPU/MPS checks,exploratory,Selected objects and affordances; not OpenAD headline benchmark
+E13,Held-out prompt confirmation,completed within pilot protocol,Positive-object local cross-dataset sample
+E14,Mixed-presence evaluation,exploratory,Different sample/denominator from point-background FPR
+E15,Threshold calibration,completed negative pilot result,Empty-prediction collapse; not useful detection
+E16,Operating-point CPU/MPS tests,completed within pilot protocol,Strict alarm cap suppressed positive detections
+E17,OpenAD vocabulary comparison,completed exploratory; seen_query_comparison archive alias,Label-aligned/training-name vs replacement query names; not unseen-class proof
+E18,OpenAD prompt transfer,completed exploratory,"1,941 objects, five queries; selected unlock gains have alarm trade-off"
+E19,Canonical vs single paraphrase vs three-map mean,completed T4; original proposal answer,Prompt averaging did not improve mIoU; supports original negative-average-gain prediction
+E20,Global background calibration,completed T4 development/confirmation/validation,FPR reduction can reflect severe recall loss
+E21,Action-specific vs global calibration,completed T4; different confirmation group,No established mIoU gain; recall cost
+E22,Small residual head,completed T4 and validation,Confirmation improvement; official-validation mIoU CI crosses zero
+E23,Matched technique/seed comparison,completed T4,E22-style selected; stronger suppression violates practical recall target
+E24,Three-head residual ensemble plus recall offset,completed; supported primary method,Modest partial-view gains on reused official validation; full-shape mIoU improvement uncertain
+E25,Parameter-matched query head,completed T4; no improvement over fixed E24,"Small-head adaptation, not published LM-AD reproduction"
+E26,Synthetic noise and point-removal robustness,completed T4; mixed/negative,Reused 400 validation objects; no general robustness claim
+E27,Matched clean vs noise continuation,training/development complete; no qualifier; confirmation not run,All six fits completed on T4; do not treat earlier interrupted CPU attempt as research evidence
+E28,Background protection and clean teacher,training/development complete after documented finalization recovery,Nine fits; adaptive E27-development reuse; no qualifier; confirmation not run

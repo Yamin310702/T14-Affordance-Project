@@ -1,7 +1,0 @@
-phase,state,correct_background,correct_action,background_false_alarm,wrong_action,missed_foreground
-fit,baseline,1557417,1965410,590628,471798,329947
-fit,locked,1753949,1826210,394096,437727,503218
-selection,baseline,509617,683319,175749,157423,112292
-selection,locked,577559,636170,107807,147278,169586
-confirmation,baseline,769090,1034271,281652,237815,134772
-confirmation,locked,858806,968045,191936,225330,213483

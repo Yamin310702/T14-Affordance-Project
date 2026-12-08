@@ -1,6 +1,6 @@
 {
   "status": "research materials and code, not all four finished submission deliverables",
-  "release_tag": "final-research-2026-12-09",
+  "release_tag": "cse-project-final-2026-12-09",
   "report_data_asset": "Team07_T14_CVPR_Report_Data_20261209.zip",
   "report_data_sha256": "bc565888bb50b487bf059cebc83959a751939007b254087fde97a2bff7deceaa",
   "report_pdf": "not created in this task",
@@ -8,5 +8,7 @@
   "video_mp4": "not recorded in this task",
   "code_zip": "prepared as release asset after commit",
   "datasets_and_checkpoints": "external, excluded",
-  "evidence_policy": "Git keeps per-object count arrays, CSV/JSON/logs, protocols and source. Large per-point predictions and cached scores stay in the full report-data release asset."
+  "evidence_policy": "Compact original numerical records in results/. Full immutable historical evidence remains in the earlier archive release.",
+  "compact_report_data_asset": "Team07_T14_CSE_Report_Data.zip",
+  "original_full_evidence_release": "final-research-2026-12-09"
 }

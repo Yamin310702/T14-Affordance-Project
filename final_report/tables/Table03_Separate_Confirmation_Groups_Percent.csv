@@ -1,0 +1,11 @@
+experiment,scope,condition,miou_18,background_point_fpr,any_foreground_recall,warning
+E20,200 training confirmation objects,canonical,48.19251255195749,32.115658488181104,92.13701504344985,different subsets across experiments; backbone may have seen training objects
+E20,200 training confirmation objects,method,49.31877865357749,20.10607042086084,84.89549679254878,different subsets across experiments; backbone may have seen training objects
+E21,300 training confirmation objects,canonical,49.51814713700748,26.80505775918351,90.4203551460062,different subsets across experiments; backbone may have seen training objects
+E21,300 training confirmation objects,method,49.55286576066801,18.266710572148064,84.82554742553975,different subsets across experiments; backbone may have seen training objects
+E22,350 training confirmation objects,canonical,49.32602510620876,30.431449234617048,88.41757270969045,different subsets across experiments; backbone may have seen training objects
+E22,350 training confirmation objects,method,50.439389828305124,27.63779520990155,86.59907378939047,different subsets across experiments; backbone may have seen training objects
+E23,800 E23 confirmation objects,canonical,50.021623421557905,28.34925286327845,88.93215820796826,different subsets across experiments; backbone may have seen training objects
+E23,800 E23 confirmation objects,method,51.30118552269602,16.947625864948698,81.00367829393288,different subsets across experiments; backbone may have seen training objects
+E24,800 different E24 confirmation objects,canonical,48.26342905921346,26.92976416368153,87.91243824519898,different subsets across experiments; backbone may have seen training objects
+E24,800 different E24 confirmation objects,method,51.44511891447616,25.81802313832023,87.41350336166991,different subsets across experiments; backbone may have seen training objects

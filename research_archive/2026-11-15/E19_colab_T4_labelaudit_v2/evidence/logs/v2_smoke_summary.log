@@ -1,9 +1,0 @@
-
-COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e19-tools/summarize.py', '--workspace', '/content/T14-E19-20261114-175818-labelaudit-v2-190953']
-smoke_partial : complete | shapes: 3 | scope: smoke check only
-smoke_full : complete | shapes: 3 | scope: smoke check only
-partial : not run / no run record
-full : not run / no run record
-smoke_partial / smoke_full : shared prompts, checkpoint, runner, device and object IDs verified
-Read false-alarm contrasts together with mIoU. Positive alarm differences mean more false alarms.
-Smoke checks are excluded from the benchmark summary. Validation was examined previously; findings remain exploratory.

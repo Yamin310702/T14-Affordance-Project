@@ -24,7 +24,7 @@ def main():
     if source.stat().st_size!=spec['bytes'] or sha(source)!=spec['sha256']:raise ValueError('Upstream input mismatch: '+rel)
  staged={}
  if a.model_output:
-  lock=json.loads(prepared['e24_lock/confirmation/run.json']);wanted=lock['identity']['model_python_files'];archive=ROOT/'research_archive/2026-10-05/code/openad'
+  lock=json.loads(prepared['e24_lock/confirmation/run.json']);wanted=lock['identity']['model_python_files'];archive=ROOT/'baseline/openad'
   for rel,h in wanted.items():
    data=(archive/rel).read_bytes()
    if rel in ('models/openad_pn2.py','models/openad_dgcnn.py'):

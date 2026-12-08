@@ -1,67 +1,57 @@
-# Team 07 — T14 3D Affordance Prediction
+# T14: 3D Affordance Prediction
 
-Final research materials for CSE 59358-01, 3D Machine Intelligence, Fall 2026.
-Team: Yamin Myat Aung and Hakon Maelum.
+CSE 59358-01, 3D Machine Intelligence, Fall 2026.
+Team 07: Yamin Myat Aung and Hakon Maelum.
 
-## Professor and reviewer entry points
+We study localization accuracy, background false alarms and foreground recall using frozen OpenAD features.
 
-- **[Final-report materials and result index](final_report/README.md)** — verified tables, figures, experiment register E01–E28 and camera-ready CVPR authoring scaffold.
-- **[Complete downloads](https://github.com/Yamin310702/T14-Affordance-Project/releases/tag/final-research-2026-12-09)** — full report-data ZIP, graded code ZIP and checksums.
-- **[Code submission and reproduction guide](submission/README.md)** — environment, data/checkpoint requirements, exact source identities and commands.
-- **[Submission status](final_report/SUBMISSION_STATUS.json)** — distinguishes research materials from the four finished submission files.
+## Start here
 
-The report-data bundle is authoring material, **not a finished report PDF**. The PowerPoint presentation is a separate saved deck. The required report PDF, slide PDF and recorded video must be exported/prepared and submitted separately on e-Class. This GitHub upload does not submit anything to e-Class.
+- [Report materials](final_report/README.md): tables, figures, CVPR template and experiment summary.
+- [Run and reproduce](submission/README.md): CPU analysis and the main E24 inference workflow.
+- [Compact downloads](https://github.com/Yamin310702/T14-Affordance-Project/releases/tag/cse-project-final-2026-12-09): project code, report data and separately packaged trained heads.
 
-## Main result and scope
+## Project folders
 
-The supported primary method is E24: three residual heads on frozen OpenAD PN2/CLIP features, with a fixed subtraction of 0.5 from the `none` logit. On the same 2,285 reused official-validation objects (9,140 partial views):
-
-| Metric | Canonical OpenAD | E24 | Change, percentage points | Paired 95% interval |
-|---|---:|---:|---:|---:|
-| 18-action mIoU | 40.2893% | 40.7528% | +0.4635 | +0.1288 to +0.9787 |
-| Background-point FPR | 28.6069% | 27.4380% | -1.1689 | -1.3713 to -0.9696 |
-| Any-foreground recall | 86.7200% | 85.9947% | -0.7252 | -0.8640 to -0.5980 |
-
-The improvement is modest and exploratory because official validation was reused. Recall decreased within the prespecified 2-point allowance. Full-shape mIoU improvement, unseen-geometry generalization and coordinate-noise robustness are not established. See [the verified E24 report](output/e24/E24_Official_Results.md).
-
-## Research sequence
-
-- **E01–E18:** adapted baselines, diagnostic and prompt/threshold pilots. Some use unofficial Espresso with Affogato-pretrained weights. Their settings and metrics differ from modern OpenAD evaluation.
-- **E19:** answers the submitted proposal. One paraphrase and three-map averaging reduced partial-view mIoU to 16.09% and 16.52%, versus canonical 40.29%. This supports the original prediction of no reliable positive average prompt-ensemble gain. Lower alarms accompanied severe foreground suppression.
-- **E20–E24:** calibration and small-head adaptation. E24 balances localization, annotated-background false positives and recall.
-- **E25:** a parameter-matched query head did not improve over fixed E24. This is a local adaptation, not a full LM-AD reproduction.
-- **E26:** synthetic point removal and coordinate-noise stress exposed limits. Lower FPR under severe noise partly reflects missed foreground.
-- **E27:** six T4 fits, completed development, no qualifying noise-trained candidate. Confirmation did not run.
-- **E28:** nine T4 fits. Background protection lowered FPR relative to noise-only training at identical epoch/offset, but no candidate passed all clean/noisy/recall guards. Teacher benefit remains unconfirmed. E28 reused E27 development adaptively. The finalization bug and verified recovery are preserved transparently.
-
-Different studies use different confirmation groups. Pair every method with its own baseline. Do not interpret their absolute scores as one improvement curve. The pretrained backbone may have seen official-training objects reserved from adapter fitting.
-
-## Repository layout
-
-| Path | Contents |
+| Folder | Contents |
 |---|---|
-| `final_report/` | Report tables, figures, authoring guide, CVPR scaffold and evidence map |
-| `colab/` | Experiment runners, losses, protocols, asset identities and tests |
-| `output/e19/` through `output/e28_background/` | Verified analyses and readable Colab notebooks |
-| `research_archive/` | Original records, compact per-object counts, logs and historical source snapshots |
-| `submission/` | Professor code-ZIP packaging and reproduction instructions |
-| `pilot/` | Historical exploratory runners and results |
+| `baseline/` | Archived OpenAD source needed for the validated inference setup |
+| `colab/` | Experiment code, protocols, configurations and tests |
+| `notebooks/` | Readable Colab notebooks |
+| `results/` | Compact numerical records, per-object counts and subset identities |
+| `final_report/` | Report guide, CSV/LaTeX tables, figures and camera-ready scaffold |
+| `submission/` | Reproduction and packaging scripts |
 
-Large datasets, checkpoints, environments, cached feature tensors and duplicate ZIPs stay out of Git. Large per-point result arrays and cached scores are available in the full report-data **release asset**. Compact counts retained in Git support recomputing reported metrics without downloading the input datasets.
+## Main result
 
-## Clone
+E24 uses three small residual heads on frozen OpenAD/CLIP features and subtracts 0.5 from the `none` logit. The matched primary comparison covers 2,285 objects and 9,140 partial views.
+
+| Metric | Canonical | E24 |
+|---|---:|---:|
+| 18-action mIoU | 40.29% | 40.75% |
+| Background-point FPR | 28.61% | 27.44% |
+| Any-foreground recall | 86.72% | 85.99% |
+
+The paired mIoU change is +0.46 percentage points, with a 95% interval of +0.13 to +0.98. Background FPR decreases by 1.17 points. Recall decreases by 0.73 points, within the predefined 2-point allowance. These are modest exploratory results on reused validation data. Full-shape improvement and general noise robustness remain unestablished.
+
+E19 answers the original prompt question. E25–E28 retain negative findings. E27/E28 did not produce a qualifying development candidate and did not run confirmation. The complete [E01–E28 register](final_report/guide/Experiment_Register_E01_E28.csv) separates the historical pilots and later studies.
+
+## Quick use
 
 ```bash
-git clone https://github.com/Yamin310702/T14-Affordance-Project.git
+git clone --depth 1 https://github.com/Yamin310702/T14-Affordance-Project.git
 cd T14-Affordance-Project
+python -m pip install numpy matplotlib
+python submission/verify_report_metrics.py
+python final_report/tools/build_report_assets.py
 ```
 
-For existing clones, commit or save your own changes before pulling. Read [submission/README.md](submission/README.md) before attempting model reruns. Do not replace original archived identities to bypass a source/environment mismatch.
+These analysis commands use saved counts and tables. They do not train models or need a GPU. Research inference needs the exact data, checkpoint, source patch and environment described in the reproduction guide.
 
-## Sources
+## Archive and submission
 
-- [OpenAD paper](https://arxiv.org/abs/2303.02401), [official source](https://github.com/Fsoft-AIC/Open-Vocabulary-Affordance-Detection-in-3D-Point-Clouds).
-- [3D AffordanceNet](https://arxiv.org/abs/2103.16397), [PointNet++](https://arxiv.org/abs/1706.02413), [CLIP](https://arxiv.org/abs/2103.00020).
-- [Official CVPR author kit](https://github.com/cvpr-org/author-kit), used as course-report formatting.
+The [original full-evidence download](https://github.com/Yamin310702/T14-Affordance-Project/releases/tag/final-research-2026-12-09) preserves historical logs, raw predictions and source snapshots. The current tree keeps a smaller working set. Published experiment records and numerical values have not been rewritten.
 
-Original source attribution and historical records remain intact. This is a reduced course study, not an untouched benchmark-paper reproduction. No new research inference or training was run during this GitHub packaging task.
+The report template is an authoring scaffold. Submit the completed report PDF, slide PDF, video and `team07_T14_final_code.zip` on e-Class. GitHub does not submit them automatically.
+
+Baseline: [OpenAD](https://arxiv.org/abs/2303.02401), using [3D AffordanceNet](https://arxiv.org/abs/2103.16397). This project is a reduced course study, not an untouched benchmark reproduction.

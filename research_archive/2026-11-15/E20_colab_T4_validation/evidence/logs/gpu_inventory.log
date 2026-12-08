@@ -1,3 +1,0 @@
-
-COMMAND: ['nvidia-smi', '--query-gpu=name,driver_version,memory.total', '--format=csv,noheader']
-Tesla T4, 580.82.07, 15360 MiB

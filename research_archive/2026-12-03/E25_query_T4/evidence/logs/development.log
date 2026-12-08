@@ -1,9 +1,0 @@
-
-COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e25-tools/run_e25.py', '--stage', 'development', '--assets', '/content/T14-E25-query-assets', '--repo', '/content/T14-E25-query-20261203-053459/OpenAD', '--run', '/content/T14-E25-query-20261203-053459']
-DGCNN CLIP device: cuda
-development: 1/400 objects
-development: 100/400 objects
-development: 200/400 objects
-development: 300/400 objects
-development: 400/400 objects
-Development lock: {'residual': [10, 0.5], 'query': [10, 0.5]} Qualified: {'residual': True, 'query': True}

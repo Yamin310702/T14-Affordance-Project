@@ -2,7 +2,7 @@
 
 Repository: https://github.com/Yamin310702/T14-Affordance-Project
 
-The release tag `final-research-2026-12-09` pins the final uploaded source snapshot. The downloadable code ZIP contains `GIT_COMMIT.txt` with its exact commit. Earlier notebooks deliberately stage base commit `1a34447e9f20ade796f180f24b0559ffcd76b2fe` for unchanged archived OpenAD source, then write their visible experiment helpers. That base commit alone does not contain E20–E28.
+The release tag `cse-project-final-2026-12-09` pins the final uploaded source snapshot. The downloadable code ZIP contains `GIT_COMMIT.txt` with its exact commit. Earlier notebooks deliberately stage base commit `1a34447e9f20ade796f180f24b0559ffcd76b2fe` for unchanged archived OpenAD source, then write their visible experiment helpers. That base commit alone does not contain E20–E28.
 
 ## What this package can reproduce without model inputs
 
@@ -11,7 +11,7 @@ From the extracted code ZIP/repository root:
 ```bash
 python -m pip install numpy matplotlib
 python submission/verify_report_metrics.py
-python final_report/10_tools/build_report_assets.py
+python final_report/tools/build_report_assets.py
 ```
 
 This verifies E19 and E24 metrics and all E27/E28 core development tables from saved per-object TP/FP/FN arrays. The plotting script regenerates the report's vector charts, PNGs and LaTeX tables from the included CSVs. No GPU or checkpoints are needed for these analysis steps. The original prediction-array audit is retained in the verification records; large per-point predictions are in the full report-data release asset.
@@ -32,7 +32,7 @@ Original E03–E05 adapted OpenAD source commit: `b082265ed085455a3fdc80b0d8d95d
 
 ### Model-run entry points
 
-Use the readable self-contained Colab notebooks in `output/e19`–`output/e28_background`, preserving cell order. They stage source, verify data/checkpoint hashes, run smoke, then the research stages. Input asset ZIPs are external prerequisites and are deliberately excluded from this graded source ZIP. Several packers require original verified previous-stage checkpoints/records as well as upstream data. They are provenance-locked historical workflows, not a universal one-command installer.
+Use the readable self-contained Colab notebooks in `notebooks/`, preserving cell order. They stage source, verify data/checkpoint hashes, run smoke, then the research stages. Input asset ZIPs are external prerequisites and are deliberately excluded from this graded source ZIP. Several packers require original verified previous-stage checkpoints/records as well as upstream data. They are provenance-locked historical workflows, not a universal one-command installer.
 
 The runner commands below assume an already staged, matching OpenAD checkout and exact prepared inputs. Set the paths for your own machine. Do not rewrite original historical JSON to make a mismatched run pass.
 
@@ -49,21 +49,21 @@ python colab/e28_background/run_e28.py --stage smoke --device cuda --assets /pat
 # Then train and development. Existing results have no winner; do not run confirmation.
 ```
 
-`--help` and each notebook provide their exact stage flags and asset layout. The original frozen E28 runner in its archive has a finalization indentation bug. The current `colab/e28_background/run_e28.py` fixes it. The archived original, failed run record and `recover_development.py` preserve the evaluated identities; recovery verified predictions/counts/metrics without retraining. Do not replace a past run's identity with the fixed runner's hash.
+`--help` and each notebook provide their exact stage flags and asset layout. The original frozen E28 runner in the full archive has a finalization indentation bug. The current `colab/e28_background/run_e28.py` fixes it. The archived original, failed run record and `recover_development.py` preserve the evaluated identities; recovery verified predictions/counts/metrics without retraining. Do not replace a past run's identity with the fixed runner's hash.
 
 E24 reuses three original E23 E22-style epoch-10 heads (seeds 20261115/16/17). Each head has 66,112 parameters. Train only the residual head on frozen features, using weighted CE and AdamW lr .001, weight decay .0001, 1,200 objects, four-view batches, ten epochs. E27/E28 start from those original heads and add ten epochs, AdamW lr .0003, with all three arms matched in E28. The original ten epochs remain part of cumulative training cost. All loss/selection/corruption details are in the protocols.
 
 ## Report figure/table map
 
-- Table00 / original proposal: E19 `object_counts.npz`, `run.json`; verified by `verify_report_metrics.py`.
-- Tables01/02 and E24 paired-interval figure: E24 official partial/full `paired_counts.npz` and verified analysis JSON.
+- Table00 / original proposal: E19 `results/E19/` count arrays and run records; verified by `verify_report_metrics.py`.
+- Tables01/02 and E24 paired-interval figure: `results/E24_official/` partial/full count arrays and verified analysis JSON.
 - Table03: separate E20–E24 confirmation records. Never pool or rank their absolute scores across different subsets.
 - Table04 / ablation: E24 baseline, unshifted and offset-.5 count arrays; saved table CSV.
 - Table05 / cost: E24 T4 benchmark worker latency CSVs and verified aggregate. One shared backbone, 100 objects x4 views x3 repetitions. GPU inference segment excludes loading/preprocessing/transfers.
 - Table06: E25 confirmation records/counts, parameter-matched query/residual comparison.
 - Table07 / robustness chart: E26 per-condition counts, retained-index checks and verification JSON.
 - Tables08/09 / E28 trade-off: E27/E28 development count arrays and all-candidate tables, verified by `verify_report_metrics.py`.
-- Architecture: `final_report/10_tools/build_report_assets.py`, drawn from the implemented E24 forward path.
+- Architecture: `final_report/tools/build_report_assets.py`, drawn from the implemented E24 forward path.
 - Qualitative cases: included E24 case PNGs and `E24_Figure_Verification.json`; original geometry rendering script is `output/final_preparation/build_e24_figures.py` and needs external dataset/predictions. Cases are selected extremes, not representative samples.
 
 ## Submission limits and remaining files
@@ -101,3 +101,7 @@ python colab/e24/recall/official_validation/run_official.py \
 ```
 
 The input preparer was checked against the original local data, three head weights/locks and every expected staged-model file hash. This packaging task did not run new T4 inference. GPU/core-package guards remain active. The main runner writes per-point predictions, per-object counts, per-action tables, paired intervals and the baseline comparison in each new output folder.
+
+## Compact layout
+
+Original numerical records now live under `results/`. Their byte hashes and old locations are in `results/SOURCE_MAP.json`. The baseline source needed by the E24 preparer is in `baseline/openad/`. Full original logs, historical source snapshots and large predictions remain in the earlier `final-research-2026-12-09` release. No historical source or score identity was rewritten during relocation.

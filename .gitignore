@@ -12,7 +12,7 @@
 .env.*
 !.env.example
 .aws/
-.codex/
+.code*/
 .agents/
 *.pem
 *.key
@@ -71,3 +71,27 @@ pilot/espresso-3d-reimplementation/
 /output/final_presentation/
 /submission/stage_paths.json
 /submission/*verification*.json
+
+# Full local history is distributed separately from the compact CSE project
+/research_archive/
+/pilot/
+/output/
+/pilot_scores/
+/pilot_scores_mps/
+/partial_dataset_scores/
+/MPS_RERUN_GUIDE.md
+/T14_next_experiment.md
+/TEAMMATE_COMPACT_README.md
+/TEAMMATE_START_HERE.md
+/analyze_dataset_scores.py
+/partial_dataset_analysis.log
+/final_report/04_verified_analyses/historical_summary/
+# Superseded report-folder layout retained locally
+/final_report/01_report_guide/
+/final_report/02_tables/
+/final_report/03_figures/
+/final_report/04_verified_analyses/
+/final_report/07_teammate_original_analyses/
+/final_report/08_CVPR_official_author_kit/
+/final_report/09_CVPR_camera_ready_starter/
+/final_report/10_tools/

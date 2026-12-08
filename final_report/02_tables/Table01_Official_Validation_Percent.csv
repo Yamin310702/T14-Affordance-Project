@@ -1,9 +1,0 @@
-scope,objects,views,method,miou_18,background_point_fpr,any_foreground_recall,source,status
-partial,2285,9140,Canonical OpenAD,40.28932686652633,28.606930341707976,86.71997593969915,04_verified_analyses/E24/E24_Official_Analysis.json,reused official validation; exploratory
-partial,2285,9140,E20,40.42208711530048,16.149645556000102,76.20406749392308,04_verified_analyses/E20/E20_Full_Validation_Analysis.json,reused official validation; exploratory
-partial,2285,9140,E22,40.517554015790715,25.937698649089384,84.97516541223474,04_verified_analyses/E22/E22_Validation_Analysis.json,reused official validation; exploratory
-partial,2285,9140,E24,40.75279836731917,27.437991505235626,85.99473186196728,04_verified_analyses/E24/E24_Official_Analysis.json,reused official validation; exploratory
-full,2285,2285,Canonical OpenAD,35.04685443353341,28.08815877277999,75.35691348243118,04_verified_analyses/E24/E24_Official_Analysis.json,reused official validation; exploratory
-full,2285,2285,E20,33.45240394675367,15.147454281129347,60.07333345337991,04_verified_analyses/E20/E20_Full_Validation_Analysis.json,reused official validation; exploratory
-full,2285,2285,E22,34.5333338001626,25.58146578433086,72.64757475900649,04_verified_analyses/E22/E22_Validation_Analysis.json,reused official validation; exploratory
-full,2285,2285,E24,35.12395683217278,27.26295500405154,74.66522010540089,04_verified_analyses/E24/E24_Official_Analysis.json,reused official validation; exploratory

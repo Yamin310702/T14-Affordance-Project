@@ -1,9 +1,0 @@
-{
-  "device": "CPU",
-  "threads": 4,
-  "batch": "four views x 2048 points x 512 features",
-  "timed_updates": 20,
-  "mean_seconds_per_head_update": 0.012628389599558431,
-  "projected_72000_updates_hours": 0.25256779199116863,
-  "scope": "synthetic head-update timing only; excludes feature extraction, data I/O, evaluation and setup; not an E27 accuracy run"
-}

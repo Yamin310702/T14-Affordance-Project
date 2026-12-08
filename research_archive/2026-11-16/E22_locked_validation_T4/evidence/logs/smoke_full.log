@@ -1,6 +1,0 @@
-
-COMMAND: ['/content/t14-miniforge/envs/t14-openad/bin/python', '/content/T14-e22-validation-tools/run_locked_validation.py', '--split', 'full', '--assets', '/content/T14-E22-validation-assets', '--repo', '/content/T14-E22-validation-20261115-190346/OpenAD', '--output', '/content/T14-E22-validation-20261115-190346/smoke_full', '--smoke']
-DGCNN CLIP device: cuda
-full: 1/2 objects; 0.7s
-full: 2/2 objects; 1.0s
-full: smoke (no metrics) complete.
