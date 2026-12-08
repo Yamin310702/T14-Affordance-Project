@@ -7,6 +7,8 @@ We study localization accuracy, background false alarms and foreground recall us
 
 ## Start here
 
+- [Project webpage](https://yamin310702.github.io/T14-Affordance-Project/): research overview, figures, main results and report PDF.
+
 - [Report materials](final_report/README.md): tables, figures, CVPR template and experiment summary.
 - [Run and reproduce](submission/README.md): CPU analysis and the main E24 inference workflow.
 - [Compact downloads](https://github.com/Yamin310702/T14-Affordance-Project/releases/tag/cse-project-final-2026-12-09): project code, report data and separately packaged trained heads.
@@ -15,6 +17,7 @@ We study localization accuracy, background false alarms and foreground recall us
 
 | Folder | Contents |
 |---|---|
+| `docs/` | Public GitHub Pages website and report PDF |
 | `baseline/` | Archived OpenAD source needed for the validated inference setup |
 | `colab/` | Experiment code, protocols, configurations and tests |
 | `notebooks/` | Readable Colab notebooks |

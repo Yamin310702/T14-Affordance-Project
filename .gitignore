@@ -95,3 +95,6 @@ pilot/espresso-3d-reimplementation/
 /final_report/08_CVPR_official_author_kit/
 /final_report/09_CVPR_camera_ready_starter/
 /final_report/10_tools/
+
+# Separate hosted-site working checkout
+/project_webpage/
