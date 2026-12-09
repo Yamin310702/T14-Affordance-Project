@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: #fff; color: #242424; font-family: Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.65; }
 main { max-width: 940px; margin: 0 auto; padding: 48px 30px 24px; }
-header { text-align: center; margin-bottom: 44px; }
+header { display: block; text-align: center; margin-bottom: 44px; }
 h1 { font-size: 32px; line-height: 1.25; font-weight: 600; margin: 0 auto 24px; max-width: 880px; }
 header p { margin: 12px 0; color: #4a4a4a; font-size: 16px; }
 .authors { font-size: 19px; color: #242424; }
