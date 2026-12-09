@@ -16,7 +16,7 @@ with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
   for item in tar:
    if not item.isfile() or not include(item.name):continue
    data=tar.extractfile(item).read();z.writestr(prefix+item.name,data);manifest[item.name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
- text=(commit+'\nRepository: https://github.com/Yamin310702/T14-Affordance-Project\nRelease: cse-project-final-2026-12-09\n').encode();z.writestr(prefix+'GIT_COMMIT.txt',text);manifest['GIT_COMMIT.txt']={'bytes':len(text),'sha256':hashlib.sha256(text).hexdigest()};z.writestr(prefix+'PACKAGE_FILES_SHA256.json',json.dumps(manifest,indent=2)+'\n')
+ text=(commit+'\nRepository: https://github.com/Yamin310702/T14-Affordance-Project\nEvidence release: cse-project-final-2026-12-09\n').encode();z.writestr(prefix+'GIT_COMMIT.txt',text);manifest['GIT_COMMIT.txt']={'bytes':len(text),'sha256':hashlib.sha256(text).hexdigest()};z.writestr(prefix+'PACKAGE_FILES_SHA256.json',json.dumps(manifest,indent=2)+'\n')
 assert proc.wait()==0
 with zipfile.ZipFile(target) as z:
  assert z.testzip() is None
